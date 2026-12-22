@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wolf Games | Jenny Sinclair</title>
+  <meta name="description" content="Wolf Games: branded puzzle and trivia games for media partners, and the studio’s own cinematic narrative games. UI/UX and visual design case study by Jenny Sinclair.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Crect width='56' height='56' rx='14' fill='%235c6f84'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="index.html">
+        <!-- LOGO PLACEHOLDER: swap this white square for the real logo -->
+        <span class="logo" aria-hidden="true"></span>
+        <span>
+          <span class="brand-name">Jenny Sinclair</span>
+          <span class="brand-role">Product &amp; Game UI/UX</span>
+        </span>
+      </a>
+      <!-- Phones only: this button opens and closes the links below as a drop-down menu -->
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="menu-line-top" d="M4 7h16"/><path class="menu-line-middle" d="M4 12h16"/><path class="menu-line-bottom" d="M4 17h16"/></svg>
+        <span class="menu-label">Menu</span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html#work" aria-current="true">Work</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- PROJECT PAGE: Wolf Games. DRAFT: the text was written from Jenny's description of her role and her resume.
+       Anything in [square brackets] still needs her input. Dashed boxes (class "case-placeholder") hold spots for images still to come. -->
+  <main class="case">
+    <section class="wrap case-intro" aria-labelledby="case-title">
+      <a class="case-back" href="index.html#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to All Projects</a>
+      <div class="case-head">
+        <div class="case-head-text">
+          <p class="case-eyebrow">Wolf Games · Product &amp; Game UI</p>
+          <h1 id="case-title">Wolf Games: Branded Games for Media Partners, and Cinematic Episodes of Our Own</h1>
+          <p class="case-lede">At <strong>Wolf Games</strong>, I design the look and feel of games made for media partners such as <strong>US Weekly</strong>, <strong>Law &amp; Crime</strong>, and <strong>Advance Publications</strong>, from quick daily puzzles to host-led trivia, plus title art for the studio’s own cinematic narrative games on Peacock.</p>
+        </div>
+        <figure class="case-keyart">
+          <!-- Key art: a silent screen recording of the Game Vault (wolfgames.net/vault). It loops while on screen, except for visitors who ask for less motion, and can be paused. -->
+          <video class="case-video" src="videos/wolf-games-vault.mp4" poster="images/wolf-games/poster-vault.jpg" width="1600" height="730" controls muted loop playsinline preload="metadata" data-autoplay
+            aria-label="Screen recording of the Wolf Games Game Vault home screen as it switches between three brand skins: Wolf Games’ dark theme with yellow buttons, featuring the puzzle No Contact; a pink theme featuring Same Clear; and a light newspaper-style theme with serif type, featuring Word Ladder. Each skin shows a Game of the Day, a For You feed, the player’s games, and a row of more games."></video>
+        </figure>
+      </div>
+
+      <dl class="case-facts">
+        <div>
+          <dt>Role</dt>
+          <dd>UI/UX Designer<span>UI/UX Design, Visual Direction, AI-Assisted Development</span></dd>
+        </div>
+        <div>
+          <dt>Team Size</dt>
+          <dd>4 Engineers, 3 Game Designers, 2 Writers, 1 Game Director, 1 Art Director, 1 UI/UX Designer, and Me</dd>
+        </div>
+        <div>
+          <dt>Company</dt>
+          <dd>Wolf Games</dd>
+        </div>
+        <div>
+          <dt>Platform</dt>
+          <dd>Mobile and web</dd>
+        </div>
+        <div>
+          <dt>Years</dt>
+          <dd>2025–Present</dd>
+        </div>
+        <div>
+          <dt>Partners</dt>
+          <dd>US Weekly, Law &amp; Crime, Advance Publications</dd>
+        </div>
+      </dl>
+    </section>
+
+    <div class="wrap case-body">
+      <!-- "On this page": a list of the sections. On computers it stays beside the text while scrolling, and marks the section being read. -->
+      <nav class="case-toc" aria-labelledby="toc-title">
+        <p class="case-toc-title" id="toc-title">On This Page</p>
+        <ol role="list">
+          <li><a href="#overview"><span>01</span> Overview</a></li>
+          <li><a href="#ai-workflow"><span>02</span> AI-Assisted Production</a></li>
+          <li><a href="#style-libraries"><span>03</span> Style Libraries</a></li>
+          <li><a href="#tier-a"><span>04</span> Tier A: Puzzle Reskins</a></li>
+          <li><a href="#tier-b"><span>05</span> Tier B: Host-Led Games</a></li>
+          <li><a href="#tier-c"><span>06</span> Tier C: Peacock Tiles</a></li>
+        </ol>
+      </nav>
+
+      <div class="case-content">
+        <!-- 01 -->
+        <section class="case-section" id="overview" aria-labelledby="overview-title">
+          <h2 id="overview-title"><span class="case-num">01</span> Overview</h2>
+          <p>Much of what Wolf Games makes is built for media partners, and every partner has its own brand to protect. The same crossword has to feel at home on a celebrity news site one week and a true-crime site the next, while a trivia game for one brand needs a completely different art style than the same game for another.</p>
+          <p>The games fall into three tiers, from quick daily puzzles to full cinematic stories. The first two are made for partners; the third is Wolf Games’ own, and represents the studio itself on Peacock. I work across all three, shaping how each game looks, moves, and sounds.</p>
+
+          <ol class="case-cards case-trails" role="list">
+            <li>
+              <p class="case-card-kicker">Tier A</p>
+              <h3 class="case-card-title">Hypercasual Games</h3>
+              <p>Crosswords, Wordle-style word games, sudoku, and other quick daily puzzles. I’m in charge of these: I reskin every game to fit each partner’s brand, then build the final look into the game myself.</p>
+            </li>
+            <li>
+              <p class="case-card-kicker">Tier B</p>
+              <h3 class="case-card-title">Casual Games with a Host</h3>
+              <p>Games led by a host character with a light story, such as trivia. I’m the main person in charge of their look, from character designs to UI, motion, and sound.</p>
+            </li>
+            <li>
+              <p class="case-card-kicker">Tier C</p>
+              <h3 class="case-card-title">Cinematic Narrative Games</h3>
+              <p>Wolf Games’ own full narrative games, with multiple episodes and characters, made for no partner but the studio itself. I create the title tiles that represent them in the Peacock app.</p>
+            </li>
+          </ol>
+
+          <h3>How I Work</h3>
+          <p>I design in Figma, from wireframes and prototypes through to production. From there, I use AI-assisted development to put UI/UX changes and gameplay prototypes directly into the game’s code, so ideas can be tried in the real product without waiting on engineering.</p>
+          <p>Throughout, I work closely with game designers, engineers, artists, and directors to keep the player experience, the visual direction, and the technical build pulling in the same direction.</p>
+        </section>
+
+        <!-- 02 -->
+        <section class="case-section" id="ai-workflow" aria-labelledby="ai-workflow-title">
+          <h2 id="ai-workflow-title"><span class="case-num">02</span> AI-Assisted Production: From Prompt to Production Code</h2>
+          <p>Reskinning so many games for so many brands means producing a lot of art, fast. To keep up, I build and refine workflows that use LLMs (large language models, the AI behind tools like ChatGPT and Claude) to generate game art, UI assets, backgrounds, and icons.</p>
+
+          <h3>Keeping AI Art On-Brand</h3>
+          <p>Getting a consistent, production-ready style out of AI takes direction. I guide the models with careful prompts, visual references, and rounds of feedback until the results match the style a game needs, and stay consistent from one asset to the next.</p>
+          <p>It starts before the first prompt: I teach the models each art style by example, building a library of reference images for every style (more on that in the next section).</p>          <ol class="case-steps" role="list">
+            <li>
+              <p class="case-step-label"><span class="step-number">1</span></p>
+              <h4>Gather References</h4>
+              <p>Collect the partner’s brand guidelines and visual references that define the target style.</p>
+            </li>
+            <li>
+              <p class="case-step-label"><span class="step-number">2</span></p>
+              <h4>Prompt &amp; Generate</h4>
+              <p>Write prompts that pair those references with clear direction, and generate a first round of assets.</p>
+            </li>
+            <li>
+              <p class="case-step-label"><span class="step-number">3</span></p>
+              <h4>Review &amp; Refine</h4>
+              <p>Give feedback and regenerate until each asset is consistent with the rest of the set and ready for production.</p>
+            </li>
+            <li>
+              <p class="case-step-label"><span class="step-number">4</span></p>
+              <h4>Publish to the Library</h4>
+              <p>Add finished assets to a central asset library delivered through a CDN (a network that serves files quickly), so any game can swap them in for a fast reskin.</p>
+            </li>
+          </ol>
+
+          <h3>Designing Straight into Code</h3>
+          <p>I also use AI-assisted development, working across several LLMs, to implement UI/UX changes and gameplay prototypes directly in production code. Instead of handing off a design and waiting for it to be built, I can make the change, test it in the real game, and keep iterating. That speeds up every round of design and frees engineers to focus on the harder problems.</p>
+        </section>
+
+        <!-- 03 -->
+        <section class="case-section" id="style-libraries" aria-labelledby="style-libraries-title">
+          <h2 id="style-libraries-title"><span class="case-num">03</span> Style Libraries: Teaching AI to Draw Every Style Consistently</h2>
+          <p>Generating one good image with AI is easy. Generating hundreds that all look like they belong in the same game is not. Every game we make has its own art style, and every new character, prop, and background has to match it, whether it was made today or months from now.</p>
+          <p>We offer more than 10 art styles, and each partner chooses the one they think best represents their brand. That means the AI has to draw convincingly in every one of them.</p>
+          <p>So for every art style, I “trained” the models by example. I compiled a library of reference images showing exactly how that style draws people, objects, and interface pieces, and used it to guide every generation that followed.</p>
+
+          <ul class="case-stats" role="list">
+            <li><strong>10+</strong> art styles partners can choose from</li>
+            <li><strong>256</strong> reference images per style, plus interface pieces</li>
+            <li><strong>4</strong> examples of every kind of person and object</li>
+          </ul>
+
+          <h3>What Each Style Library Covers</h3>
+          <ul class="case-cards case-cards-pairs" role="list">
+            <li>
+              <h4 class="case-card-title">People: 128 Images</h4>
+              <p>Four of each of 32 kinds of people, so any cast comes out looking like it belongs together and reflects a wide range of people.</p>
+              <ul class="case-list">
+                <li><strong>Ages and builds:</strong> young boys and girls, elderly men and women, and adult men and women with both rounder (endomorphic) and more athletic (mesomorphic) builds.</li>
+                <li><strong>Backgrounds:</strong> Caucasian, Asian, Black, and Brown, with every age and build drawn for each.</li>
+              </ul>
+            </li>
+            <li>
+              <h4 class="case-card-title">Objects: 128 Images</h4>
+              <p>Four of each of 32 everyday things, so the world around the characters is just as consistent as the characters themselves.</p>
+              <ul class="case-list">
+                <li><strong>Nature:</strong> conifer and deciduous trees, flowering shrubs, boulders</li>
+                <li><strong>Animals:</strong> dogs, beetles, birds, fish</li>
+                <li><strong>Household items:</strong> ceramic bowls, cardboard boxes, backpacks, glass bottles</li>
+                <li><strong>Vehicles:</strong> cars, heavy trucks, bicycles, airplanes</li>
+                <li><strong>Buildings:</strong> gabled houses, stone bridges, wooden fences, storefronts</li>
+                <li><strong>Furniture:</strong> sofas, wooden chairs, dining tables, bookshelves</li>
+                <li><strong>Clothing and linens:</strong> shirts, coats, boots, towels</li>
+                <li><strong>Food:</strong> apples, loaves of bread, fried eggs, ice cream cones</li>
+              </ul>
+            </li>
+          </ul>
+          <p>Each library also includes a set of UI buttons, dialogs, and icons drawn in the style, so menus and pop-ups match the art they sit beside.</p>
+
+          <figure class="case-figure">
+            <a class="case-zoom" href="images/wolf-games/libraries/library-people.jpg" tabindex="-1">
+              <img src="images/wolf-games/libraries/library-people-small.jpg" srcset="images/wolf-games/libraries/library-people-small.jpg 1000w, images/wolf-games/libraries/library-people.jpg 2660w" sizes="(min-width: 70em) 860px, 92vw" width="2660" height="1266" loading="lazy"
+                alt="The people references for one art style: four panels, one per background, each a grid of male and female characters in rows for young children, elderly, endomorphic and mesomorphic adults, four per group. All are drawn in the same bright, outlined cartoon style, and a gold star marks one character in each group.">
+            </a>
+            <figcaption><span>People: four of each age, build, gender and background, all in one style.</span> <a class="case-full" href="images/wolf-games/libraries/library-people.jpg">View full size<span class="sr-only">: People references for one style</span></a></figcaption>
+          </figure>
+          <ul class="case-strips" role="list">
+            <li>
+              <figure class="case-figure">
+                <a class="case-zoom" href="images/wolf-games/libraries/library-nature.jpg" tabindex="-1">
+                  <img src="images/wolf-games/libraries/library-nature.jpg" width="858" height="322" loading="lazy" sizes="(min-width: 70em) 430px, (min-width: 36em) 46vw, 92vw"
+                    alt="Nature references for the same style: conifer trees, deciduous trees, flowering shrubs, and boulders, four of each, in the same bright, outlined cartoon look, with a gold star on one of each.">
+                </a>
+                <figcaption><span>Nature</span> <a class="case-full" href="images/wolf-games/libraries/library-nature.jpg">View full size<span class="sr-only">: Nature</span></a></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <a class="case-zoom" href="images/wolf-games/libraries/library-animals.jpg" tabindex="-1">
+                  <img src="images/wolf-games/libraries/library-animals.jpg" width="850" height="292" loading="lazy" sizes="(min-width: 70em) 430px, (min-width: 36em) 46vw, 92vw"
+                    alt="Animals references for the same style: dogs, beetles, birds, and fish, four of each, in the same bright, outlined cartoon look, with a gold star on one of each.">
+                </a>
+                <figcaption><span>Animals</span> <a class="case-full" href="images/wolf-games/libraries/library-animals.jpg">View full size<span class="sr-only">: Animals</span></a></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <a class="case-zoom" href="images/wolf-games/libraries/library-household.jpg" tabindex="-1">
+                  <img src="images/wolf-games/libraries/library-household.jpg" width="852" height="302" loading="lazy" sizes="(min-width: 70em) 430px, (min-width: 36em) 46vw, 92vw"
+                    alt="Household items references for the same style: ceramic bowls, cardboard boxes, backpacks, and glass bottles, four of each, in the same bright, outlined cartoon look, with a gold star on one of each.">
+                </a>
+                <figcaption><span>Household items</span> <a class="case-full" href="images/wolf-games/libraries/library-household.jpg">View full size<span class="sr-only">: Household items</span></a></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <a class="case-zoom" href="images/wolf-games/libraries/library-vehicles.jpg" tabindex="-1">
+                  <img src="images/wolf-games/libraries/library-vehicles.jpg" width="844" height="304" loading="lazy" sizes="(min-width: 70em) 430px, (min-width: 36em) 46vw, 92vw"
+                    alt="Vehicles references for the same style: sedans, heavy trucks, bicycles, and aircraft (planes and a drone), four of each, in the same bright, outlined cartoon look, with a gold star on one of each.">
+                </a>
+                <figcaption><span>Vehicles</span> <a class="case-full" href="images/wolf-games/libraries/library-vehicles.jpg">View full size<span class="sr-only">: Vehicles</span></a></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <a class="case-zoom" href="images/wolf-games/libraries/library-buildings.jpg" tabindex="-1">
+                  <img src="images/wolf-games/libraries/library-buildings.jpg" width="852" height="312" loading="lazy" sizes="(min-width: 70em) 430px, (min-width: 36em) 46vw, 92vw"
+                    alt="Buildings references for the same style: gabled houses, stone bridges, wooden fences, and storefronts, four of each, in the same bright, outlined cartoon look, with a gold star on one of each.">
+                </a>
+                <figcaption><span>Buildings</span> <a class="case-full" href="images/wolf-games/libraries/library-buildings.jpg">View full size<span class="sr-only">: Buildings</span></a></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <a class="case-zoom" href="images/wolf-games/libraries/library-furniture.jpg" tabindex="-1">
+                  <img src="images/wolf-games/libraries/library-furniture.jpg" width="842" height="298" loading="lazy" sizes="(min-width: 70em) 430px, (min-width: 36em) 46vw, 92vw"
+                    alt="Furniture references for the same style: sofas, wooden chairs, dining tables, and bookshelves, four of each, in the same bright, outlined cartoon look, with a gold star on one of each.">
+                </a>
+                <figcaption><span>Furniture</span> <a class="case-full" href="images/wolf-games/libraries/library-furniture.jpg">View full size<span class="sr-only">: Furniture</span></a></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <a class="case-zoom" href="images/wolf-games/libraries/library-clothing.jpg" tabindex="-1">
+                  <img src="images/wolf-games/libraries/library-clothing.jpg" width="850" height="302" loading="lazy" sizes="(min-width: 70em) 430px, (min-width: 36em) 46vw, 92vw"
+                    alt="Clothing and linens references for the same style: t-shirts, heavy coats, leather boots, and folded towels, four of each, in the same bright, outlined cartoon look, with a gold star on one of each.">
+                </a>
+                <figcaption><span>Clothing and linens</span> <a class="case-full" href="images/wolf-games/libraries/library-clothing.jpg">View full size<span class="sr-only">: Clothing and linens</span></a></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <a class="case-zoom" href="images/wolf-games/libraries/library-food.jpg" tabindex="-1">
+                  <img src="images/wolf-games/libraries/library-food.jpg" width="850" height="306" loading="lazy" sizes="(min-width: 70em) 430px, (min-width: 36em) 46vw, 92vw"
+                    alt="Food references for the same style: red apples, bread loaves, fried eggs, and ice cream cones, four of each, in the same bright, outlined cartoon look, with a gold star on one of each.">
+                </a>
+                <figcaption><span>Food</span> <a class="case-full" href="images/wolf-games/libraries/library-food.jpg">View full size<span class="sr-only">: Food</span></a></figcaption>
+              </figure>
+            </li>
+          </ul>
+          <figure class="case-figure">
+            <a class="case-zoom" href="images/wolf-games/libraries/library-ui.jpg" tabindex="-1">
+              <img src="images/wolf-games/libraries/library-ui.jpg" width="1058" height="302" loading="lazy" sizes="(min-width: 70em) 860px, 92vw"
+                alt="Interface references for the same style: chunky buttons reading Play, Activate and Start, gear icons, pop-up panels with progress bars, and speech bubbles with encouraging messages such as “Way to go!” and “Fantastic work! Keep shining!”, with gold stars on some of them.">
+            </a>
+            <figcaption><span>Interface pieces</span> <a class="case-full" href="images/wolf-games/libraries/library-ui.jpg">View full size<span class="sr-only">: Interface pieces</span></a></figcaption>
+          </figure>
+
+          <h3>One Library per Style</h3>
+          <p>Each style gets its own library. US Weekly’s family-friendly “Pastel Pixar” and Law &amp; Crime’s noir comic style, for example, each have their own set of people and objects, so a character generated for one brand never drifts into the look of another. Some of the styles we have so far:</p>
+          <ul class="case-list case-list-styles">
+            <li><strong>Graphic Novel:</strong> a noir comic style</li>
+            <li><strong>Realistic Illustrative:</strong> inspired by Drew Struzan</li>
+            <li><strong>Pastel Pixar:</strong> a softer version of the Pixar style</li>
+            <li><strong>Rollback Retro:</strong> inspired by mid-century design and pop art</li>
+            <li><strong>Oddball:</strong> inspired by Adventure Time</li>
+            <li><strong>YToonK:</strong> inspired by ’90s cartoons</li>
+            <li><strong>SuperFlat:</strong> minimalist isometric art</li>
+            <li><strong>Soft Sketch:</strong> a sketchbook-like style</li>
+            <li><strong>FeatureToon:</strong> inspired by Disney</li>
+            <li><strong>Public Eye:</strong> a speed-paint style</li>
+            <li><strong>Proxy:</strong> a default greyscale version, used as a stand-in while laying out a game before its final art (greyboxing)</li>
+          </ul>
+
+          <h3>Keeping Every Generation On-Style</h3>
+          <p>A reference library on its own isn’t enough. I worked alongside our engineers to make sure the scrubbers and prompts behind each style help the AI consistently generate assets within that style. [Optional: a sentence in plain terms on what the scrubbers do, such as what they catch or clean up.]</p>
+
+          <div class="case-callout">
+            <h3>Why It Matters</h3>
+            <p>With the libraries in place, every future generation starts from the same visual rules. New assets match the ones before them, casts stay diverse without extra effort, and a game can be reskinned into a new style without starting from scratch.</p>
+          </div>
+        </section>
+
+        <!-- 04 -->
+        <section class="case-section" id="tier-a" aria-labelledby="tier-a-title">
+          <h2 id="tier-a-title"><span class="case-num">04</span> Tier A: One Game, Many Brands</h2>
+          <p>Tier A games are hypercasual: easy to pick up, quick to finish, and made to be played again tomorrow. Each partner wants these puzzles to feel like a natural part of its own site, so every game is reskinned for every brand.</p>
+          <p>I own each reskin from start to finish. I decide on the final look, then implement everything into the game myself:</p>
+          <ul class="case-list">
+            <li><strong>UI assets:</strong> buttons, tiles, icons, and panels drawn in the partner’s colors and style.</li>
+            <li><strong>Layout:</strong> arranging each screen so the brand comes through without getting in the way of play.</li>
+            <li><strong>Animation and dynamic UI:</strong> menus, icons, and prompts that change, adapt, or animate in real time as the player plays, responding to each move and to how the game is going.</li>
+            <li><strong>Sound effects and particle effects:</strong> the small bursts of sound and sparkle that make a correct answer or a finished puzzle feel rewarding.</li>
+          </ul>
+
+          <!-- Gameplay clips: short, silent phone recordings that play while on screen (unless the visitor asks for less motion) -->
+          <ul class="case-clips" role="list">
+            <li>
+              <figure class="case-figure">
+                <video class="case-video" src="videos/law-and-crime-klondike-light-gameplay-web.mp4" poster="images/wolf-games/poster-law-and-crime-klondike-light-gameplay.jpg" width="600" height="1298" controls muted loop playsinline preload="metadata" data-autoplay
+                  aria-label="Phone screen recording of Klondike solitaire in Law &amp; Crime’s theme, with navy buttons, bold capital lettering, and the Law &amp; Crime logo: the title screen with floating cards, a game played move by move on a green table with a ring-shaped burst effect, then a “Cleared!” card with confetti, three stars, and the score counting up."></video>
+                <figcaption>Klondike solitaire for Law &amp; Crime</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <video class="case-video" src="videos/advance-word-ladder-light-gameplay-web.mp4" poster="images/wolf-games/poster-advance-word-ladder-light-gameplay.jpg" width="600" height="1298" controls muted loop playsinline preload="metadata" data-autoplay
+                  aria-label="Phone screen recording of Word Ladder in the same light Advance theme: the title screen with floating letter tiles, the player changing LEAD into GOLD one letter at a time on an on-screen keyboard, then a “Level 1 Cleared!” card with three stars and the score."></video>
+                <figcaption>Word Ladder for Advance</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <video class="case-video" src="videos/us-weekly-sudoku-light-gameplay-web.mp4" poster="images/wolf-games/poster-us-weekly-sudoku-light-gameplay.jpg" width="600" height="1298" controls muted loop playsinline preload="metadata" data-autoplay
+                  aria-label="Phone screen recording of Sudoku in US Weekly’s pink theme: the title screen with floating number tiles, the player filling in the grid with highlighted cells and a number pad, then a “Level 1 Cleared!” card with pink confetti, three stars, and the score counting up."></video>
+                <figcaption>Sudoku for US Weekly</figcaption>
+              </figure>
+            </li>
+          </ul>
+
+          <h3>Reusable Patterns for Faster Reskins</h3>
+          <p>Because the same games come back again and again in new brands, I contribute to a shared set of UI/UX patterns and design templates for hypercasual games: HUDs (the score, timer, and controls that sit around the game), menus, onboarding, gameplay interfaces, and interaction systems. Each new reskin starts from these proven pieces instead of a blank page, which keeps games consistent and easy to play while leaving room for each brand’s personality.</p>
+
+          <p>The boards below show one shared set of 28 games reskinned for three brands, each in both light and dark mode. Tap any board to see it full size.</p>
+
+          <h4>Title Screens</h4>
+          <ul class="case-boards" role="list">
+            <li>
+              <figure class="case-figure">
+                <a class="case-zoom" href="images/wolf-games/boards/us-weekly-title-screens.jpg" tabindex="-1">
+                  <img src="images/wolf-games/boards/us-weekly-title-screens-small.jpg" srcset="images/wolf-games/boards/us-weekly-title-screens-small.jpg 1000w, images/wolf-games/boards/us-weekly-title-screens.jpg 3200w" sizes="(min-width: 70em) 280px, (min-width: 36em) 30vw, 92vw" width="3200" height="2400" loading="lazy"
+                    alt="US Weekly title screens: a board of all 28 games in its pink theme and Us logo, each shown as a light-mode and dark-mode pair: each game’s name over its own floating pieces, such as cards, letter tiles or dice, above a Play button.">
+                </a>
+                <figcaption><span>US Weekly: title screens</span> <a class="case-full" href="images/wolf-games/boards/us-weekly-title-screens.jpg">View full size<span class="sr-only">: US Weekly: title screens</span></a></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <a class="case-zoom" href="images/wolf-games/boards/advance-title-screens.jpg" tabindex="-1">
+                  <img src="images/wolf-games/boards/advance-title-screens-small.jpg" srcset="images/wolf-games/boards/advance-title-screens-small.jpg 1000w, images/wolf-games/boards/advance-title-screens.jpg 3200w" sizes="(min-width: 70em) 280px, (min-width: 36em) 30vw, 92vw" width="3200" height="2400" loading="lazy"
+                    alt="Advance title screens: a board of all 28 games in its light grey and navy-blue theme, each shown as a light-mode and dark-mode pair: each game’s name over its own floating pieces, such as cards, letter tiles or dice, above a Play button.">
+                </a>
+                <figcaption><span>Advance: title screens</span> <a class="case-full" href="images/wolf-games/boards/advance-title-screens.jpg">View full size<span class="sr-only">: Advance: title screens</span></a></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <a class="case-zoom" href="images/wolf-games/boards/law-and-crime-title-screens.jpg" tabindex="-1">
+                  <img src="images/wolf-games/boards/law-and-crime-title-screens-small.jpg" srcset="images/wolf-games/boards/law-and-crime-title-screens-small.jpg 1000w, images/wolf-games/boards/law-and-crime-title-screens.jpg 3200w" sizes="(min-width: 70em) 280px, (min-width: 36em) 30vw, 92vw" width="3200" height="2400" loading="lazy"
+                    alt="Law &amp; Crime title screens: a board of all 28 games in its navy theme and Law &amp; Crime logo, each shown as a light-mode and dark-mode pair: each game’s name over its own floating pieces, such as cards, letter tiles or dice, above a Play button.">
+                </a>
+                <figcaption><span>Law &amp; Crime: title screens</span> <a class="case-full" href="images/wolf-games/boards/law-and-crime-title-screens.jpg">View full size<span class="sr-only">: Law &amp; Crime: title screens</span></a></figcaption>
+              </figure>
+            </li>
+          </ul>
+
+          <h4>Gameplay Screens</h4>
+          <ul class="case-boards" role="list">
+            <li>
+              <figure class="case-figure">
+                <a class="case-zoom" href="images/wolf-games/boards/us-weekly-gameplay-screens.jpg" tabindex="-1">
+                  <img src="images/wolf-games/boards/us-weekly-gameplay-screens-small.jpg" srcset="images/wolf-games/boards/us-weekly-gameplay-screens-small.jpg 1000w, images/wolf-games/boards/us-weekly-gameplay-screens.jpg 3200w" sizes="(min-width: 70em) 280px, (min-width: 36em) 30vw, 92vw" width="3200" height="2400" loading="lazy"
+                    alt="US Weekly gameplay screens: a board of all 28 games in its pink theme and Us logo, each shown as a light-mode and dark-mode pair: each game mid-play, from grids and card tables to word puzzles with an on-screen keyboard.">
+                </a>
+                <figcaption><span>US Weekly: gameplay screens</span> <a class="case-full" href="images/wolf-games/boards/us-weekly-gameplay-screens.jpg">View full size<span class="sr-only">: US Weekly: gameplay screens</span></a></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <a class="case-zoom" href="images/wolf-games/boards/advance-gameplay-screens.jpg" tabindex="-1">
+                  <img src="images/wolf-games/boards/advance-gameplay-screens-small.jpg" srcset="images/wolf-games/boards/advance-gameplay-screens-small.jpg 1000w, images/wolf-games/boards/advance-gameplay-screens.jpg 3200w" sizes="(min-width: 70em) 280px, (min-width: 36em) 30vw, 92vw" width="3200" height="2400" loading="lazy"
+                    alt="Advance gameplay screens: a board of all 28 games in its light grey and navy-blue theme, each shown as a light-mode and dark-mode pair: each game mid-play, from grids and card tables to word puzzles with an on-screen keyboard.">
+                </a>
+                <figcaption><span>Advance: gameplay screens</span> <a class="case-full" href="images/wolf-games/boards/advance-gameplay-screens.jpg">View full size<span class="sr-only">: Advance: gameplay screens</span></a></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <a class="case-zoom" href="images/wolf-games/boards/law-and-crime-gameplay-screens.jpg" tabindex="-1">
+                  <img src="images/wolf-games/boards/law-and-crime-gameplay-screens-small.jpg" srcset="images/wolf-games/boards/law-and-crime-gameplay-screens-small.jpg 1000w, images/wolf-games/boards/law-and-crime-gameplay-screens.jpg 3200w" sizes="(min-width: 70em) 280px, (min-width: 36em) 30vw, 92vw" width="3200" height="2400" loading="lazy"
+                    alt="Law &amp; Crime gameplay screens: a board of all 28 games in its navy theme and Law &amp; Crime logo, each shown as a light-mode and dark-mode pair: each game mid-play, from grids and card tables to word puzzles with an on-screen keyboard.">
+                </a>
+                <figcaption><span>Law &amp; Crime: gameplay screens</span> <a class="case-full" href="images/wolf-games/boards/law-and-crime-gameplay-screens.jpg">View full size<span class="sr-only">: Law &amp; Crime: gameplay screens</span></a></figcaption>
+              </figure>
+            </li>
+          </ul>
+
+          <h4>Results Screens</h4>
+          <ul class="case-boards" role="list">
+            <li>
+              <figure class="case-figure">
+                <a class="case-zoom" href="images/wolf-games/boards/us-weekly-results-screens.jpg" tabindex="-1">
+                  <img src="images/wolf-games/boards/us-weekly-results-screens-small.jpg" srcset="images/wolf-games/boards/us-weekly-results-screens-small.jpg 1000w, images/wolf-games/boards/us-weekly-results-screens.jpg 3200w" sizes="(min-width: 70em) 280px, (min-width: 36em) 30vw, 92vw" width="3200" height="2400" loading="lazy"
+                    alt="US Weekly results screens (wins): a board of all 28 games in its pink theme and Us logo, each shown as a light-mode and dark-mode pair: the “Cleared!” card each game shows on a win, with three stars, the score, and Play Again and Next buttons.">
+                </a>
+                <figcaption><span>US Weekly: results screens (wins)</span> <a class="case-full" href="images/wolf-games/boards/us-weekly-results-screens.jpg">View full size<span class="sr-only">: US Weekly: results screens (wins)</span></a></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <a class="case-zoom" href="images/wolf-games/boards/advance-results-screens.jpg" tabindex="-1">
+                  <img src="images/wolf-games/boards/advance-results-screens-small.jpg" srcset="images/wolf-games/boards/advance-results-screens-small.jpg 1000w, images/wolf-games/boards/advance-results-screens.jpg 3200w" sizes="(min-width: 70em) 280px, (min-width: 36em) 30vw, 92vw" width="3200" height="2400" loading="lazy"
+                    alt="Advance results screens (wins): a board of all 28 games in its light grey and navy-blue theme, each shown as a light-mode and dark-mode pair: the “Cleared!” card each game shows on a win, with three stars, the score, and Play Again and Next buttons.">
+                </a>
+                <figcaption><span>Advance: results screens (wins)</span> <a class="case-full" href="images/wolf-games/boards/advance-results-screens.jpg">View full size<span class="sr-only">: Advance: results screens (wins)</span></a></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <a class="case-zoom" href="images/wolf-games/boards/law-and-crime-results-screens.jpg" tabindex="-1">
+                  <img src="images/wolf-games/boards/law-and-crime-results-screens-small.jpg" srcset="images/wolf-games/boards/law-and-crime-results-screens-small.jpg 1000w, images/wolf-games/boards/law-and-crime-results-screens.jpg 3200w" sizes="(min-width: 70em) 280px, (min-width: 36em) 30vw, 92vw" width="3200" height="2400" loading="lazy"
+                    alt="Law &amp; Crime results screens (wins): a board of all 28 games in its navy theme and Law &amp; Crime logo, each shown as a light-mode and dark-mode pair: the “Cleared!” card each game shows on a win, with three stars, the score, and Play Again and Next buttons.">
+                </a>
+                <figcaption><span>Law &amp; Crime: results screens (wins)</span> <a class="case-full" href="images/wolf-games/boards/law-and-crime-results-screens.jpg">View full size<span class="sr-only">: Law &amp; Crime: results screens (wins)</span></a></figcaption>
+              </figure>
+            </li>
+          </ul>
+
+          <h3>Beyond the Game: Marketing Assets for the Vault</h3>
+          <p>The same AI-enhanced workflow doesn’t stop at the games themselves. I also use it to create the marketing assets for the Wolf Games <a class="case-link" href="https://www.wolfgames.net/vault">Game Vault</a>, a demo of how our games look on each partner’s site (it’s the recording at the top of this page). That includes the tiles and banners that introduce each game.</p>
+          <figure class="case-figure">
+            <a class="case-zoom" href="images/wolf-games/vault-tiles/us-weekly-vault-tiles.jpg" tabindex="-1">
+              <img src="images/wolf-games/vault-tiles/us-weekly-vault-tiles-small.jpg" srcset="images/wolf-games/vault-tiles/us-weekly-vault-tiles-small.jpg 1000w, images/wolf-games/vault-tiles/us-weekly-vault-tiles.jpg 2568w" sizes="(min-width: 70em) 860px, 92vw" width="2568" height="2460" loading="lazy"
+                alt="US Weekly’s Vault tiles: a board of game tiles for every puzzle, each in three versions (v1, v2, v3). Each tile shows the game’s pieces as glossy pink, white and baby-blue 3D blocks, with bright pink light rays, sparkles and a mirror-like reflection on a black background.">
+            </a>
+            <figcaption><span>US Weekly: Vault tiles for every game, in three versions.</span> <a class="case-full" href="images/wolf-games/vault-tiles/us-weekly-vault-tiles.jpg">View full size<span class="sr-only">: US Weekly: Vault tiles for every game, in three versions</span></a></figcaption>
+          </figure>
+
+          <p>Because these assets come from the same references and style libraries as the games, the marketing looks just like the games it promotes, and a new brand’s Vault can be dressed as quickly as its games are reskinned.</p>
+          <figure class="case-figure">
+            <a class="case-zoom" href="images/wolf-games/vault-tiles/us-weekly-landing-page.jpg" tabindex="-1">
+              <img src="images/wolf-games/vault-tiles/us-weekly-landing-page-small.jpg" srcset="images/wolf-games/vault-tiles/us-weekly-landing-page-small.jpg 1000w, images/wolf-games/vault-tiles/us-weekly-landing-page.jpg 1554w" sizes="(min-width: 70em) 860px, 92vw" width="1554" height="1230" loading="lazy"
+                alt="US Weekly’s games page at usmagazine.com/games, in its magenta theme under the headline “Play Along With Us” with a day-streak counter. A Game of the Day banner for the trivia game “Test What You Know” shows an illustrated host pointing at an answer card. Below, Featured Games tiles for First Look, Double Take and Perfectly Paired show illustrated characters, and Word Games tiles for Word Ladder, Wolfle, Word Search and Crossword show glossy letter tiles.">
+            </a>
+            <figcaption><span>US Weekly’s games page, dressed with the same art as its games.</span> <a class="case-full" href="images/wolf-games/vault-tiles/us-weekly-landing-page.jpg">View full size<span class="sr-only">: US Weekly’s games page</span></a></figcaption>
+          </figure>
+        </section>
+
+        <!-- 05 -->
+        <section class="case-section" id="tier-b" aria-labelledby="tier-b-title">
+          <h2 id="tier-b-title"><span class="case-num">05</span> Tier B: Host-Led Games with Their Own Art Style</h2>
+          <p>Tier B games are casual games with a host character and some narrative. Picture, for example, a trivia game about dinosaur fossils, hosted by a museum curator who guides players from question to question. The host gives each game a personality and a reason to keep playing.</p>
+          <p>I’m the main person in charge of how these games look. I come up with the final design for:</p>
+          <ul class="case-list">
+            <li><strong>Characters:</strong> every host and character design.</li>
+            <li><strong>UI and layout:</strong> the screens, panels, and buttons around the gameplay.</li>
+            <li><strong>Animation and dynamic UI:</strong> how the host moves, and how menus, health bars, icons, and prompts change, adapt, or animate in real time based on the player’s actions and the situation in the game.</li>
+            <li><strong>Sound effects and particle effects:</strong> feedback that makes every answer feel lively.</li>
+          </ul>
+
+          <!-- Tier B gameplay clips: silent phone recordings that play while on screen (unless the visitor asks for less motion) -->
+          <ul class="case-clips" role="list">
+            <li>
+              <figure class="case-figure">
+                <video class="case-video" src="videos/wg-gem-couture-gameplay-full-flow-web.mp4" poster="images/wolf-games/poster-wg-gem-couture-gameplay-full-flow.jpg" width="600" height="1298" controls muted loop playsinline preload="metadata" data-autoplay
+                  aria-label="Phone screen recording of Gem Couture: the title screen with jewelry designer Inez Navarro behind a display case, her dialogue as she takes a commission for a Ruby Heart Locket, the player setting gems into a heart-shaped pattern with a burst of gold sparkles, and a score card with stars."></video>
+                <figcaption>Gem Couture</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <video class="case-video" src="videos/wg-spotlight-sort-playthrough-web.mp4" poster="images/wolf-games/poster-wg-spotlight-sort-playthrough.jpg" width="600" height="1276" controls muted loop playsinline preload="metadata" data-autoplay
+                  aria-label="Phone screen recording of Spotlight Sort: a backstage title screen with stage manager Birdie Lane, her dialogue introducing the level, the player sorting microphones, drumsticks and other props into sets of three against a timer, a clue reveal of heart-shaped glasses, and a “Level cleared!” card."></video>
+                <figcaption>Spotlight Sort</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <video class="case-video" src="videos/wg-square-off-flow-2026-12-21-web.mp4" poster="images/wolf-games/poster-wg-square-off-flow-2026-12-21.jpg" width="600" height="1298" controls muted loop playsinline preload="metadata" data-autoplay
+                  aria-label="Phone screen recording of Square Off: a fairground title screen with host Rosie Calloway, her introduction of opponent Priya Desai, the two taking turns placing numbered tiles on an isometric board in a race to 100, and a results card reading “You out-stitched Priya!” with five stars."></video>
+                <figcaption>Square Off</figcaption>
+              </figure>
+            </li>
+          </ul>
+
+          <h3>Same Game, Different Brand Voice</h3>
+          <p>Each Tier B game takes on a different art style depending on the partner, because a style that suits one brand’s audience can be completely wrong for another’s.</p>
+          <ul class="case-stats" role="list">
+            <li><strong>2 days</strong> for me to fully reskin an entire Tier B game for a new brand</li>
+          </ul>
+
+          <ul class="case-cards case-cards-pairs" role="list">
+            <li>
+              <p class="case-card-kicker">US Weekly</p>
+              <h4 class="case-card-title">“Pastel Pixar”</h4>
+              <p>US Weekly’s games are family friendly, so we gave them a style we like to call “Pastel Pixar”: a softer, sketchier take on the Pixar look.</p>
+            </li>
+            <li>
+              <p class="case-card-kicker">Law &amp; Crime</p>
+              <h4 class="case-card-title">Noir Comic</h4>
+              <p>Law &amp; Crime covers mature stories about violent and outrageous crimes, and its audience is largely men who picture themselves as the police officer or the hero. Pastel Pixar would never fit, so its games get a full reskin in a noir comic style, with the narrative rewritten to match.</p>
+            </li>
+          </ul>
+
+        </section>
+
+        <!-- 06 -->
+        <section class="case-section" id="tier-c" aria-labelledby="tier-c-title">
+          <h2 id="tier-c-title"><span class="case-num">06</span> Tier C: Title Tiles for Peacock</h2>
+          <p>Tier C games aren’t made for a partner. They’re Wolf Games’ own full cinematic narrative games, with multiple episodes and characters, and they represent the studio itself in the Peacock app. I create their tiles: the title images that appear in the Peacock app, for <strong>Law &amp; Order: Clue Hunter</strong> and for our original series, <strong>Public Eye</strong>.</p>
+
+          <h3>Designing for Parallax</h3>
+          <p>In the Peacock app, the tiles have a parallax effect: as viewers scroll, parts of the image move at different speeds to create a sense of depth. That means each tile has to be built in a specific way to hold up as it moves.</p>
+          <ol class="case-steps" role="list">
+            <li>
+              <p class="case-step-label"><span class="step-number">1</span></p>
+              <h4>Generate the Base Image</h4>
+              <p>I generate the image each tile is based on, directing the AI to stay within Peacock’s content rules, such as no graphic blood and no sexual content.</p>
+            </li>
+            <li>
+              <p class="case-step-label"><span class="step-number">2</span></p>
+              <h4>Build the Layers by Hand</h4>
+              <p>I mask off part of the image, then cut out an object on the right side and position it on top of the masked-off area, so the two can move separately as the viewer scrolls.</p>
+            </li>
+          </ol>
+
+          <div class="case-callout">
+            <h3>Where Hands-On Craft Still Matters</h3>
+            <p>Unlike much of the art in Tiers A and B, these tiles can’t simply be generated and shipped. AI gets me a starting image, but the masking, cutting out, and positioning that make the parallax work, and that meet Peacock’s standards, are all done by hand.</p>
+          </div>
+
+          <h3>Law &amp; Order: Clue Hunter</h3>
+          <!-- Each tile has the show's logo, a 14+ rating and a Play Game button. Titles come from the file names. Tiles don't open full size. -->
+          <ul class="case-tiles case-tiles-three" role="list">
+            <li><img src="images/wolf-games/tiles/loch-case-14-unleashed.jpg" width="600" height="800" loading="lazy"
+              alt="Law &amp; Order: Clue Hunter tile, Case 14, “Unleashed”: an empty dog agility course with cones, poles and a tunnel; a tennis ball breaks out of the frame."></li>
+            <li><img src="images/wolf-games/tiles/loch-case-15-baggage.jpg" width="600" height="800" loading="lazy"
+              alt="Law &amp; Order: Clue Hunter tile, Case 15, “Baggage”: an airport luggage carousel with a suitcase spilled open among evidence markers; a numbered marker breaks out of the frame."></li>
+            <li><img src="images/wolf-games/tiles/loch-case-16-late-night.jpg" width="600" height="800" loading="lazy"
+              alt="Law &amp; Order: Clue Hunter tile, Case 16, “Late Night”: a late-night talk show set with an On Air sign, a shattered glass on the host’s desk, and a studio camera breaking out of the frame."></li>
+            <li><img src="images/wolf-games/tiles/loch-case-18-dangerous-play.jpg" width="600" height="800" loading="lazy"
+              alt="Law &amp; Order: Clue Hunter tile, Case 18, “Dangerous Play”: a body under a sheet on a stadium soccer pitch; a soccer ball breaks out of the frame."></li>
+            <li><img src="images/wolf-games/tiles/loch-case-21-dead-in-the-water.jpg" width="600" height="800" loading="lazy"
+              alt="Law &amp; Order: Clue Hunter tile, Case 21, “Dead in the Water”: a yacht deck behind police tape, with scattered swim fins and clothes; a captain’s hat breaks out of the frame."></li>
+            <li><img src="images/wolf-games/tiles/loch-case-22-end-game.jpg" width="600" height="800" loading="lazy"
+              alt="Law &amp; Order: Clue Hunter tile, Case 22, “End Game”: a game-day party in a living room, with a cracked TV, wings, chips and spilled beer; a beer bottle breaks out of the frame."></li>
+            <li><img src="images/wolf-games/tiles/loch-case-23-brewed-awakening.jpg" width="600" height="800" loading="lazy"
+              alt="Law &amp; Order: Clue Hunter tile, Case 23, “Brewed Awakening”: a beer hall table of pretzels and food, with a body on the floor behind it; a beer stein breaks out of the frame."></li>
+            <li><img src="images/wolf-games/tiles/loch-case-24-scared-to-death.jpg" width="600" height="800" loading="lazy"
+              alt="Law &amp; Order: Clue Hunter tile, Case 24, “Scared to Death”: a haunted house attraction with a bloodied hand hanging from a gurney; a cleaver breaks out of the frame."></li>
+            <li><img src="images/wolf-games/tiles/loch-bloom-and-doom.jpg" width="600" height="800" loading="lazy"
+              alt="Law &amp; Order: Clue Hunter tile, “Bloom and Doom”: a Day of the Dead altar of candles, marigolds and sugar skulls; a candle breaks out of the frame."></li>
+            <li><img src="images/wolf-games/tiles/loch-thanks-for-nothing.jpg" width="600" height="800" loading="lazy"
+              alt="Law &amp; Order: Clue Hunter tile, “Thanks for Nothing”: a Thanksgiving table with a knife stuck in the roast turkey; a glass of red wine breaks out of the frame."></li>
+            <li><img src="images/wolf-games/tiles/loch-price-to-pay.jpg" width="600" height="800" loading="lazy"
+              alt="Law &amp; Order: Clue Hunter tile, “Price to Pay”: a ransacked store aisle with a bloodstained Black Friday Sale sign on the floor; a shopping basket breaks out of the frame."></li>
+            <li><img src="images/wolf-games/tiles/loch-slay-ride.jpg" width="600" height="800" loading="lazy"
+              alt="Law &amp; Order: Clue Hunter tile, “Slay Ride”: a snowy Christmas tree lot at night with sled tracks leading to a fallen person’s boot, which breaks out of the frame."></li>
+            <li><img src="images/wolf-games/tiles/loch-the-ugly-truth.jpg" width="600" height="800" loading="lazy"
+              alt="Law &amp; Order: Clue Hunter tile, “The Ugly Truth”: a festive staircase with poinsettias and an ugly Christmas sweater lying on the floor beside string lights."></li>
+            <li><img src="images/wolf-games/tiles/loch-ice-breaker.jpg" width="600" height="800" loading="lazy"
+              alt="Law &amp; Order: Clue Hunter tile, “Ice Breaker”: an ice sculpture of a stag in a frozen park at night; a block of ice breaks out of the frame."></li>
+            <li><img src="images/wolf-games/tiles/loch-model-behavior.jpg" width="600" height="800" loading="lazy"
+              alt="Law &amp; Order: Clue Hunter tile, “Model Behavior”: hands painting a miniature Christmas tree in a model winter village; a hand breaks out of the frame."></li>
+          </ul>
+
+          <h3>Public Eye</h3>
+          <ul class="case-tiles" role="list">
+            <li><img src="images/wolf-games/tiles/pe-case-01-bad-time-to-be-a-good-cop.jpg" width="600" height="800" loading="lazy"
+              alt="Public Eye tile, Case 1, “Bad Time to Be a Good Cop”: a man in a hood standing in the rain outside a pawn shop."></li>
+            <li><img src="images/wolf-games/tiles/pe-case-02-moving-target.jpg" width="600" height="800" loading="lazy"
+              alt="Public Eye tile, Case 2, “Moving Target”: a police officer with clasped hands, staring ahead in front of a rain-streaked window."></li>
+            <li><img src="images/wolf-games/tiles/pe-case-03-fight-night.jpg" width="600" height="800" loading="lazy"
+              alt="Public Eye tile, Case 3, “Fight Night”: a woman and a police officer facing each other beside a packed boxing arena."></li>
+            <li><img src="images/wolf-games/tiles/pe-case-04-unnatural-causes.jpg" width="600" height="800" loading="lazy"
+              alt="Public Eye tile, Case 4, “Unnatural Causes”: a police officer kneeling in thought in a ransacked room."></li>
+            <li><img src="images/wolf-games/tiles/pe-case-05-off-the-books.jpg" width="600" height="800" loading="lazy"
+              alt="Public Eye tile, Case 5, “Off the Books”: a figure on the railing of a bridge at sunset."></li>
+            <li><img src="images/wolf-games/tiles/pe-case-06-ransacked.jpg" width="600" height="800" loading="lazy"
+              alt="Public Eye tile, Case 6, “Ransacked”: a person sitting tied to a chair, ankles bound with rope, in a dim room."></li>
+            <li><img src="images/wolf-games/tiles/pe-case-07-no-love-lost.jpg" width="600" height="800" loading="lazy"
+              alt="Public Eye tile, Case 7, “No Love Lost”: a bruised police officer opening an envelope by a desk lamp, which breaks out of the frame."></li>
+            <li><img src="images/wolf-games/tiles/pe-case-08-the-neon-mile.jpg" width="600" height="800" loading="lazy"
+              alt="Public Eye tile, Case 8, “The Neon Mile”: a man running down a rainy street lined with neon signs."></li>
+            <li><img src="images/wolf-games/tiles/pe-case-09-inside-job.jpg" width="600" height="800" loading="lazy"
+              alt="Public Eye tile, Case 9, “Inside Job”: police officers crowding a narrow hallway."></li>
+            <li><img src="images/wolf-games/tiles/pe-case-10-public-eye.jpg" width="600" height="800" loading="lazy"
+              alt="Public Eye tile, Case 10, “Public Eye”: an older man aiming a handgun, with a police officer in the foreground."></li>
+          </ul>
+        </section>
+
+        <div class="case-end">
+          <a class="button" href="index.html#work">Back to All Projects</a>
+          <a class="button" href="index.html#contact">Get in Touch with Me</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- THEATER VIEW: tapping an image (or "View full size") opens it here, over a dark scrim. script.js fills in the image and caption.
+       Ready for when the images arrive. -->
+  <dialog class="theater" aria-label="Full-size image">
+    <button class="theater-close" type="button" aria-label="Close full-size image">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+    </button>
+    <div class="theater-stage">
+      <img class="theater-image" src="data:," alt="">
+    </div>
+    <p class="theater-caption"></p>
+  </dialog>
+
+  <footer class="site-footer"></footer>
+
+  <script src="script.js" defer></script>
+  <!-- Screen size menu: only appears when this file is opened from your computer -->
+  <script src="debug.js" defer></script>
+</body>
+</html>

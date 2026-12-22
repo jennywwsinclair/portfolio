@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ingress Prime | Jenny Sinclair</title>
+  <meta name="description" content="Ingress Prime at Niantic: a store redesign, a quest system, scan upload management, a weekly fitness report, and a portal scan meter for a location-based AR game. UI/UX design by Jenny Sinclair.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Crect width='56' height='56' rx='14' fill='%235c6f84'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="index.html">
+        <!-- LOGO PLACEHOLDER: swap this white square for the real logo -->
+        <span class="logo" aria-hidden="true"></span>
+        <span>
+          <span class="brand-name">Jenny Sinclair</span>
+          <span class="brand-role">Product &amp; Game UI/UX</span>
+        </span>
+      </a>
+      <!-- Phones only: this button opens and closes the links below as a drop-down menu -->
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="menu-line-top" d="M4 7h16"/><path class="menu-line-middle" d="M4 12h16"/><path class="menu-line-bottom" d="M4 17h16"/></svg>
+        <span class="menu-label">Menu</span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html#work" aria-current="true">Work</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- PROJECT PAGE: Ingress Prime (Niantic). Text and images are from the old Squarespace page (jennywwsinclair.com/ingress). -->
+  <main class="case">
+    <section class="wrap case-intro" aria-labelledby="case-title">
+      <a class="case-back" href="index.html#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to All Projects</a>
+      <div class="case-head">
+        <div class="case-head-text">
+          <p class="case-eyebrow">Niantic · Product &amp; Game UI</p>
+          <h1 id="case-title">Ingress Prime</h1>
+          <p class="case-lede"><strong>Ingress Prime</strong> is a location-based <strong>augmented reality</strong> mobile game where players choose one of two factions—the Enlightened or the Resistance—and compete for control of real-world locations called portals.</p>
+        </div>
+        <!-- The official trailer stands in for key art, as on the old page. It's YouTube's privacy-friendly player. -->
+        <figure class="case-keyart">
+          <iframe src="https://www.youtube-nocookie.com/embed/lN790amuld0" title="The official trailer for Ingress Prime, on YouTube" width="854" height="480" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </figure>
+      </div>
+
+      <dl class="case-facts">
+        <div>
+          <dt>Role</dt>
+          <dd>UI/UX Designer<span>The only one on the entire team</span></dd>
+        </div>
+        <div>
+          <dt>Company</dt>
+          <dd>Niantic, Inc.</dd>
+        </div>
+        <div>
+          <dt>Genre</dt>
+          <dd>Location-based AR mobile game</dd>
+        </div>
+        <div>
+          <dt>Joined</dt>
+          <dd>The game’s eighth year<span>During the height of the COVID-19 pandemic</span></dd>
+        </div>
+        <div>
+          <dt>Features</dt>
+          <dd>Store, Quests, Scan Uploads, Weekly FitREP, Portal Scan Meter</dd>
+        </div>
+        <div>
+          <dt>Years</dt>
+          <dd>2020–2022</dd>
+        </div>
+      </dl>
+    </section>
+
+    <div class="wrap case-body">
+      <!-- "On this page": a list of the sections. On computers it stays beside the text while scrolling, and marks the section being read. -->
+      <nav class="case-toc" aria-labelledby="toc-title">
+        <p class="case-toc-title" id="toc-title">On This Page</p>
+        <ol role="list">
+          <li><a href="#overview"><span>01</span> Overview</a></li>
+          <li><a href="#store"><span>02</span> Store Redesign</a></li>
+          <li><a href="#quests"><span>03</span> Quest System</a></li>
+          <li><a href="#scan-uploads"><span>04</span> Scan Upload Management</a></li>
+          <li><a href="#fitrep"><span>05</span> Weekly FitREP</a></li>
+          <li><a href="#scan-meter"><span>06</span> Portal Scan Meter</a></li>
+        </ol>
+      </nav>
+
+      <div class="case-content">
+        <!-- 01 -->
+        <section class="case-section" id="overview" aria-labelledby="overview-title">
+          <h2 id="overview-title"><span class="case-num">01</span> Overview</h2>
+          <p>Using their phone’s GPS, players physically move through the real world to capture portals, link them together, and create control fields to earn points for their faction. The game combines exploration, strategy, and teamwork, emphasizing real-world movement and large-scale, faction-based competition.</p>
+          <p>The video above is the official trailer for Ingress Prime.</p>
+
+          <h3>Background</h3>
+          <p>Ingress has a cult following with a highly passionate player base. The original game was succeeded by Ingress Prime, with most players migrating from the original title and new players primarily discovering the game through word of mouth. Despite this, Ingress Prime received significant negative feedback around its UI/UX, which led to player drop-off over time. The UI/UX has remained largely unchanged since launch, and while the game still maintains a sizable active player base, overall performance has gradually declined.</p>
+          <p>I joined the team in the game’s eighth year, during the height of the COVID-19 pandemic when many regions were under quarantine. This posed a major challenge, as the game is heavily dependent on real-world travel and social interaction. The team needed to identify new ways to sustain player engagement and stabilize revenue with limited movement and in-person play. At the same time, the company was developing new AR capabilities that needed to be thoughtfully integrated into the game experience.</p>
+          <p>Niantic leverages player-submitted portal scans in Ingress to create detailed 3D models of real-world locations, effectively crowdsourcing valuable geospatial data. These scans enhance the AR capabilities of their games, making features like PokéStops, gyms, and AR interactions in Pokémon Go more immersive and accurate. The data also powers Niantic’s Lightship ARDK, their augmented reality development kit, enabling other developers to build AR experiences using the rich, real-world mapping and localization information collected from players. By turning players into data collectors, Niantic boosts the long-term value of its games and AR platform, strengthens player engagement, and creates opportunities for licensing its technology to external developers.</p>
+
+          <div class="case-callout">
+            <h3>Key Objectives</h3>
+            <p>Our key objectives were to increase daily active users (DAU), improve player retention, drive revenue growth, and attract new players, while introducing new AR technologies and gathering player feedback.</p>
+          </div>
+
+          <h3>Technical Constraints and Design Restrictions</h3>
+          <p>There were several key challenges that needed to be addressed. The UI/UX was confusing, making it difficult for new players to understand core mechanics without guidance from experienced players. Many icons lacked clarity, and the interface relied heavily on hidden touch gestures that most players were unaware of. At the same time, the game had a long-standing player base of over eight years who were resistant to change, resulting in significant pushback on any updates and unintentionally gatekeeping the experience from new players. Additionally, the AR technology was not yet fully stable, as Niantic intended to test and refine these features in Ingress before rolling them out to Pokémon GO.</p>
+        </section>
+
+        <!-- 02 -->
+        <section class="case-section" id="store" aria-labelledby="store-title">
+          <h2 id="store-title"><span class="case-num">02</span> Redesigning the Store</h2>
+          <p>The store in <strong>Ingress</strong> lets players purchase optional items and upgrades that enhance gameplay and support progression, serving as a key monetization feature.</p>
+
+          <div class="case-callout">
+            <h3>Objective</h3>
+            <p>The objective is to encourage players to purchase more items by redesigning the store to be more user-friendly and by highlighting key items.</p>
+          </div>
+
+          <h3>Design Process</h3>
+          <p>I began by identifying user pain points and found that the existing store design was confusing, counterintuitive, and did not effectively highlight special sales or featured items.</p>
+          <p>Several issues were negatively impacting the player experience. Players could not easily see how many items were included in a bundle, the text color system was misleading with the wallet balance displayed in red (causing players to think they lacked sufficient currency) and the overall organization made it difficult to navigate between item categories. Additionally, it was hard for players to tell which items they already owned and could equip.</p>
+          <p>I then collaborated closely with product and engineering to iterate on the wireframes, spending significant time discussing the hierarchy and prioritization of purchasable items. We determined that the CORE Subscription should take the highest priority in the store, as subscriptions account for the majority of the product’s steady revenue. We also wanted players to easily see ongoing seasonal sales to build excitement, and maximize engagement around special holidays and events.</p>
+          <p>After several rounds of discussion and refinement, we aligned as a team that this layout and flow were the best approach for updating the store.</p>
+
+          <figure class="case-figure">
+            <a class="case-zoom" href="images/ingress/store-journey.webp" tabindex="-1">
+              <img src="images/ingress/store-journey.webp" srcset="images/ingress/store-journey-small.webp 1000w, images/ingress/store-journey.webp 2500w" sizes="(min-width: 70em) 860px, 92vw" width="2500" height="459" loading="lazy"
+                alt="User journey flowchart for the store: from the map screen to the main menu; if the player wants to buy something, they tap Store and see a pop-up of featured or seasonal items. From the pop-up they can tap an item banner to see its details, or go on to the store landing screen and pick an item of interest. Either way, a confirmation pop-up leads to purchase confirmation. Each “no” loops back to the step before.">
+            </a>
+            <figcaption><span>The store’s user journey, from the map to a purchase.</span> <a class="case-full" href="images/ingress/store-journey.webp">View full size<span class="sr-only">: The store’s user journey, from the map to a purchase.</span></a></figcaption>
+          </figure>
+
+          <!-- These three wireframes had no captions on the old page; their names come from their file names -->
+          <ul class="case-screens" role="list">
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/wireframe-store-landing.webp" width="414" height="736" loading="lazy"
+                  alt="Wireframe of the store landing page: the wallet balance at the top, a three-column grid of item tiles (each with the item name, a square image, a quantity and a price), a row of category icons with the selected category named, and the items and portal keys counts at the bottom.">
+                <figcaption><span>Store Landing</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/wireframe-store-popup.webp" width="414" height="736" loading="lazy"
+                  alt="Wireframe of the store pop-up: a heading for featured items or the sale event name, two 16:9 featured item banners, each with a View Details button, and a Continue to the Store link.">
+                <figcaption><span>Store Pop Up</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/wireframe-item-selection.webp" width="414" height="736" loading="lazy"
+                  alt="Wireframe of an item’s details: the item name, a square item image with its quantity, a description, its rarity level, “Do you want to acquire this item?” and a price button.">
+                <figcaption><span>Item Selection</span></figcaption>
+              </figure>
+            </li>
+          </ul>
+
+          <p>Recognizing that players often ignore pop-ups, I prioritized the store landing page, directing players first to the CORE Subscription page. Seasonal sales were featured in pop-ups, aligning with player expectations for special offers.</p>
+          <p>I designed the store with a hybrid carousel-scroll layout, allowing players to easily swipe through different categories and view items. This layout makes navigation intuitive and reduces mental effort, leveraging gestures that players are already familiar with from other parts of the game.</p>
+          <p>Each tile now displays all the information a player needs before making a purchase, including the item name, image, quantity (for bundles), and price. Additionally, the player’s wallet was changed to green, giving the impression that they are “in the green” and have sufficient currency to make purchases.</p>
+          <p>Once the wireframes and flows were finalized, I created the new UI assets for the updated tiles, with no additional color exploration needed since the store already existed.</p>
+
+          <h3>Final Design</h3>
+          <ul class="case-screens" role="list">
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/store-map.webp" srcset="images/ingress/store-map-small.webp 600w, images/ingress/store-map.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The Ingress map: a dark, glowing city grid seen from above, with portals rising as columns of light and the player&#x27;s agent inside an orange range circle. The agent&#x27;s name and level are at the top, and item and portal key counts at the bottom.">
+                <figcaption><span>Map</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/store-main-menu.webp" srcset="images/ingress/store-main-menu-small.webp 600w, images/ingress/store-main-menu.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The main menu over the map: round icon buttons for Missions, Scores, Niantic Chat, Dronenet, Store, Attack, Inventory and COMM, with Settings, Events, Community and Nominations listed at the top right.">
+                <figcaption><span>Main Menu</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/store-popup.webp" srcset="images/ingress/store-popup-small.webp 600w, images/ingress/store-popup.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="A pop-up headed “Check out this new shit” that opens before the store, with two offers: Join C.O.R.E. (listing an inventory expansion, a CMU grant, a member medal and flair, an exclusive loadout and more) and a banner of a futuristic NL-1331X van, each with a View Details button, and Continue to the Store at the bottom.">
+                <figcaption><span>Pop Up featuring seasonal sales</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/store-core.webp" srcset="images/ingress/store-core-small.webp 600w, images/ingress/store-core.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The store opening on C.O.R.E. Member Benefits: inventory expansion, a member medal, codename flair, an exclusive loadout and a 1,000 CMU grant, then “Do you want to subscribe?” and a $100.00 / month button. The wallet, in green, shows 100,000,000 CMU, and a carousel of category icons runs along the bottom.">
+                <figcaption><span>Store Landing - CORE Subscription</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/store-avatars.webp" srcset="images/ingress/store-avatars-small.webp 600w, images/ingress/store-avatars.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The Avatars category: a grid of tiles for crystal-like avatars named Spiritualist, Skeptic, Alchemist, Dreamer and two Scanners, each priced at 50,000, with the category carousel swiped to Avatars at the bottom.">
+                <figcaption><span>Swiping Bottom Carousel to move between Categories</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/store-item-details.webp" srcset="images/ingress/store-item-details-small.webp 600w, images/ingress/store-item-details.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="Details for the Spiritualist avatar: a large purple crystal, “The Spiritualist archetype has access to deep wells of arcane knowledge”, “Do you want to acquire?” and a 50,000 price button.">
+                <figcaption><span>Item Details</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/store-item-owned.webp" srcset="images/ingress/store-item-owned-small.webp 600w, images/ingress/store-item-owned.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The Spiritualist avatar details when the player already owns it: the price button is replaced by an Equip button.">
+                <figcaption><span>Item if Player already owns and can equip</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/store-item-unavailable.webp" srcset="images/ingress/store-item-unavailable-small.webp 600w, images/ingress/store-item-unavailable.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The Avatars grid with vehicles and avatars: the owned Spiritualist tile is highlighted in gold and shows a dash instead of a price.">
+                <figcaption><span>Item unable to purchase</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/store-boosts.webp" srcset="images/ingress/store-boosts-small.webp 600w, images/ingress/store-boosts.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The Temporary Boosts category: tiles for blue and green fireworks, a beacon and Apex Mods, with bundle quantities shown in a box on each tile, and prices of 50,000.">
+                <figcaption><span>Temporary Boosts Page</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/store-boost-details.webp" srcset="images/ingress/store-boost-details-small.webp 600w, images/ingress/store-boost-details.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="Details for Enlightened Fireworks: a green firework burst with a quantity of 5, a description, “Do you want to acquire?”, a 50,000 price button and a list of what the bundle contains.">
+                <figcaption><span>Boosts Details</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/store-boost-confirmation.webp" srcset="images/ingress/store-boost-confirmation-small.webp 600w, images/ingress/store-boost-confirmation.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The purchase confirmation: Enlightened Fireworks ×5 glowing in the center of a dimmed store, with a Boosts icon below.">
+                <figcaption><span>Boost Purchase Confirmation</span></figcaption>
+              </figure>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 03 -->
+        <section class="case-section" id="quests" aria-labelledby="quests-title">
+          <h2 id="quests-title"><span class="case-num">03</span> Designing the Quest System</h2>
+          <p>It is a system that lets players view upcoming and available quests, check quest details, track their progress, and review completed quests.</p>
+
+          <div class="case-callout">
+            <h3>Objective</h3>
+            <p>To boost player engagement by introducing Quests that incorporate narrative and integrate tutorials into gameplay. Quests also encourage players to use items from their inventory, giving them a reason to make additional purchases from the store.</p>
+          </div>
+
+          <h3>Design Process</h3>
+          <p>I began by mapping the user journey using several personas and discovered that not all players would be interested in playing Quests. I also needed to create a clear entry point for accessing them.</p>
+          <p>My solution was to add a persistent floating icon on the main map, making Quests easily accessible and serving as a reminder of their presence. Players can view upcoming and available quests, check quest details, track progress, and review completed quests. Quests are entirely optional, but special rewards are offered to motivate players to participate.</p>
+
+          <h3>Final Design</h3>
+          <!-- Placeholder text such as "Title of the Quest Goes Here" is in the original screens -->
+          <ul class="case-screens" role="list">
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/quest-map.webp" srcset="images/ingress/quest-map-small.webp 600w, images/ingress/quest-map.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The Ingress map with a new floating quest icon at the right edge of the screen, above the bottom bar.">
+                <figcaption><span>Map with Floating Icon</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/quest-list.webp" srcset="images/ingress/quest-list-small.webp 600w, images/ingress/quest-list.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The Quests list: stacked purple cards, each with a placeholder quest title, a red countdown timer and a progress count.">
+                <figcaption><span>Quest List</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/quest-detail.webp" srcset="images/ingress/quest-detail-small.webp 600w, images/ingress/quest-detail.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="A quest’s details: the title, a countdown timer, a placeholder description, an orange progress bar at 635 out of 1,000, and a Reward Items panel.">
+                <figcaption><span>Quest Detail</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/quest-completed.webp" srcset="images/ingress/quest-completed-small.webp 600w, images/ingress/quest-completed.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The Quests list scrolled down, where completed quests turn gold and are marked Completed!">
+                <figcaption><span>Completed Quests</span></figcaption>
+              </figure>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 04 -->
+        <section class="case-section" id="scan-uploads" aria-labelledby="scan-uploads-title">
+          <h2 id="scan-uploads-title"><span class="case-num">04</span> Designing the Scan Upload Management System</h2>
+          <p>It is a system that allows players to locally store Portal Scans and upload them later when a Wi-Fi connection is available.</p>
+          <p>Portal scanning in <strong>Ingress</strong> is a feature where players capture 3D images of real-world portals (various real-world landmarks), creating detailed models of those locations.</p>
+
+          <div class="case-callout">
+            <h3>Objective</h3>
+            <p>To motivate players to submit more portal scans, since Niantic gains significant value from the free data contributed by its users.</p>
+          </div>
+
+          <h3>Design Process</h3>
+          <p>I began by researching the user journey to identify pain points players face when uploading portal scans. I discovered that many scans are large files, which can consume significant data if uploaded without Wi-Fi. Additionally, uploading multiple scans is cumbersome, as each scan must be accessed and uploaded individually.</p>
+          <p>After collaborating with product management and engineers, I proposed a solution: a dedicated section in the settings menu to manage all of a player’s portal scans. This system allows players to choose to upload scans later when connected to Wi-Fi. Players can also opt for a quick upload of all scans at once or enter the management interface to selectively upload or delete specific scans.</p>
+
+          <h3>Final Design</h3>
+          <p>I began by updating the tutorial to make portal scanning clearer and reduce player confusion. Next, I implemented the Scan Management System within the Settings menu, giving players a centralized place to manage their scans. Additionally, I added a Quick Scan option for those who preferred not to navigate the full management system.</p>
+
+          <figure class="case-figure">
+            <a class="case-zoom" href="images/ingress/scan-tutorial-flow.webp" tabindex="-1">
+              <img src="images/ingress/scan-tutorial-flow.webp" srcset="images/ingress/scan-tutorial-flow-small.webp 1000w, images/ingress/scan-tutorial-flow.webp 2376w" sizes="(min-width: 70em) 860px, 92vw" width="2376" height="2751" loading="lazy"
+                alt="Design board of the portal scanning flow in three rows of phone screens joined by arrows, with notes on colors and behavior. The first row goes from the map to a portal, its info page, the scanner with the meshing toggle off and on, and pop-ups to download Niantic Lightship AR’s scanner mesh, ending in success, failure, or “not approved”. The second row moves “Enable portal scanning” into a Portal Scanning section in Settings. The third row shows the same scanning flow when there’s an update to download.">
+            </a>
+            <figcaption><span>The portal scanning flow, with design notes.</span> <a class="case-full" href="images/ingress/scan-tutorial-flow.webp">View full size<span class="sr-only">: The portal scanning flow, with design notes.</span></a></figcaption>
+          </figure>
+
+          <figure class="case-figure">
+            <a class="case-zoom" href="images/ingress/scan-upload-flow.webp" tabindex="-1">
+              <img src="images/ingress/scan-upload-flow.webp" srcset="images/ingress/scan-upload-flow-small.webp 1000w, images/ingress/scan-upload-flow.webp 2500w" sizes="(min-width: 70em) 860px, 92vw" width="2500" height="2188" loading="lazy"
+                alt="Design board of two flows, with notes. The first row: map, main menu, Settings with new Upload All and Manage options, an upload confirmation when on cellular data, uploading progress, and no files waiting. The second row: map, main menu, Settings, the Manage Scans list grouped by file type, a partial upload, upload confirmation, Upload All with progress for each file, Upload Failed with Retry and Delete, and a delete confirmation. Notes list text and progress bar colors and what each file shows.">
+            </a>
+            <figcaption><span>The scan upload and Manage Scans flows, with design notes.</span> <a class="case-full" href="images/ingress/scan-upload-flow.webp">View full size<span class="sr-only">: The scan upload and Manage Scans flows, with design notes.</span></a></figcaption>
+          </figure>
+
+          <!-- The three headings below are new; the old page showed these three sets one after another without titles -->
+          <h4>The Portal Scanning Tutorial</h4>
+          <ul class="case-screens" role="list">
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/tutorial-map.webp" srcset="images/ingress/tutorial-map-small.webp 600w, images/ingress/tutorial-map.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The Ingress map: a dark, glowing city grid seen from above, with portals rising as columns of light and the player&#x27;s agent inside an orange range circle. The agent&#x27;s name and level are at the top, and item and portal key counts at the bottom.">
+                <figcaption><span>Main Map</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/tutorial-portal.webp" srcset="images/ingress/tutorial-portal-small.webp 600w, images/ingress/tutorial-portal.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="A portal up close, glowing green, with buttons for Status, Link, Hack and Charge around it.">
+                <figcaption><span>Portal</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/tutorial-portal-info.webp" srcset="images/ingress/tutorial-portal-info-small.webp 600w, images/ingress/tutorial-portal-info.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The portal’s info page: its name and address, a photo, the Scout Controller, its description, a Scan Portal button, and photos submitted by players.">
+                <figcaption><span>Portal Info</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/tutorial-scan-on.webp" srcset="images/ingress/tutorial-scan-on-small.webp 600w, images/ingress/tutorial-scan-on.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The scanner camera view with Scanner Mesh Enabled and an info button, a reminder to be aware of your surroundings and respectful of others while scanning, instructions to keep the portal in frame and walk slowly around it, 120 portal scans remaining, and a red record button.">
+                <figcaption><span>Scan On</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/tutorial-meshing.webp" srcset="images/ingress/tutorial-meshing-small.webp 600w, images/ingress/tutorial-meshing.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="A Meshing pop-up: an illustration of a phone circling a statue to scan it, placeholder explanation text, a reminder to stay aware of your surroundings, and an OK button.">
+                <figcaption><span>Explanation of Meshing</span></figcaption>
+              </figure>
+            </li>
+          </ul>
+
+          <h4>Uploading from Settings</h4>
+          <ul class="case-screens" role="list">
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/upload-map.webp" srcset="images/ingress/upload-map-small.webp 600w, images/ingress/upload-map.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The Ingress map: a dark, glowing city grid seen from above, with portals rising as columns of light and the player&#x27;s agent inside an orange range circle. The agent&#x27;s name and level are at the top, and item and portal key counts at the bottom.">
+                <figcaption><span>Main Map</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/upload-menu.webp" srcset="images/ingress/upload-menu-small.webp 600w, images/ingress/upload-menu.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The main menu over the map: round icon buttons for Missions, Scores, Niantic Chat, Dronenet, Store, Attack, Inventory and COMM, with Settings, Events, Community and Nominations listed at the top right.">
+                <figcaption><span>Menu</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/upload-settings.webp" srcset="images/ingress/upload-settings-small.webp 600w, images/ingress/upload-settings.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="Settings, with a Portal Scanning section: checkboxes to enable portal scanning and Niantic Lightning AR, “You have collected 00,000 scans pending upload”, and Upload All (000 MB) and Manage buttons.">
+                <figcaption><span>Settings</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/upload-warning.webp" srcset="images/ingress/upload-warning-small.webp 600w, images/ingress/upload-warning.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="A pop-up over Settings: “Do you want to upload now? You are about to upload 000 MB of data. If you are not on Wi-Fi, data rates may apply.” with Upload and Upload Later buttons.">
+                <figcaption><span>Warning</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/upload-uploading.webp" srcset="images/ingress/upload-uploading-small.webp 600w, images/ingress/upload-uploading.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="Settings while scans upload: an orange progress bar at 90%, with the Manage button moved left and a Cancel button on the right.">
+                <figcaption><span>Uploading</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/upload-none.webp" srcset="images/ingress/upload-none-small.webp 600w, images/ingress/upload-none.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="Settings once everything is uploaded: “You have no scans pending upload.”">
+                <figcaption><span>None to Upload</span></figcaption>
+              </figure>
+            </li>
+          </ul>
+
+          <h4>Managing Scans</h4>
+          <!-- On the old page, this set's "Settings" screen showed the "no scans pending upload" image by mistake; this uses the Settings screen shown in the flow above -->
+          <ul class="case-screens" role="list">
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/upload-map.webp" srcset="images/ingress/upload-map-small.webp 600w, images/ingress/upload-map.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The Ingress map: a dark, glowing city grid seen from above, with portals rising as columns of light and the player&#x27;s agent inside an orange range circle. The agent&#x27;s name and level are at the top, and item and portal key counts at the bottom.">
+                <figcaption><span>Main Map</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/upload-menu.webp" srcset="images/ingress/upload-menu-small.webp 600w, images/ingress/upload-menu.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The main menu over the map: round icon buttons for Missions, Scores, Niantic Chat, Dronenet, Store, Attack, Inventory and COMM, with Settings, Events, Community and Nominations listed at the top right.">
+                <figcaption><span>Menu</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/upload-settings.webp" srcset="images/ingress/upload-settings-small.webp 600w, images/ingress/upload-settings.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="Settings, with “You have collected 00,000 scans pending upload” and Upload All and Manage buttons.">
+                <figcaption><span>Settings</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/manage-scans-list.webp" srcset="images/ingress/manage-scans-list-small.webp 600w, images/ingress/manage-scans-list.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="4842" loading="lazy"
+                  alt="A long, scrolling Manage Scans screen: an Upload All (000 MB) button, then scans grouped into Portal Nominations, Portal Images and AR Scans, each with a count. Every scan shows a photo of the landmark, a file type icon, its name, type and size, and Upload and Delete buttons.">
+                <figcaption><span>Scans List</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/manage-partial-upload.webp" srcset="images/ingress/manage-partial-upload-small.webp 600w, images/ingress/manage-partial-upload.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="5061" loading="lazy"
+                  alt="Manage Scans after choosing some scans to upload: Upload All and Cancel All at the top, and the chosen scans showing orange progress bars and Cancel links in place of their buttons.">
+                <figcaption><span>Partial Upload</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/manage-upload-warning.webp" srcset="images/ingress/manage-upload-warning-small.webp 600w, images/ingress/manage-upload-warning.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="A pop-up over Manage Scans warning that the upload will use 000 MB of data, which may cost data charges off Wi-Fi, with Upload and Upload Later buttons.">
+                <figcaption><span>Upload Warning</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/manage-delete.webp" srcset="images/ingress/manage-delete-small.webp 600w, images/ingress/manage-delete.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="A pop-up over Manage Scans: “Do you want to delete this? [file type name]” with Delete and Cancel buttons.">
+                <figcaption><span>Delete</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/manage-upload-all.webp" srcset="images/ingress/manage-upload-all-small.webp 600w, images/ingress/manage-upload-all.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="4842" loading="lazy"
+                  alt="Manage Scans during Upload All: Cancel All at the top, each scan showing its progress, Upload complete, or Waiting to be uploaded, with a Cancel link.">
+                <figcaption><span>Upload All</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/manage-upload-failed.webp" srcset="images/ingress/manage-upload-failed-small.webp 600w, images/ingress/manage-upload-failed.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="Manage Scans after failed uploads: the scans say Upload Failed in red, with Retry and Delete buttons.">
+                <figcaption><span>Upload Failed</span></figcaption>
+              </figure>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 05 -->
+        <section class="case-section" id="fitrep" aria-labelledby="fitrep-title">
+          <h2 id="fitrep-title"><span class="case-num">05</span> Designing Adventure Sync: Weekly FitREP</h2>
+          <p>A weekly pop up that appears on launch that summarizes the player’s weekly total distance traveled and status of their Kinetic Capsule.</p>
+
+          <div class="case-callout">
+            <h3>Objective</h3>
+            <p>The objective is to encourage players to enable Adventure Sync and engage with the game outdoors. The COVID-19 pandemic has altered many players’ lifestyles, leading to reduced physical activity and, as a result, less time spent playing Ingress.</p>
+          </div>
+
+          <h3>Final Design</h3>
+          <p>I designed a popup that displays the player’s weekly total distance traveled and shows how it benefits their kinetic capsule. This both encourages players to get outside and rewards them for walking and engaging with the game.</p>
+          <!-- Captions are as on the old page. A few may not match their screens (for example, "Adventure Sync is not turned on" sits under the free Kinetic Capsule screen) -->
+          <ul class="case-screens" role="list">
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/fitrep-weekly.webp" srcset="images/ingress/fitrep-weekly-small.webp 600w, images/ingress/fitrep-weekly.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The Weekly FITREP pop-up for 2021-11-15 to 2021-11-21: Distance Walked at 45 km of 56 km with milestones at 8, 24 and 56 km; the Kinetic Capsule Program at 6.3 km of 8 km; Agent Profile Stats; a Turn On Adventure Sync button; and a Claim Reward button.">
+                <figcaption><span>Weekly FITREP</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/fitrep-below-level-4.webp" srcset="images/ingress/fitrep-below-level-4-small.webp 600w, images/ingress/fitrep-below-level-4.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The Weekly FITREP where the Kinetic Capsule Program says: “Sorry, you need to be at least Level 4 to unlock this feature.”">
+                <figcaption><span>If Player is not yet Level 4</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/fitrep-free-capsule.webp" srcset="images/ingress/fitrep-free-capsule-small.webp 600w, images/ingress/fitrep-free-capsule.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The Weekly FITREP where the Kinetic Capsule Program says: “Claim your FREE Kinetic Capsule from the store and start making things with it!” with a Go to Store button.">
+                <figcaption><span>Adventure Sync is not turned on</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/fitrep-go-to-inventory.webp" srcset="images/ingress/fitrep-go-to-inventory-small.webp 600w, images/ingress/fitrep-go-to-inventory.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The Weekly FITREP where the Kinetic Capsule Program says: “You can do things with your Kinetic Capsule! Go to your Inventory to do the things now!” with a Go to Inventory button.">
+                <figcaption><span>Unclaimed Free Kinetic Capsule</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/fitrep-capsule-full.webp" srcset="images/ingress/fitrep-capsule-full-small.webp 600w, images/ingress/fitrep-capsule-full.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The Weekly FITREP with the Kinetic Capsule Program bar full, at 8 km of 8 km.">
+                <figcaption><span>Turn on Adventure Sync</span></figcaption>
+              </figure>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 06 -->
+        <section class="case-section" id="scan-meter" aria-labelledby="scan-meter-title">
+          <h2 id="scan-meter-title"><span class="case-num">06</span> Designing the Portal Scan Meter</h2>
+          <p>A progress meter that displays how many scans have been uploaded to a portal and indicates which mods will be applied once the meter is full.</p>
+
+          <div class="case-callout">
+            <h3>Objective</h3>
+            <p>To motivate players to create more portal scans and increase overall gameplay engagement.</p>
+          </div>
+
+          <p>Many players don’t see the value in creating portal scans, and some may submit low-quality scans in protest. Fewer daily active users result in fewer players gathering at portals and engaging with the game.</p>
+
+          <h3>Final Design</h3>
+          <p>Added to the existing portal details screen, a progress meter displays the number of scans uploaded for a portal. Once the meter reaches 7 scans, a Rare Battle Beacon will be deployed on the portal at the end of the week. When the portal reaches 13 scans, a Fracker is deployed immediately.</p>
+          <!-- These screens had no captions on the old page; the captions here describe what each screen shows -->
+          <ul class="case-screens" role="list">
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/meter-portal-info.webp" srcset="images/ingress/meter-portal-info-small.webp 600w, images/ingress/meter-portal-info.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="A portal’s details with the new Scans Uploaded meter under its description: a bar running from red to green, at 7 of 7, with the cycle and a countdown.">
+                <figcaption><span>Portal details with the scan meter</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/meter-scan-on.webp" srcset="images/ingress/meter-scan-on-small.webp 600w, images/ingress/meter-scan-on.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The scanner camera view with Scanner Mesh Enabled, a reminder to be respectful of others while scanning, and a red record button.">
+                <figcaption><span>Scanner on</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/meter-scanning.webp" srcset="images/ingress/meter-scanning-small.webp 600w, images/ingress/meter-scanning.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="Scanning, at frame 5 of 8, with Upload Now (9MB), Wi-Fi recommended, Upload Later (Settings menu &gt; Portal Scanning) and Retake buttons.">
+                <figcaption><span>Scanning</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/meter-scan-a.webp" srcset="images/ingress/meter-scan-a-small.webp 600w, images/ingress/meter-scan-a.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="Back on the portal’s details, a message: “You can upload scans via the Settings menu.”">
+                <figcaption><span>Upload reminder</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/meter-scan-b.webp" srcset="images/ingress/meter-scan-b-small.webp 600w, images/ingress/meter-scan-b.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The scan meter at 7 of 7, with the message: “Rare Battle Beacon to be activated at end of Septicycle after Portal Scan upload completes.”">
+                <figcaption><span>Rare Battle Beacon</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/ingress/meter-scan-c.webp" srcset="images/ingress/meter-scan-c-small.webp 600w, images/ingress/meter-scan-c.webp 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The scan meter at 13 of 13, with the message: “Portal Fracker to be activated immediately after Portal Scan upload completes.”">
+                <figcaption><span>Fracker</span></figcaption>
+              </figure>
+            </li>
+          </ul>
+        </section>
+
+        <div class="case-end">
+          <a class="button" href="index.html#work">Back to All Projects</a>
+          <a class="button" href="index.html#contact">Get in Touch with Me</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- THEATER VIEW: tapping an image (or "View full size") opens it here, over a dark scrim. script.js fills in the image and caption. -->
+  <dialog class="theater" aria-label="Full-size image">
+    <button class="theater-close" type="button" aria-label="Close full-size image">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+    </button>
+    <div class="theater-stage">
+      <img class="theater-image" src="data:," alt="">
+    </div>
+    <p class="theater-caption"></p>
+  </dialog>
+
+  <footer class="site-footer"></footer>
+
+  <script src="script.js" defer></script>
+  <!-- Screen size menu: only appears when this file is opened from your computer -->
+  <script src="debug.js" defer></script>
+</body>
+</html>

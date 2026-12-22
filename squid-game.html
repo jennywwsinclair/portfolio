@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Squid Game: Unleashed | Jenny Sinclair</title>
+  <meta name="description" content="Squid Game: Unleashed at Netflix: designing the Crews social system for a multiplayer party royale mobile game. UI/UX case study by Jenny Sinclair.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Crect width='56' height='56' rx='14' fill='%235c6f84'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="index.html">
+        <!-- LOGO PLACEHOLDER: swap this white square for the real logo -->
+        <span class="logo" aria-hidden="true"></span>
+        <span>
+          <span class="brand-name">Jenny Sinclair</span>
+          <span class="brand-role">Product &amp; Game UI/UX</span>
+        </span>
+      </a>
+      <!-- Phones only: this button opens and closes the links below as a drop-down menu -->
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="menu-line-top" d="M4 7h16"/><path class="menu-line-middle" d="M4 12h16"/><path class="menu-line-bottom" d="M4 17h16"/></svg>
+        <span class="menu-label">Menu</span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html#work" aria-current="true">Work</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- PROJECT PAGE: Squid Game: Unleashed (Netflix). Text and images are from the old Squarespace page (jennywwsinclair.com/squid-game-unleashed). -->
+  <main class="case">
+    <section class="wrap case-intro" aria-labelledby="case-title">
+      <a class="case-back" href="index.html#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to All Projects</a>
+      <div class="case-head">
+        <div class="case-head-text">
+          <p class="case-eyebrow">Netflix · Product &amp; Game UI</p>
+          <h1 id="case-title">Squid Game: Unleashed</h1>
+          <p class="case-lede"><strong>Squid Game: Unleashed</strong> is a fast-paced <strong>multiplayer party royale</strong> mobile game based on the hit Netflix series <cite>Squid Game</cite>.</p>
+        </div>
+        <!-- The official Season 3 trailer stands in for key art, as on the old page. It's YouTube's privacy-friendly player. -->
+        <figure class="case-keyart">
+          <iframe src="https://www.youtube-nocookie.com/embed/vfYBFhunfsY" title="The official Season 3 trailer for Squid Game: Unleashed, on YouTube" width="854" height="480" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </figure>
+      </div>
+
+      <dl class="case-facts">
+        <div>
+          <dt>Role</dt>
+          <dd>UI/UX Designer</dd>
+        </div>
+        <div>
+          <dt>Social Pod</dt>
+          <dd>5 UI/UX Designers (including me), 2 Game Designers, 8 Engineers, 1 Producer</dd>
+        </div>
+        <div>
+          <dt>Company</dt>
+          <dd>Netflix<span>Boss Fight Entertainment</span></dd>
+        </div>
+        <div>
+          <dt>Genre</dt>
+          <dd>Multiplayer party royale</dd>
+        </div>
+        <div>
+          <dt>Platform</dt>
+          <dd>Mobile</dd>
+        </div>
+        <div>
+          <dt>Focus</dt>
+          <dd>A new social system<span>For the show’s third season</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <div class="wrap case-body">
+      <!-- "On this page": a list of the sections. On computers it stays beside the text while scrolling, and marks the section being read. -->
+      <nav class="case-toc" aria-labelledby="toc-title">
+        <p class="case-toc-title" id="toc-title">On This Page</p>
+        <ol role="list">
+          <li><a href="#overview"><span>01</span> Overview</a></li>
+          <li><a href="#design-process"><span>02</span> Design Process</a></li>
+          <li><a href="#crews"><span>03</span> The Crews System</a></li>
+          <li><a href="#find-a-player"><span>04</span> Find A Player</a></li>
+        </ol>
+      </nav>
+
+      <div class="case-content">
+        <!-- 01 -->
+        <section class="case-section" id="overview" aria-labelledby="overview-title">
+          <h2 id="overview-title"><span class="case-num">01</span> Overview</h2>
+          <p>Players compete in chaotic, last-player-standing matches made up of short, high-stakes mini-games that remix familiar challenges from the show with new twists. You can customize your character, play solo or with friends, and climb the ranks as you try to outlast everyone else.</p>
+          <p>The video above is the official Season 3 trailer for Squid Game: Unleashed.</p>
+
+          <h3>Background</h3>
+          <p>When I joined the project, Squid Game: Unleashed was already a massive success, ranking as the #1 free action game in 57 countries at its peak, with over 30 million installs. It was also the first title at Netflix Games that allowed players to play without a Netflix subscription. The launch was strategically scheduled to coincide with the highly anticipated second and third seasons of the show, positioning the game as a marketing extension intended to drive Netflix subscriptions.</p>
+
+          <ul class="case-stats" role="list">
+            <li><strong>#1</strong> free action game in 57 countries at its peak</li>
+            <li><strong>30M+</strong> installs</li>
+            <li><strong>1st</strong> Netflix Games title playable without a Netflix subscription</li>
+          </ul>
+
+          <p>The UI/UX team joined when developing for the third season of the series began, and was responsible for designing a new social system for the game. We worked with a team of outsourced engineers responsible for implementing half of the features we designed, which required managing and directing their work while addressing communication challenges.</p>
+
+          <h3>Key Objectives</h3>
+          <p>The key objectives center on driving engagement, growth, and ecosystem synergy within the Netflix platform. These include increasing player retention and daily active users through compelling gameplay loops, while funneling players toward watching <a class="case-link" href="https://en.wikipedia.org/wiki/Squid_Game"><cite>Squid Game</cite></a> on Netflix. Another priority is encouraging guest users to convert into Netflix subscribers by using the game as an accessible entry point. All experiences are designed to maintain Netflix’s design standards and align with existing hierarchy and flows. In addition, a social system within the game is used to boost engagement, strengthen community, and create natural pathways that bring players back into the Netflix app.</p>
+
+          <h3>Technical Constraints and Design Restrictions</h3>
+          <p>There were several key issues to address.</p>
+          <!-- On the old page these three were one paragraph; the card titles are new -->
+          <ul class="case-cards" role="list">
+            <li>
+              <p class="case-card-title">Netflix SDK Limits</p>
+              <p>Due to restrictions within the Netflix SDK, the game could not support its own standalone friends UI or friend management flow, since accessing other players’ account data is limited. This constraint directly impacted how social features could be designed and surfaced.</p>
+            </li>
+            <li>
+              <p class="case-card-title">Onboarding Load</p>
+              <p>When players first access Guilds and Parties, there is a large amount of information and onboarding content that needs to be clearly communicated without overwhelming them.</p>
+            </li>
+            <li>
+              <p class="case-card-title">Separate Chats</p>
+              <p>The system required separate chat experiences to properly distinguish between different privacy groups—such as guild, party, and other social contexts—while still keeping communication clear and easy to navigate.</p>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 02 -->
+        <section class="case-section" id="design-process" aria-labelledby="design-process-title">
+          <h2 id="design-process-title"><span class="case-num">02</span> Design Process</h2>
+          <p>For each new feature we tackled, several key questions needed to be addressed. This required close collaboration with Product, Engineering, Game Design, and stakeholders to define the purpose and direction of each feature.</p>
+
+          <ul class="case-cards case-cards-pairs" role="list">
+            <li>
+              <p class="case-card-title">Create A Crew (Guild)</p>
+              <p>What are the different scenarios a player can be in within the game, and how do those states impact the features they see when interacting with guilds? How does the experience differ for a player who is not in a guild, a regular guild member, or a guild leader?</p>
+            </li>
+            <li>
+              <p class="case-card-title">Find A Player</p>
+              <p>After a user finds another player, how do they add them as a friend? How can they block or report that player? What relevant information does the user expect to see when viewing a player’s profile?</p>
+            </li>
+            <li>
+              <p class="case-card-title">Parties</p>
+              <p>What does the user journey look like for a player who wants to join a party, start a party, or share a party invite? How does the experience differ for private versus public parties? And how are features like voice chat and muting handled along the way?</p>
+            </li>
+            <li>
+              <p class="case-card-title">Chats</p>
+              <p>How should different types of chats be displayed? For example, general chats, party chats, and guild chats. What kind of information should be shared or visible in each chat type?</p>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 03 -->
+        <section class="case-section" id="crews" aria-labelledby="crews-title">
+          <h2 id="crews-title"><span class="case-num">03</span> I Designed the Crews System</h2>
+          <p>In <strong>Squid Game: Unleashed</strong>, the crew system lets players form or join persistent groups of up to 32 people to play together and earn rewards. Crews provide a dedicated text chat and let members complete objectives and contests to earn crew reputation points that contribute to the crew’s weekly score. At the end of each week, the highest‑scoring crews receive exclusive cosmetic rewards. A player’s personal crew reputation resets if they leave and join a different crew.</p>
+
+          <div class="case-callout">
+            <h3>Objective</h3>
+            <p>To increase player engagement, retention, and social interaction. Crews give players a sense of community and belonging, encouraging collaboration on group objectives, competitions, or events. This fosters long-term play, as players return regularly to contribute to their Crew’s progress and earn exclusive rewards.</p>
+          </div>
+
+          <h3>Design Process</h3>
+          <p>This was a complex and time-intensive feature to design. I presented my designs multiple times to executives and leadership, navigating input from numerous stakeholders. The feature also had many requirements and design constraints due to the existing UI and UX of the game.</p>
+          <p>I collaborated closely with the game designers, providing feedback on their specifications and working together to create a wireframe that met everyone’s requirements.</p>
+          <p>In the short time frame allowed, we were able to narrow down an MVP of the entire Crews System. It would consist of a Crews Leaderboard, Creating a Crew, Joining a Crew, Open and Exclusive Crews, Promoting/Demoting within a Crew, and various edge cases.</p>
+          <p><strong>Note:</strong> Stakeholders requested visuals beyond basic grey box wireframes. I reused assets that were already in game.</p>
+
+          <h4>Player Has Not Unlocked Crews</h4>
+          <figure class="case-figure">
+            <img src="images/squid-game/locked.jpg" srcset="images/squid-game/locked-small.jpg 1000w, images/squid-game/locked.jpg 2500w" sizes="(min-width: 70em) 860px, 92vw" width="2500" height="1155" loading="lazy"
+              alt="The Crews tab before it unlocks: Find a Crew and Create tabs at the top, Find a Player, Crews and Leaderboard tabs down the left, and the notice “Crews unlock at Ladder Rank 10. Play more to unlock the feature.”">
+            <figcaption><span>Crews before they unlock, at Ladder Rank 10.</span></figcaption>
+          </figure>
+
+          <h4>Average Player is a Crew Member</h4>
+          <!-- The old page's heading said “Average Member is a Crew Member”; its captions said “Average Player”, used here -->
+          <ul class="case-shots" role="list">
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/member-overview.jpg" srcset="images/squid-game/member-overview-small.jpg 1000w, images/squid-game/member-overview.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="The My Crew tab: a card with the crew’s tag, name, flag, member count (000/100) and description, a View Crew button, the Message of the Day, and a pink Leave button with the warning “Leaving the crew will remove all your progress you’ve made in the crew.”">
+                <figcaption><span>Crew Overview</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/member-roster.jpg" srcset="images/squid-game/member-roster-small.jpg 1000w, images/squid-game/member-roster.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="The crew roster: members ranked by trophy score, with avatars, Join Party buttons, and a green online dot or “15d ago”. The crew’s total score and a 4d 1h countdown sit at the top, and a side panel shows the Message of the Day with a Crew Overview button.">
+                <figcaption><span>Crew Roster</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/member-profile.jpg" srcset="images/squid-game/member-profile-small.jpg 1000w, images/squid-game/member-profile.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="The crew roster with one member selected: a side panel shows their avatar, level 27, name and Member rank, with Add Friend, View Profile and Join Party buttons, and report and block icons.">
+                <figcaption><span>Viewing a Crew Member</span></figcaption>
+              </figure>
+            </li>
+          </ul>
+
+          <h4>Average Player Joins a Crew</h4>
+          <ul class="case-shots" role="list">
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/join-default.jpg" srcset="images/squid-game/join-default-small.jpg 1000w, images/squid-game/join-default.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="Find a Crew: a search field for a crew name or tag above a Recommended list of crews, each with a flag, name, tag, member count (000/100), and an Apply or Join button.">
+                <figcaption><span>Crews Default</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/join-exclusive-view.jpg" srcset="images/squid-game/join-exclusive-view-small.jpg 1000w, images/squid-game/join-exclusive-view.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="Search results with one crew selected: a side panel shows its score, name, flag, status, member count and motto, with Apply, View Crew and Report buttons. Another crew in the list has sent an invite, with Decline and Join buttons.">
+                <figcaption><span>Viewing an Exclusive Crew</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/join-exclusive-request.jpg" srcset="images/squid-game/join-exclusive-request-small.jpg 1000w, images/squid-game/join-exclusive-request.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="After applying to an exclusive crew: a Requests tab appears with a red dot, the crew’s row now has a pink Cancel button, and its side panel, marked Exclusive with a star, offers View Crew, Cancel and Report.">
+                <figcaption><span>Join Exclusive Crew</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/join-open-view.jpg" srcset="images/squid-game/join-open-view-small.jpg 1000w, images/squid-game/join-open-view.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="An open crew selected in the search results: its side panel offers Join, View Crew and Report.">
+                <figcaption><span>Viewing Open Crew</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/join-open-joined.jpg" srcset="images/squid-game/join-open-joined-small.jpg 1000w, images/squid-game/join-open-joined.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="After joining an open crew: its row and side panel show a pink Leave button.">
+                <figcaption><span>Joining Open Crew</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/join-search.jpg" srcset="images/squid-game/join-search-small.jpg 1000w, images/squid-game/join-search.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="Find a Crew with the search field selected and the phone’s keyboard open.">
+                <figcaption><span>Crew Search</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/join-search-results.jpg" srcset="images/squid-game/join-search-results-small.jpg 1000w, images/squid-game/join-search-results.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="Search Results: matching crews with Apply or Join buttons, and Decline and Join for a crew that sent an invite.">
+                <figcaption><span>Search Results</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/join-requests.jpg" srcset="images/squid-game/join-requests-small.jpg 1000w, images/squid-game/join-requests.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="The Requests tab in three groups: Crew Invites, with Cancel and Accept; Pending Approval (2/5); and Denied Requests, with a Reapply button.">
+                <figcaption><span>Requests</span></figcaption>
+              </figure>
+            </li>
+          </ul>
+
+          <h4>Average Player Waiting for Approval</h4>
+          <ul class="case-shots" role="list">
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/pending-none.jpg" srcset="images/squid-game/pending-none-small.jpg 1000w, images/squid-game/pending-none.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="The Requests tab with nothing in it, and the notice “You haven’t applied to any Crews.”">
+                <figcaption><span>No Applications</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/pending-approvals.jpg" srcset="images/squid-game/pending-approvals-small.jpg 1000w, images/squid-game/pending-approvals.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="Pending Approvals at the limit of 5/5, each crew with a pink Cancel button.">
+                <figcaption><span>Pending Approvals</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/pending-crew-details.jpg" srcset="images/squid-game/pending-crew-details-small.jpg 1000w, images/squid-game/pending-crew-details.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="Pending Approvals with one crew selected: a side panel shows the exclusive crew’s details, with View Crew and Report buttons.">
+                <figcaption><span>Viewing Crew Details</span></figcaption>
+              </figure>
+            </li>
+          </ul>
+
+          <h4>Player Creates a Crew</h4>
+          <ul class="case-shots" role="list">
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/create-empty.jpg" srcset="images/squid-game/create-empty-small.jpg 1000w, images/squid-game/create-empty.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="The empty Create form: Crew Name (up to 20 characters), Tag (3–4 characters), Region, and Motto (up to 128 characters), an Open Access / Exclusive Access switch, and a Create Crew button costing 500,000. A side panel lists the rules for each: the name and tag must be unique, and none of them may contain profanity or hateful language.">
+                <figcaption><span>Empty State</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/create-filled.jpg" srcset="images/squid-game/create-filled-small.jpg 1000w, images/squid-game/create-filled.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="The Create form filled in: the name “Sailor Moon” and tag “MOON”, each with a green check mark, the region United States, a motto, and the Create Crew button ready to press.">
+                <figcaption><span>Filled In</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/create-bad-tag.jpg" srcset="images/squid-game/create-bad-tag-small.jpg 1000w, images/squid-game/create-bad-tag.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="The Create form with a rejected tag: the tag field is outlined in red with the error “This tag violates our rules,” and the Create Crew button is greyed out.">
+                <figcaption><span>Inappropriate Tag</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/create-bad-name.jpg" srcset="images/squid-game/create-bad-name-small.jpg 1000w, images/squid-game/create-bad-name.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="The Create form with a rejected name and tag, both outlined in red: “This name violates our rules. Please try another.” and “This tag violates our rules.”">
+                <figcaption><span>Inappropriate Name and Tag</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/create-confirmation.jpg" srcset="images/squid-game/create-confirmation-small.jpg 1000w, images/squid-game/create-confirmation.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="A Create Crew? dialogue over the dimmed form: “Are you sure you want to pay $500,000 to create this Crew? CREWNAME [TAG]” with Cancel and Confirm buttons.">
+                <figcaption><span>Confirmation</span></figcaption>
+              </figure>
+            </li>
+          </ul>
+
+          <h4>Player is Crew Leader</h4>
+          <!-- On the old page this set was headed “Player Creates a Crew” by mistake, and two captions were cut off (“Playe” and “Player is Crew Leader -”); they're named here from the image files -->
+          <ul class="case-shots" role="list">
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/leader-admin.jpg" srcset="images/squid-game/leader-admin-small.jpg 1000w, images/squid-game/leader-admin.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="The leader’s Manage Crew tab: the crew card with an edit icon beside the tag, the Message of the Day in an editable box with an Update button, and a pink Disband button with the warning “This action is permanent and all data will be lost.” A red dot on Requests shows something new.">
+                <figcaption><span>Admin Manage</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/leader-roster.jpg" srcset="images/squid-game/leader-roster-small.jpg 1000w, images/squid-game/leader-roster.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="The leader’s view of the crew roster, with tabs for Find a Crew, Manage Crew and Requests, and a side panel with the Message of the Day and a Crew Overview button.">
+                <figcaption><span>Crew Roster</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/leader-pending.jpg" srcset="images/squid-game/leader-pending-small.jpg 1000w, images/squid-game/leader-pending.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="The leader’s Requests tab: Awaiting Approval (1/50), with Decline and Approve buttons, and Sent Crew Invites, each with a Cancel button.">
+                <figcaption><span>Pending Approvals</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/leader-edit.jpg" srcset="images/squid-game/leader-edit-small.jpg 1000w, images/squid-game/leader-edit.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="Editing the crew: the form is filled in with a new motto, and the button reads Edit Info, costing 250,000.">
+                <figcaption><span>Edit Crew</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/leader-manage.jpg" srcset="images/squid-game/leader-manage-small.jpg 1000w, images/squid-game/leader-manage.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="Manage Crew: the crew’s current name, tag, region and motto in the form, with an Edit Info button costing 250,000.">
+                <figcaption><span>Manage Crew</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/leader-update-confirmation.jpg" srcset="images/squid-game/leader-update-confirmation-small.jpg 1000w, images/squid-game/leader-update-confirmation.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="An Edit Crew? dialogue: “Are you sure you want to edit CREWNAME [TAG]?” with Cancel and Confirm buttons.">
+                <figcaption><span>Update Crew Confirmation</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/leader-kick-out.jpg" srcset="images/squid-game/leader-kick-out-small.jpg 1000w, images/squid-game/leader-kick-out.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="A Kick out Member? dialogue: “Are you sure you want to remove USERNAME12345678 from the crew? Your crew will lose USERNAME12345678’s progress.” with Cancel and Confirm buttons.">
+                <figcaption><span>Kicking Out a Member</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/leader-promote.jpg" srcset="images/squid-game/leader-promote-small.jpg 1000w, images/squid-game/leader-promote.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="The roster with an officer selected: for the leader, their side panel adds Promote +1, Demote −1 and a pink Kick Out button below Add Friend, View Profile and Join Party.">
+                <figcaption><span>Promotes Officer</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/leader-abdicate-panel.jpg" srcset="images/squid-game/leader-abdicate-panel-small.jpg 1000w, images/squid-game/leader-abdicate-panel.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="The roster after the leader hands over the crew: the new leader’s row has a crown, and their side panel shows the Leader rank with Add Friend, View Profile and Join Party buttons.">
+                <figcaption><span>New Leader’s Social Panel</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/leader-abdicate-confirmation.jpg" srcset="images/squid-game/leader-abdicate-confirmation-small.jpg 1000w, images/squid-game/leader-abdicate-confirmation.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="A Promote to Leader? dialogue: “Are you sure you want to promote USERNAME12345678 as leader? You will be demoted to officer.” with Cancel and Confirm buttons.">
+                <figcaption><span>Promotion Confirmation</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/leader-new-leader.jpg" srcset="images/squid-game/leader-new-leader-small.jpg 1000w, images/squid-game/leader-new-leader.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="A pop-up with the new leader’s avatar, level 74, and the Leader rank: “Nick8 is now the leader of MyCrewName.”">
+                <figcaption><span>New Leader</span></figcaption>
+              </figure>
+            </li>
+          </ul>
+
+          <h4>Crew Leaderboard</h4>
+          <!-- On the old page this set was headed “Player Creates a Crew” by mistake. Its last two captions were swapped; here each matches its screen -->
+          <ul class="case-shots" role="list">
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/board-crewless.jpg" srcset="images/squid-game/board-crewless-small.jpg 1000w, images/squid-game/board-crewless.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="The Crew Leaderboard for a player without a crew: “You don’t have a Crew yet. Join or Create one to earn Wild Tokens and Exclusive Cosmetics!” above the ranked crews, with a Rewards button, a 4d 1h countdown, and a side panel of three avatars with flaming halos: “The top 3 crews will receive a Limited Time Cosmetic: Shiny Metallic Tracksuit.”">
+                <figcaption><span>Leaderboard View</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/board-rewards.jpg" srcset="images/squid-game/board-rewards-small.jpg 1000w, images/squid-game/board-rewards.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="The Crew Leaderboard Rewards pop-up: the top 3 crews get the Shiny Metallic Tracksuit, and Wild Tokens go to every crew by rank: 50 for over 1,000 Crew Rep, 200 for the top 1,000, 500 for the top 100, and 1,000 for the top 10. Rewards are given out every Saturday; members earn Rep for their crew to secure rewards for everyone.">
+                <figcaption><span>Rewards Pop Up</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/board-crewed-main.jpg" srcset="images/squid-game/board-crewed-main-small.jpg 1000w, images/squid-game/board-crewed-main.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="The Crew Leaderboard for a player in a crew: “Earn Crew Rep to climb ranks and earn rewards!” with the player’s own crew pinned in pink above the ranked list, and the tracksuit reward panel.">
+                <figcaption><span>Crewed Player: Main</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/board-other-crew.jpg" srcset="images/squid-game/board-other-crew-small.jpg 1000w, images/squid-game/board-other-crew.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="Another crew selected on the leaderboard: its side panel shows its score, Exclusive status, member count and motto, with View Crew and Report buttons.">
+                <figcaption><span>Crewed Player: View Other Crew</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/board-other-roster.jpg" srcset="images/squid-game/board-other-roster-small.jpg 1000w, images/squid-game/board-other-roster.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="Another crew’s roster, titled “The Other Crew Name [TAG]”: ranked members with trophy scores and when they were last seen, and a side panel with their motto and a Crew Overview button.">
+                <figcaption><span>Crewed Player: View Other Crew’s Roster</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/board-own-roster.jpg" srcset="images/squid-game/board-own-roster-small.jpg 1000w, images/squid-game/board-own-roster.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="The player’s own crew roster, opened from the leaderboard, with Join Party buttons and the Message of the Day.">
+                <figcaption><span>Crewed Player: Your Own Crew’s Roster</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/board-own-crew.jpg" srcset="images/squid-game/board-own-crew-small.jpg 1000w, images/squid-game/board-own-crew.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="The player’s own crew selected on the leaderboard: its side panel shows the crew’s details, with View Crew and a pink Leave button.">
+                <figcaption><span>Crewed Player: View Your Own Crew</span></figcaption>
+              </figure>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 04 -->
+        <section class="case-section" id="find-a-player" aria-labelledby="find-a-player-title">
+          <h2 id="find-a-player-title"><span class="case-num">04</span> I Designed Find A Player</h2>
+
+          <div class="case-callout">
+            <h3>Objective</h3>
+            <p>To allow players to search for and locate other players in parties or crews, improving social interaction and connectivity within the game.</p>
+          </div>
+
+          <h3>Design Process</h3>
+          <p>The design for this feature was straightforward, and I followed the Crews layout to maintain consistency.</p>
+
+          <h3>Final Design</h3>
+          <!-- The same three screens as "Average Player Waiting for Approval" in the Crews section, as on the old page -->
+          <ul class="case-shots" role="list">
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/pending-none.jpg" srcset="images/squid-game/pending-none-small.jpg 1000w, images/squid-game/pending-none.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="The Requests tab with nothing in it, and the notice “You haven’t applied to any Crews.”">
+                <figcaption><span>No Applications</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/pending-approvals.jpg" srcset="images/squid-game/pending-approvals-small.jpg 1000w, images/squid-game/pending-approvals.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="Pending Approvals at the limit of 5/5, each crew with a pink Cancel button.">
+                <figcaption><span>Pending Approvals</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/squid-game/pending-crew-details.jpg" srcset="images/squid-game/pending-crew-details-small.jpg 1000w, images/squid-game/pending-crew-details.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="1155" loading="lazy"
+                  alt="Pending Approvals with one crew selected: a side panel shows the exclusive crew’s details, with View Crew and Report buttons.">
+                <figcaption><span>Viewing Crew Details</span></figcaption>
+              </figure>
+            </li>
+          </ul>
+        </section>
+
+        <div class="case-end">
+          <a class="button" href="index.html#work">Back to All Projects</a>
+          <a class="button" href="index.html#contact">Get in Touch with Me</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"></footer>
+
+  <script src="script.js" defer></script>
+  <!-- Screen size menu: only appears when this file is opened from your computer -->
+  <script src="debug.js" defer></script>
+</body>
+</html>

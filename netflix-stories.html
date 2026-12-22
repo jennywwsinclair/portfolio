@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Netflix Stories | Jenny Sinclair</title>
+  <meta name="description" content="Netflix Stories at Netflix: designing the Character Creator and Dialogue UI for Netflix’s interactive fiction game hub, plus character screens for Money Heist: Ultimate Choice. UI/UX case study by Jenny Sinclair.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Crect width='56' height='56' rx='14' fill='%235c6f84'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="index.html">
+        <!-- LOGO PLACEHOLDER: swap this white square for the real logo -->
+        <span class="logo" aria-hidden="true"></span>
+        <span>
+          <span class="brand-name">Jenny Sinclair</span>
+          <span class="brand-role">Product &amp; Game UI/UX</span>
+        </span>
+      </a>
+      <!-- Phones only: this button opens and closes the links below as a drop-down menu -->
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="menu-line-top" d="M4 7h16"/><path class="menu-line-middle" d="M4 12h16"/><path class="menu-line-bottom" d="M4 17h16"/></svg>
+        <span class="menu-label">Menu</span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html#work" aria-current="true">Work</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- PROJECT PAGE: Netflix Stories (Netflix). Text and images are from the old Squarespace page (jennywwsinclair.com/netflixstories). -->
+  <main class="case">
+    <section class="wrap case-intro" aria-labelledby="case-title">
+      <a class="case-back" href="index.html#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to All Projects</a>
+      <div class="case-head">
+        <div class="case-head-text">
+          <p class="case-eyebrow">Netflix · Product &amp; Game UI</p>
+          <h1 id="case-title">Netflix Stories</h1>
+          <p class="case-lede"><strong><cite>Netflix Stories</cite></strong> is a mobile interactive game included with a Netflix subscription where players experience <strong>visual-novel, choose-your-own-adventure</strong> gameplay.</p>
+        </div>
+        <!-- The Love Is Blind trailer (the debut story, and the first of the old page's four trailers) stands in for key art. The other three are in Overview. It's YouTube's privacy-friendly player. -->
+        <figure class="case-keyart">
+          <iframe src="https://www.youtube-nocookie.com/embed/g1yLliS6INE" title="The game trailer for Netflix Stories: Love Is Blind, on YouTube" width="854" height="480" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </figure>
+      </div>
+
+      <dl class="case-facts">
+        <div>
+          <dt>Role</dt>
+          <dd>UI/UX Designer<span>One of the first on the team</span></dd>
+        </div>
+        <div>
+          <dt>Company</dt>
+          <dd>Netflix<span>Boss Fight Entertainment</span></dd>
+        </div>
+        <div>
+          <dt>Genre</dt>
+          <dd>Interactive fiction<span>Visual novel, choose-your-own-adventure</span></dd>
+        </div>
+        <div>
+          <dt>Platform</dt>
+          <dd>Mobile<span>Included with a Netflix subscription</span></dd>
+        </div>
+        <div>
+          <dt>Stages</dt>
+          <dd>Concept to launch<span>Then live-ops updates, such as the Hub redesign and new stories</span></dd>
+        </div>
+        <div>
+          <dt>Focus</dt>
+          <dd>Character Creator and Dialogue UI<span>Plus character screens for <cite>Money Heist: Ultimate Choice</cite></span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <div class="wrap case-body">
+      <!-- "On this page": a list of the sections. On computers it stays beside the text while scrolling, and marks the section being read. -->
+      <nav class="case-toc" aria-labelledby="toc-title">
+        <p class="case-toc-title" id="toc-title">On This Page</p>
+        <ol role="list">
+          <li><a href="#overview"><span>01</span> Overview</a></li>
+          <li><a href="#character-creator"><span>02</span> Character Creator</a></li>
+          <li><a href="#dialogue-ui"><span>03</span> Dialogue UI</a></li>
+          <li><a href="#character-profiles"><span>04</span> Money Heist: Character Profiles</a></li>
+          <li><a href="#character-selection"><span>05</span> Money Heist: Character Selection</a></li>
+        </ol>
+      </nav>
+
+      <div class="case-content">
+        <!-- 01 -->
+        <section class="case-section" id="overview" aria-labelledby="overview-title">
+          <h2 id="overview-title"><span class="case-num">01</span> Overview</h2>
+          <p>Players customize their character, read through dialogue-driven scenes, and make choices that influence relationships and story outcomes in stories based on Netflix shows like <cite>Emily in Paris</cite>, <cite>Outer Banks</cite>, <cite>Love Is Blind</cite>, <cite>Selling Sunset</cite>, <cite>Perfect Match</cite>, <cite>Virgin River</cite>, and <cite>Sex Education</cite>.</p>
+          <p>The video above is the game trailer for Netflix Stories: <cite>Love Is Blind</cite>. Below are trailers for more of its stories.</p>
+
+          <!-- The old page showed four trailers together, captioned "Trailers for multiple stories in Netflix Stories" -->
+          <ul class="case-trailers" role="list">
+            <li>
+              <iframe src="https://www.youtube-nocookie.com/embed/xEd1rRRyokU" title="The official game trailer for Virgin River, on YouTube" width="854" height="480" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <p><cite>Virgin River</cite></p>
+            </li>
+            <li>
+              <iframe src="https://www.youtube-nocookie.com/embed/OTCKaWw3wFw" title="The official game trailer for Money Heist: Ultimate Choice, on YouTube" width="854" height="480" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <p><cite>Money Heist: Ultimate Choice</cite></p>
+            </li>
+            <li>
+              <iframe src="https://www.youtube-nocookie.com/embed/PxSdh8Dgm1g" title="The official game trailer for Emily in Paris: Netflix Stories, on YouTube" width="854" height="480" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <p><cite>Emily in Paris</cite></p>
+            </li>
+          </ul>
+
+          <h3>Background</h3>
+          <p>As one of the first UI/UX designers on the team, I helped shape the product from concept to launch and continued supporting it through live-ops updates such as the Hub redesign and new story additions. This marked Netflix’s first interactive fiction game featuring multiple major IPs and achieved 10 million downloads.</p>
+
+          <ul class="case-stats" role="list">
+            <li><strong>1st</strong> Netflix interactive fiction game featuring multiple major IPs</li>
+            <li><strong>10M</strong> downloads</li>
+          </ul>
+
+          <p>The game primarily functioned as a marketing extension for Netflix series, designed to maintain audience interest during gaps between seasons. To achieve this, the team focused on rapidly releasing a high volume of stories across multiple series. The goal was to immerse players in each show’s universe through emotionally engaging, romance-driven narratives, some of which included mature and sensual themes.</p>
+
+          <h3>Key Objectives</h3>
+          <p>Deliver an inclusive gaming experience by designing intuitive UX and accessible UI for players of all experience levels, while creating visually engaging interfaces. Support strong DAU and retention through thoughtful, player-centered design.</p>
+
+          <h3>Technical Constraints and Design Restrictions</h3>
+          <!-- One paragraph on the old page; split in two here for easier reading -->
+          <p>Designing Netflix’s first dedicated game hub required navigating uncharted territory while adhering to the platform’s existing UI/UX hierarchy and structure. Key decisions included determining game orientation, standardizing or customizing flows and screens, and defining the extent of game-specific UI. The challenge was to create an intuitive, user-friendly interface that also offered rich customization options to engage diverse player demographics.</p>
+          <p>The project operated on a fast-paced schedule, with Netflix aiming to release a new game roughly every month. Additionally, technical complexities—such as linking subscriber accounts to the hub and hosting multiple games within a single platform—required careful problem-solving to ensure a seamless experience.</p>
+        </section>
+
+        <!-- 02 -->
+        <section class="case-section" id="character-creator" aria-labelledby="character-creator-title">
+          <h2 id="character-creator-title"><span class="case-num">02</span> I Designed the Character Creator</h2>
+          <p>Originally intended for <strong><cite>Netflix Stories’</cite></strong> debut title, <a class="case-link" href="https://en.wikipedia.org/wiki/Love_Is_Blind_(American_TV_series)"><cite>Love Is Blind</cite></a>, this design was so successful that it became the <strong>foundational template for the entire hub</strong>. Each subsequent story used the same core structure while incorporating unique color palettes and visual elements tailored to its respective series.</p>
+
+          <div class="case-callout">
+            <h3>Objective</h3>
+            <p>To design a Character Creator that allows players to customize the main character to their preferences, with a scalable system capable of supporting future customization options. The experience was built in portrait orientation, and needs to ensure full-body visibility of the character.</p>
+          </div>
+
+          <h3>Design Process</h3>
+          <p>I began by researching competitor character creators, evaluating their strengths and weaknesses. This analysis helped identify key pain points to address, while also highlighting successful elements to refine and improve in our own design.</p>
+
+          <h4>Competitor Character Creators</h4>
+          <ul class="case-screens" role="list">
+            <li>
+              <figure class="case-figure">
+                <img src="images/netflix-stories/comp-episodes.jpg" srcset="images/netflix-stories/comp-episodes-small.jpg 600w, images/netflix-stories/comp-episodes.jpg 1080w" sizes="(min-width: 36em) 200px, 46vw" width="1080" height="2086" loading="lazy"
+                  alt="Episodes’ character creator: a character stands on a theater stage behind a text box asking “Which long hairstyle would you like?”, with six dark buttons over her body (four hairstyles, Change Color, and Back to Styles) and Prev, Last and Next buttons below.">
+                <figcaption><span><cite>Episodes</cite></span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/netflix-stories/comp-choices.jpg" srcset="images/netflix-stories/comp-choices-small.jpg 600w, images/netflix-stories/comp-choices.jpg 1080w" sizes="(min-width: 36em) 200px, 46vw" width="1080" height="2086" loading="lazy"
+                  alt="Choices’ character creator: a character in a blue lace bra and underwear, with arrows on each side to switch between preset looks, and a panel over her legs reading “Simple Blonde. Plain and braided.” with a “Choose this look!” button.">
+                <figcaption><span><cite>Choices</cite></span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/netflix-stories/comp-too-hot.jpg" srcset="images/netflix-stories/comp-too-hot-small.jpg 600w, images/netflix-stories/comp-too-hot.jpg 1080w" sizes="(min-width: 36em) 200px, 46vw" width="1080" height="2086" loading="lazy"
+                  alt="Too Hot to Handle’s character creator: a close-up of a shirtless character from the chest up, with hair, clothing and accessory tabs, a row of color swatches, and hairstyle portraits filling the bottom half of the screen above a Save Look button. A zoom icon sits at the top right.">
+                <figcaption><span><cite>Too Hot to Handle</cite></span></figcaption>
+              </figure>
+            </li>
+          </ul>
+
+          <p>My research revealed that none of the competitor character creators allowed players to minimize the customization panel to view the character’s full body. While <cite>Too Hot to Handle</cite> supported zooming in and out, it was still difficult to see the entire character at once. Other competitors, such as <cite>Choices</cite> and <cite>Episodes</cite>, introduced significant interface friction: navigating options required excessive tapping, reversing decisions was cumbersome, and players could not preview customization choices before selecting them. Instead, each option had to be applied to the character before its appearance could be evaluated.</p>
+          <p>I then conducted iterative wireframe explorations to assess layout efficiency and interaction patterns, with the goal of minimizing friction and creating a seamless, user-centered customization experience. I focused mostly on how to reveal the full body visibility of the character.</p>
+          <p><strong>Note:</strong> Stakeholders requested visuals beyond basic greybox wireframes.</p>
+
+          <h4>Wireframe Explorations</h4>
+          <!-- These had no captions on the old page; the captions are named from the image files (Outfit Selector A, B and C) -->
+          <ul class="case-screens" role="list">
+            <li>
+              <figure class="case-figure">
+                <img src="images/netflix-stories/wire-a.jpg" srcset="images/netflix-stories/wire-a-small.jpg 600w, images/netflix-stories/wire-a.jpg 1080w" sizes="(min-width: 36em) 200px, 46vw" width="1080" height="2086" loading="lazy"
+                  alt="Wireframe A: a character by a pool at night, cut off at the waist by a purple panel with hair, outfit and accessory tabs, a “Choose a Hairstyle” heading, color swatches and grey option tiles, plus a gold Finish! button and an expand icon at the top right.">
+                <figcaption><span>Option A</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/netflix-stories/wire-b-reveal.jpg" srcset="images/netflix-stories/wire-b-reveal-small.jpg 600w, images/netflix-stories/wire-b-reveal.jpg 1080w" sizes="(min-width: 36em) 200px, 46vw" width="1080" height="2086" loading="lazy"
+                  alt="Wireframe B with the panel open: the same purple panel of swatches and tiles, with a tab on its right edge to slide it away.">
+                <figcaption><span>Option B: Panel Open</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/netflix-stories/wire-b-hide.jpg" srcset="images/netflix-stories/wire-b-hide-small.jpg 600w, images/netflix-stories/wire-b-hide.jpg 1080w" sizes="(min-width: 36em) 200px, 46vw" width="1080" height="2086" loading="lazy"
+                  alt="Wireframe B with the panel hidden: the panel has slid off to the left, leaving only a tab to bring it back, and the character’s full body is visible.">
+                <figcaption><span>Option B: Panel Hidden</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/netflix-stories/wire-c-reveal.jpg" srcset="images/netflix-stories/wire-c-reveal-small.jpg 600w, images/netflix-stories/wire-c-reveal.jpg 1080w" sizes="(min-width: 36em) 200px, 46vw" width="1080" height="2086" loading="lazy"
+                  alt="Wireframe C with the panel open: a bottom sheet with a drag handle at the top, holding the tabs, swatches and option tiles, above a bar reading “Customize your character!” with a Finish! button.">
+                <figcaption><span>Option C: Panel Open</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/netflix-stories/wire-c-hide.jpg" srcset="images/netflix-stories/wire-c-hide-small.jpg 600w, images/netflix-stories/wire-c-hide.jpg 1080w" sizes="(min-width: 36em) 200px, 46vw" width="1080" height="2086" loading="lazy"
+                  alt="Wireframe C with the panel pulled down: only the drag handle and tabs show above the bottom bar, and the character’s full body is visible.">
+                <figcaption><span>Option C: Panel Hidden</span></figcaption>
+              </figure>
+            </li>
+          </ul>
+
+          <p>After aligning with stakeholders, engineers, and artists, we finalized the layout and moved into color exploration. The color palette was designed to align closely with the established <strong><cite>Love Is Blind</cite></strong> brand and visual theme.</p>
+          <p>This step was also used to explore shape language and refine the final design of each tile. I also collaborated closely with the Showrunner and writers to refine the UX flow. This step was critical for immersing the player while ensuring the pacing and tone aligned with the narrative.</p>
+
+          <h4>Color Exploration</h4>
+          <!-- These had no captions on the old page; the captions are new and describe each board -->
+          <ul class="case-shots" role="list">
+            <li>
+              <figure class="case-figure">
+                <a class="case-zoom" href="images/netflix-stories/color-02.jpg" tabindex="-1">
+                  <img src="images/netflix-stories/color-02-small.jpg" srcset="images/netflix-stories/color-02-small.jpg 1000w, images/netflix-stories/color-02.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="3538" loading="lazy"
+                    alt="Color exploration board, rows A to E. Each row runs the same six-screen flow for a character named Ripley (She/Her): a “Choose your name” and pronoun pop-up, the face and hair tabs, the outfit tab, the full body, and an “Are you sure you want to use this look?” confirmation. Rows A, D and E use purple panels with gold buttons, B uses pale yellow panels, and C uses gold panels.">
+                </a>
+                <figcaption><span>Color Exploration (Part 1 of 3)</span> <a class="case-full" href="images/netflix-stories/color-02.jpg">View full size<span class="sr-only">: Color Exploration, Part 1 of 3</span></a></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <a class="case-zoom" href="images/netflix-stories/color-03.jpg" tabindex="-1">
+                  <img src="images/netflix-stories/color-03-small.jpg" srcset="images/netflix-stories/color-03-small.jpg 1000w, images/netflix-stories/color-03.jpg 2500w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2500" height="3764" loading="lazy"
+                    alt="A second color exploration board, rows A to E, with the same six-screen flow in purple with gold, purple with pink, purple with teal, dark grey with mint, and dark grey with pink. A note at the bottom reads “E is the same as B, but with a different pop up dialogue.”">
+                </a>
+                <figcaption><span>Color Exploration (Part 2 of 3)</span> <a class="case-full" href="images/netflix-stories/color-03.jpg">View full size<span class="sr-only">: Color Exploration, Part 2 of 3</span></a></figcaption>
+              </figure>
+            </li>
+          </ul>
+
+          <figure class="case-figure">
+            <a class="case-zoom" href="images/netflix-stories/color-04.jpg" tabindex="-1">
+              <img src="images/netflix-stories/color-04-small.jpg" srcset="images/netflix-stories/color-04-small.jpg 1000w, images/netflix-stories/color-04.jpg 2500w" sizes="(min-width: 70em) 860px, 92vw" width="2500" height="1114" loading="lazy"
+                alt="A third color exploration board comparing six versions of the flow. A1: Green, saturated dialogues and saturated buttons. A2: Green, desaturated dialogues and desaturated buttons. A3: Green, desaturated dialogues and saturated buttons. B1: Purple, saturated dialogues and saturated buttons. B2: Purple, desaturated dialogues and desaturated buttons, with more detail on the gold. B3: Purple, saturated dialogues and saturated buttons, with more detail on the gold.">
+            </a>
+            <figcaption><span>Color Exploration (Part 3 of 3): green and purple, saturated and desaturated</span> <a class="case-full" href="images/netflix-stories/color-04.jpg">View full size<span class="sr-only">: Color Exploration, Part 3 of 3</span></a></figcaption>
+          </figure>
+
+          <h3>Final Design and Flow</h3>
+          <p>After exploring multiple iterations and working within technical limitations, we settled on a design that lets players see every customization option before applying it. The final reveal adds a sense of excitement, drawing players deeper into the game’s universe.</p>
+
+          <ul class="case-screens" role="list">
+            <li>
+              <figure class="case-figure">
+                <img src="images/netflix-stories/final-lead-in.jpg" srcset="images/netflix-stories/final-lead-in-small.jpg 600w, images/netflix-stories/final-lead-in.jpg 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="A story scene in a hallway with a red carpet: Sofia, in a red top and leopard-print skirt, says “Alright, BananaBreb, before you go into the Lounge and meet the other ladies, let’s get you ready.”">
+                <figcaption><span>Leading into the Character Creator</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/netflix-stories/final-face.jpg" srcset="images/netflix-stories/final-face-small.jpg 600w, images/netflix-stories/final-face.jpg 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The final Character Creator on the face tab: the name “Pizza” and “She / Her” with an edit button at the top, zoom in and out buttons, and a soft lavender panel of skin tone swatches and face portraits, with a collapse arrow, above “Customize your character!” and a Finish! button.">
+                <figcaption><span>Character Creator: Face Options</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/netflix-stories/final-hair.jpg" srcset="images/netflix-stories/final-hair-small.jpg 600w, images/netflix-stories/final-hair.jpg 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The hair tab, with face, hair, outfit and accessory icons, hair color swatches, and portraits showing curly and braided hairstyles.">
+                <figcaption><span>Character Creator: Hair Options</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/netflix-stories/final-outfit.jpg" srcset="images/netflix-stories/final-outfit-small.jpg 600w, images/netflix-stories/final-outfit.jpg 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The outfit tab: tiles of outfits on grey mannequins, such as a floral top with denim shorts and a cream jacket with a skirt, with the selected tile highlighted in lavender.">
+                <figcaption><span>Character Creator: Outfit Options</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/netflix-stories/final-full-body.jpg" srcset="images/netflix-stories/final-full-body-small.jpg 600w, images/netflix-stories/final-full-body.jpg 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The panel collapsed to show the character in a houndstooth top, with left and right arrows to switch outfits and an up arrow to bring the panel back.">
+                <figcaption><span>Character Creator: Full Body</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/netflix-stories/final-reveal.jpg" srcset="images/netflix-stories/final-reveal-small.jpg 600w, images/netflix-stories/final-reveal.jpg 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The reveal: the finished character, in a white wrap top, mustard scarf and flared jeans, stands in a bedroom surrounded by sparkles.">
+                <figcaption><span>Customized Character Reveal</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/netflix-stories/final-in-game.jpg" srcset="images/netflix-stories/final-in-game-small.jpg 600w, images/netflix-stories/final-in-game.jpg 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="Back in the story, the customized character, BananaBreb, stands in the hallway and asks “How do I look?”">
+                <figcaption><span>Customized Character in Game</span></figcaption>
+              </figure>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 03 -->
+        <section class="case-section" id="dialogue-ui" aria-labelledby="dialogue-ui-title">
+          <h2 id="dialogue-ui-title"><span class="case-num">03</span> I Designed the Dialogue UI</h2>
+          <p>Like the Character Creator, the Dialogue UI was originally intended for <strong><cite>Netflix Stories’</cite></strong> debut title, <a class="case-link" href="https://en.wikipedia.org/wiki/Love_Is_Blind_(American_TV_series)"><cite>Love Is Blind</cite></a>. This design became the foundational template for the entire hub, with each subsequent story using the same core structure.</p>
+
+          <div class="case-callout">
+            <h3>Objective</h3>
+            <p>To create a Dialogue UI that could scale across all hub games, ensuring accessibility per WCAG guidelines and minimizing visual fatigue for players during extended reading. The dialogue UI should visually distinguish between spoken dialogue, choice buttons, critical choices, narrative text, internal thoughts, and scene changes.</p>
+          </div>
+
+          <h3>Design Process</h3>
+          <p>I conducted extensive research on graphic novels, manga, and competitor interactive fiction games to understand how dialogue presentation affects readability and engagement. From this research, I identified that the most effective speech bubbles relied on distinct shape language, which I then applied to differentiate spoken dialogue, narrative text, internal thoughts, and choice options.</p>
+          <p>Next, I explored color palettes with a focus on reducing eye strain and adhering to WCAG accessibility guidelines. Bright white backgrounds caused fatigue on backlit screens, so I prioritized soft, neutral colors with appropriate contrast to ensure long-term readability without clashing with the colorful background art.</p>
+          <p>To optimize user interaction, dialogue was centered on the screen, keeping the user’s natural focal point in mind. Interactive buttons were anchored in the lower half of the screen for easier tapping, while critical choices were distributed across the screen and paired with images to visually signal their importance. This layout allowed players to scan options thoughtfully and make deliberate decisions.</p>
+          <p>Through iterative testing and collaboration with stakeholders, this approach resulted in a dialogue system that is visually clear, accessible, and immersive, enhancing player engagement and supporting the overall storytelling experience.</p>
+
+          <h3>Final Design</h3>
+          <p>After extensive iteration, collaboration, and user testing, I determined the optimal shape and color combinations for the dialogue UI. Soft gradients added depth to the elements and reduced eye strain, making long reading sessions more comfortable. The design also clearly distinguished tappable buttons from non-interactive elements, improving usability.</p>
+          <p>The dialogue UI was so successful that the team adopted this design as the standard template for all subsequent Netflix Stories games.</p>
+
+          <ul class="case-screens" role="list">
+            <li>
+              <figure class="case-figure">
+                <img src="images/netflix-stories/dialogue-speech.jpg" srcset="images/netflix-stories/dialogue-speech-small.jpg 600w, images/netflix-stories/dialogue-speech.jpg 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="Spoken dialogue in a TV studio scene: a soft white speech box with a dark name tag reading “Character” and placeholder text, above four dark, rounded choice buttons with a few words in each picked out in gold.">
+                <figcaption><span>Speech with Choices</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/netflix-stories/dialogue-internal.jpg" srcset="images/netflix-stories/dialogue-internal-small.jpg 600w, images/netflix-stories/dialogue-internal.jpg 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="Internal thoughts: the same scene, but the text sits in a pill-shaped thought bubble with three small circles trailing up from it, above the four choice buttons.">
+                <figcaption><span>Internal Thoughts with Choices</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/netflix-stories/dialogue-critical-choice.jpg" srcset="images/netflix-stories/dialogue-critical-choice-small.jpg 600w, images/netflix-stories/dialogue-critical-choice.jpg 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="A critical choice in a city apartment: a dark prompt box at the top, and four large choice cards spread down the screen, each showing two characters above its text.">
+                <figcaption><span>Critical Choice with Prompt</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/netflix-stories/dialogue-alert.jpg" srcset="images/netflix-stories/dialogue-alert-small.jpg 600w, images/netflix-stories/dialogue-alert.jpg 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="The speech-with-choices screen with a glowing gold banner at the top reading “This is an important decision!”">
+                <figcaption><span>Important Alert</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/netflix-stories/dialogue-narration.jpg" srcset="images/netflix-stories/dialogue-narration-small.jpg 600w, images/netflix-stories/dialogue-narration.jpg 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="Narration: a dark, square-cornered text box with a thin gold edge, with no name tag, over the TV studio scene.">
+                <figcaption><span>Narration</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/netflix-stories/dialogue-scene-change.jpg" srcset="images/netflix-stories/dialogue-scene-change-small.jpg 600w, images/netflix-stories/dialogue-scene-change.jpg 1242w" sizes="(min-width: 36em) 200px, 46vw" width="1242" height="2208" loading="lazy"
+                  alt="A scene change: the narration box alone in the middle of a black screen.">
+                <figcaption><span>Scene Change</span></figcaption>
+              </figure>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 04 -->
+        <section class="case-section" id="character-profiles" aria-labelledby="character-profiles-title">
+          <h2 id="character-profiles-title"><span class="case-num">04</span> I Designed the Character Profile Screens for <cite>Money Heist: Ultimate Choice</cite></h2>
+          <p>This system was designed as a standalone experience, as this title was the only Netflix Stories game not integrated into the central Hub.</p>
+
+          <div class="case-callout">
+            <h3>Objective</h3>
+            <p>The goal was to create a character profile experience that lets players select any character and dive into their biography, gameplay notes, and an unlockable image gallery, while fully capturing the look and feel of <cite>Money Heist</cite>.</p>
+          </div>
+
+          <h3>Design Restrictions</h3>
+          <p><cite>Money Heist</cite> theme colors (red and green) conflict with WCAG and Netflix Accessibility guidelines.</p>
+
+          <h3>Design Process</h3>
+          <p>As a standalone title outside the central Hub, the game required bespoke systems and UI, with a graphic-novel-inspired art direction that matched the series’ high-energy tone. I started by experimenting with different layouts and color combinations.</p>
+
+          <figure class="case-figure">
+            <a class="case-zoom" href="images/netflix-stories/heist-explorations.jpg" tabindex="-1">
+              <img src="images/netflix-stories/heist-explorations-small.jpg" srcset="images/netflix-stories/heist-explorations-small.jpg 1000w, images/netflix-stories/heist-explorations.jpg 2500w" sizes="(min-width: 70em) 860px, 92vw" width="2500" height="1449" loading="lazy"
+                alt="Layout and color explorations, rows A to C, each showing four landscape screens for the character Tokyo (Silene Oliveira): character selection, Bio, Notes and Gallery. A is dark green with red banners and a grid of characters, some locked. B has a red-and-white sidebar of tabs with the content on pale mint. C is light pink, with a row of round character portraits and Tokyo large in the center, and Bio, Notes and Gallery tabs across the top.">
+            </a>
+            <figcaption><span>Layout and color explorations</span> <a class="case-full" href="images/netflix-stories/heist-explorations.jpg">View full size<span class="sr-only">: Layout and color explorations</span></a></figcaption>
+          </figure>
+
+          <h3>Final Design</h3>
+          <p>To present dense information without overwhelming players, I designed layouts using carousel scroll functions that improved content discoverability while reducing cognitive load. High-contrast color choices were applied to meet accessibility standards and support color-blind users, ensuring key red and green UI elements remained clearly distinguishable and legible across all screens. The final layout was tested against multiple types of color blindness to validate accessibility.</p>
+
+          <figure class="case-figure">
+            <a class="case-zoom" href="images/netflix-stories/heist-color-blindness.jpg" tabindex="-1">
+              <img src="images/netflix-stories/heist-color-blindness-small.jpg" srcset="images/netflix-stories/heist-color-blindness-small.jpg 1000w, images/netflix-stories/heist-color-blindness.jpg 2160w" sizes="(min-width: 70em) 860px, 92vw" width="2160" height="1853" loading="lazy"
+                alt="Color blindness test: the four final screens shown five times, labeled Normal, Green-Weak/Deuteranomaly, Red-Weak/Protanomaly, Red-Blind/Protanopia, and Green-Blind/Deuteranopia. In every row the yellow selected tab, white buttons and dark panels stay distinct, while Tokyo’s red jumpsuit shifts to orange, brown or olive.">
+            </a>
+            <figcaption><span>The final layout, tested against four types of color blindness</span> <a class="case-full" href="images/netflix-stories/heist-color-blindness.jpg">View full size<span class="sr-only">: The final layout, tested against four types of color blindness</span></a></figcaption>
+          </figure>
+
+          <ul class="case-shots" role="list">
+            <li>
+              <figure class="case-figure">
+                <img src="images/netflix-stories/heist-selection.jpg" srcset="images/netflix-stories/heist-selection-small.jpg 1000w, images/netflix-stories/heist-selection.jpg 2208w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2208" height="1242" loading="lazy"
+                  alt="Character Selection on a dark teal background patterned with masks: a row of round character portraits with Tokyo enlarged in the center on a yellow circle, her name below, and The Staff, The Team (selected, in yellow) and The Hostages buttons along the bottom. Exit Game and Back buttons sit at the top left, settings and menu at the top right.">
+                <figcaption><span>Character Selection</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/netflix-stories/heist-bio.jpg" srcset="images/netflix-stories/heist-bio-small.jpg 1000w, images/netflix-stories/heist-bio.jpg 2208w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2208" height="1242" loading="lazy"
+                  alt="Character Bio: Tokyo in a red jumpsuit on the left, with her name on a red banner and two relationship meters. On the right, Bio, Notes and Gallery tabs above a scrolling dark panel listing her name, alias, age, height, eye color, hair color, last known sighting (Madrid, July 2016) and an incident summary.">
+                <figcaption><span>Character Bio</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/netflix-stories/heist-notes.jpg" srcset="images/netflix-stories/heist-notes-small.jpg 1000w, images/netflix-stories/heist-notes.jpg 2208w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2208" height="1242" loading="lazy"
+                  alt="Character Notes: the Notes tab selected, with a scrolling panel headed “Sydney’s Notes:” and paragraphs of placeholder text.">
+                <figcaption><span>Character Notes</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/netflix-stories/heist-gallery.jpg" srcset="images/netflix-stories/heist-gallery-small.jpg 1000w, images/netflix-stories/heist-gallery.jpg 2208w" sizes="(min-width: 70em) 422px, (min-width: 43em) 46vw, 92vw" width="2208" height="1242" loading="lazy"
+                  alt="Character Unlockable Gallery: the Gallery tab selected, with a scrolling grid of photos from the show. Locked tiles show a mask with a red label: “Locked. Find a personal fact about Tokyo.” A red dot marks a newly unlocked photo.">
+                <figcaption><span>Character Unlockable Gallery</span></figcaption>
+              </figure>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 05 -->
+        <section class="case-section" id="character-selection" aria-labelledby="character-selection-title">
+          <h2 id="character-selection-title"><span class="case-num">05</span> I Designed the Character Selection Screen for <cite>Money Heist: Ultimate Choice</cite></h2>
+          <p>This system was designed as a standalone experience, as this title was the only Netflix Stories game not integrated into the central Hub.</p>
+
+          <div class="case-callout">
+            <h3>Objective</h3>
+            <p>To design a landscape-oriented character selection screen that displays all available characters at once, allowing players to choose a character, select a custom name, and select a pronoun.</p>
+          </div>
+
+          <h3>Final Design</h3>
+          <p>I implemented a carousel-based selection system that prioritizes the center character as the active state, using depth, opacity, and blur to visually de-emphasize non-selected characters while keeping them visible. Name and pronoun selection are handled through left and right cycling controls, allowing users to quickly iterate through options without leaving the screen.</p>
+
+          <ul class="case-shots" role="list">
+            <li>
+              <figure class="case-figure">
+                <img src="images/netflix-stories/select-character.jpg" width="1334" height="750" loading="lazy"
+                  alt="Five characters in a row against a night-time city, with a blonde woman in a white tank top in front and the others faded and blurred behind her. A bar along the bottom reads “Swipe to choose your player” with a purple next arrow.">
+                <figcaption><span>Character Selection Screen</span></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <img src="images/netflix-stories/select-name-pronoun.jpg" width="1334" height="750" loading="lazy"
+                  alt="The chosen character on the left, and a dark panel on the right with Name: Sydney and Pronoun: She / Her, each between purple left and right arrows. The bottom bar reads “Choose your name and pronoun” with a back arrow and a Done! button.">
+                <figcaption><span>Character Name and Pronoun Screen</span></figcaption>
+              </figure>
+            </li>
+          </ul>
+        </section>
+
+        <div class="case-end">
+          <a class="button" href="index.html#work">Back to All Projects</a>
+          <a class="button" href="index.html#contact">Get in Touch with Me</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- THEATER VIEW: tapping an image (or "View full size") opens it here, over a dark scrim. script.js fills in the image and caption. -->
+  <dialog class="theater" aria-label="Full-size image">
+    <button class="theater-close" type="button" aria-label="Close full-size image">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+    </button>
+    <div class="theater-stage">
+      <img class="theater-image" src="data:," alt="">
+    </div>
+    <p class="theater-caption"></p>
+  </dialog>
+
+  <footer class="site-footer"></footer>
+
+  <script src="script.js" defer></script>
+  <!-- Screen size menu: only appears when this file is opened from your computer -->
+  <script src="debug.js" defer></script>
+</body>
+</html>

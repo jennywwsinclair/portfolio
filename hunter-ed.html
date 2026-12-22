@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hunter-Ed+ | Jenny Sinclair</title>
+  <meta name="description" content="Hunter-Ed+ at Kalkomey: a gamified, mobile-first hunter safety course. Product design case study by Jenny Sinclair.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Crect width='56' height='56' rx='14' fill='%235c6f84'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="index.html">
+        <!-- LOGO PLACEHOLDER: swap this white square for the real logo -->
+        <span class="logo" aria-hidden="true"></span>
+        <span>
+          <span class="brand-name">Jenny Sinclair</span>
+          <span class="brand-role">Product &amp; Game UI/UX</span>
+        </span>
+      </a>
+      <!-- Phones only: this button opens and closes the links below as a drop-down menu -->
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="menu-line-top" d="M4 7h16"/><path class="menu-line-middle" d="M4 12h16"/><path class="menu-line-bottom" d="M4 17h16"/></svg>
+        <span class="menu-label">Menu</span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html#work" aria-current="true">Work</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- PROJECT PAGE: Hunter-Ed+ (Kalkomey). Text is from the old Squarespace page (jennywwsinclair.com/ridgeline). -->
+  <main class="case">
+    <section class="wrap case-intro" aria-labelledby="case-title">
+      <a class="case-back" href="index.html#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to All Projects</a>
+      <div class="case-head">
+        <div class="case-head-text">
+          <p class="case-eyebrow">Kalkomey · Product &amp; Game UI</p>
+          <h1 id="case-title">Hunter-Ed+: Gamified, Mobile-First Hunter Safety Education</h1>
+          <p class="case-lede"><strong>Hunter-Ed+</strong> is an <strong>upcoming</strong>, state-approved interactive hunter safety education program designed to fulfill mandatory licensing requirements through gamified, scenario-based learning.</p>
+        </div>
+        <figure class="case-keyart">
+          <img src="images/hunter-ed/key-art.webp" srcset="images/hunter-ed/key-art-small.webp 1000w, images/hunter-ed/key-art.webp 2400w" sizes="(min-width: 60em) 640px, 92vw" width="2400" height="1784" fetchpriority="high"
+            alt="Hunter-Ed+ key art: a stag in a misty golden field beside the Hunter-Ed+ logo, four landscape phone screens from the app (the course start screen, an instructor's dialogue, a lesson on ammunition parts, and a rifle on a workbench during a practical), and a phone held sideways showing a scenario question. The text reads: “Hunter-Ed+ turns hunter safety education into an interactive gaming experience where you tackle real-world scenarios, build essential skills, and earn your hunter education certification online. Imagine learning how to hunt anytime, anywhere… and having fun doing it!”">
+        </figure>
+      </div>
+
+      <dl class="case-facts">
+        <div>
+          <dt>Role</dt>
+          <dd>Product Designer<span>UI/UX Design and Research, Creative Direction, Game Design</span></dd>
+        </div>
+        <div>
+          <dt>Team Size</dt>
+          <dd>3 Engineers, 1 Product Manager/Writer, 1 Artist, and Me</dd>
+        </div>
+        <div>
+          <dt>Company</dt>
+          <dd>Kalkomey Enterprises, LLC</dd>
+        </div>
+        <div>
+          <dt>Platform</dt>
+          <dd>Mobile and web</dd>
+        </div>
+        <div>
+          <dt>Years</dt>
+          <dd>2025–2026</dd>
+        </div>
+        <div>
+          <dt>Release</dt>
+          <dd>Slated for Spring 2027</dd>
+        </div>
+      </dl>
+    </section>
+
+    <div class="wrap case-body">
+      <!-- "On this page": a list of the sections. On computers it stays beside the text while scrolling, and marks the section being read. -->
+      <nav class="case-toc" aria-labelledby="toc-title">
+        <p class="case-toc-title" id="toc-title">On This Page</p>
+        <ol role="list">
+          <li><a href="#overview"><span>01</span> Overview</a></li>
+          <li><a href="#core-loop"><span>02</span> The Core Loop</a></li>
+          <li><a href="#evolving-ui"><span>03</span> Evolving the UI</a></li>
+          <li><a href="#pivots"><span>04</span> Pivots &amp; Scope</a></li>
+          <li><a href="#visual-evolution"><span>05</span> Visual Evolution</a></li>
+          <li><a href="#field-day"><span>06</span> Field Day Practicals</a></li>
+          <li><a href="#system-architecture"><span>07</span> System Architecture</a></li>
+          <li><a href="#interactives"><span>08</span> Foundational Interactives</a></li>
+        </ol>
+      </nav>
+
+      <div class="case-content">
+        <!-- 01 -->
+        <section class="case-section" id="overview" aria-labelledby="overview-title">
+          <h2 id="overview-title"><span class="case-num">01</span> Overview</h2>
+          <p>Once launched, the platform will replace traditional text-heavy coursework with self-paced interactive simulations and role-playing modules that cover firearm safety, hunting ethics, state regulations, and wildlife conservation.</p>
+          <p>It will offer beginner hunters a practical, engaging way to test their decision-making in real-world hunting scenarios while earning their official hunter education certification online.</p>
+
+          <h3>Background</h3>
+          <p>As the mobile-first evolution of ilearntohunt and hunter-ed, <strong>hunter-ed+</strong> brings Kalkomey’s state-approved safety curriculum directly to modern smartphones. Modeled after boat-ed+, it packages essential lessons on firearm safety, ethics, and conservation into an intuitive, bite-sized mobile experience; making certification engaging and accessible anywhere. This course is meant to be on mobile device and web. It is slated for release in Spring 2027.</p>
+
+          <h3>Key Objectives</h3>
+          <p>Gamify the core experience to boost engagement and expand market reach, while establishing modular game mechanics and a scalable UI template to streamline future course production.</p>
+
+          <ul class="case-stats" role="list">
+            <li><strong>51</strong> course variants: 1 federal + 50 state-specific</li>
+            <li><strong>5</strong> trails (chapters), each ending in a practical and an exam</li>
+            <li><strong>6 months</strong> on a rapid timeline, with a lean team</li>
+          </ul>
+
+          <h3>Technical Constraints and Design Restrictions</h3>
+          <ul class="case-cards" role="list">
+            <li>
+              <p class="case-card-title">Standards &amp; Rigor</p>
+              <p>Strict IHEA compliance, mandated Bloom's Taxonomy levels per chapter, high content reuse, and 51 course variants (1 federal + 50 state-specific).</p>
+            </li>
+            <li>
+              <p class="case-card-title">UX &amp; Mechanics</p>
+              <p>RPG-style gamification with redesigned mobile-first mechanics in a landscape/web layout.</p>
+            </li>
+            <li>
+              <p class="case-card-title">Project Realities</p>
+              <p>Rapid 6-month timeline, lean team size, and shifting direction and scope due to leadership changes.</p>
+            </li>
+          </ul>
+
+          <figure class="case-figure">
+            <a class="case-zoom" href="images/hunter-ed/research-personas.webp" tabindex="-1">
+              <img src="images/hunter-ed/research-personas.webp" srcset="images/hunter-ed/research-personas-small.webp 1000w, images/hunter-ed/research-personas.webp 2400w" sizes="(min-width: 70em) 860px, 92vw" width="2400" height="2240" loading="lazy"
+                alt="Audience research charts. Four types of hunting personas: Family Firsts, who hunt to spend more time with their families (22%, with the largest share of women, at nearly 50%); Self-Sufficients, who hunt for meat to be less dependent on stores (31%); Locavores, who hunt because they believe in environmental sustainability (16%); and Recreationalists, who hunt for the enjoyment of the activity and outdoors (31%). Two donut charts show core demographic age groups (70% aged 56 and over, 15% aged 25–35, 15% aged 36–55) and race groups (79% White, 9% Hispanic/Latino, 9% Native American, 3% Black).">
+                </a>
+            <figcaption><span>Audience research: hunting personas and core demographics.</span> <a class="case-full" href="images/hunter-ed/research-personas.webp">View full size<span class="sr-only">: Audience research: hunting personas and core demographics</span></a></figcaption>
+          </figure>
+        </section>
+
+        <!-- 02 -->
+        <section class="case-section" id="core-loop" aria-labelledby="core-loop-title">
+          <h2 id="core-loop-title"><span class="case-num">02</span> Translating Research to Interface: The Interactive Core Loop</h2>
+          <p>Transitioning the strict, mandatory curriculum of standard International Hunter Education Association (IHEA) courses into an engaging mobile UI required moving away from a traditional "read-then-quiz" format. To bridge the gap between our foundational research and the final interface design, I mapped out the overarching user flow to establish a gamified <strong>Core Loop</strong>. This primary action-feedback cycle drives player engagement, reinforces core firearm safety rules, and establishes a rewarding rhythm that dictates all subsequent UI decisions.</p>
+
+          <figure class="case-figure">
+            <a class="case-zoom" href="images/hunter-ed/research-ux-directive.webp" tabindex="-1">
+              <img src="images/hunter-ed/research-ux-directive.webp" srcset="images/hunter-ed/research-ux-directive-small.webp 1000w, images/hunter-ed/research-ux-directive.webp 2400w" sizes="(min-width: 70em) 860px, 92vw" width="2400" height="1855" loading="lazy"
+                alt="Research turned into a UX design directive. The core demographic (ages 36–55, average 42–45) calls for large touch targets, high contrast, clean typography and zero clutter. New entrants (33% female segment growth) call for welcoming onboarding, inclusive imagery and a non-intimidating tone. The primary goal (harvesting and conservation) calls for a focus on field ethics, shot placement and game preparation. Below, a hunter journey map across preparation, hunting and post-hunting: licensing and tags, researching maps and regulations, locating trails and planning routes, making sure all equipment is ready, traveling to and navigating the hunting area, the hunt itself, following laws and ethical guidelines, dressing and caring for game, mentoring new hunters, tagging and reporting, and reflecting on the experience.">
+                </a>
+            <figcaption><span>From research to a UX design directive, and the hunter’s journey from preparation to post-hunt.</span> <a class="case-full" href="images/hunter-ed/research-ux-directive.webp">View full size<span class="sr-only">: From research to a UX design directive, and the hunter’s journey from preparation to post-hunt</span></a></figcaption>
+          </figure>
+
+          <figure class="case-figure">
+            <a class="case-zoom" href="images/hunter-ed/user-flow.webp" tabindex="-1">
+              <img src="images/hunter-ed/user-flow.webp" srcset="images/hunter-ed/user-flow-small.webp 1000w, images/hunter-ed/user-flow.webp 2400w" sizes="(min-width: 70em) 860px, 92vw" width="2400" height="441" loading="lazy"
+                alt="The course's overall user flow: a long, color-coded flowchart that runs from the opening screens through lessons with the instructor, with loops back for review, to the exams and certification at the end.">
+                </a>
+            <figcaption><span>The overarching user flow.</span> <a class="case-full" href="images/hunter-ed/user-flow.webp">View full size<span class="sr-only">: The overarching user flow</span></a></figcaption>
+          </figure>
+
+          <p>I broke the overall flow down into a continuous, four-step behavioral loop that repeats across every chapter of the course:</p>
+          <ol class="case-steps" role="list">
+            <li>
+              <p class="case-step-label"><span class="step-number">1</span> The Setup</p>
+              <h3>Prepare &amp; Brief</h3>
+              <p>The loop begins at Basecamp or a trail node. The Virtual Instructor introduces the specific learning objective. The UI presents clean, legible briefing modals—utilizing Montserrat typography for maximum readability across demographics; allowing the user to absorb contextual information before committing to the interactive path.</p>
+            </li>
+            <li>
+              <p class="case-step-label"><span class="step-number">2</span> The Action</p>
+              <h3>Explore &amp; Apply</h3>
+              <p>The user navigates the Trail Map, making deliberate pathing choices. The UI transitions from a passive learning state to an interactive one. Users engage directly with the environment, tapping through situational dialogues or identifying safe firing zones via prominent call-to-action buttons.</p>
+            </li>
+            <li>
+              <p class="case-step-label"><span class="step-number">3</span> The Challenge</p>
+              <h3>Assess &amp; Feedback</h3>
+              <p>Instead of a static multiple-choice quiz, the user faces a contextual field simulation. To make these assessments feel tactile and engaging on mobile devices, I designed distinct interactive states within Figma, employing techniques like subtle inner shadows on checkboxes to create a recessed, grounded effect during selections. Immediate, constructive feedback is provided based on the user's performance.</p>
+            </li>
+            <li>
+              <p class="case-step-label"><span class="step-number">4</span> The Progression</p>
+              <h3>Reward &amp; Advance</h3>
+              <p>Upon successful completion, the user is rewarded with a clear visual system update. The UI components transition states (e.g., a map node shifting from a pulsing "Active" state to a gold-accented "Completed" badge). This satisfying visual feedback unlocks the next segment of the map, seamlessly restarting the loop for the next topic.</p>
+            </li>
+          </ol>
+
+          <div class="case-callout">
+            <h3>UX Impact of the Core Loop</h3>
+            <p>By defining this structural flow before building out high-fidelity screens, I ensured the component library was built around purpose-driven interactions rather than decorative screens. The predictable structure reduced cognitive load, allowing users to focus entirely on the subject matter while remaining motivated by the continuous visual progression of unlocking the open world map.</p>
+          </div>
+        </section>
+
+        <!-- 03 -->
+        <section class="case-section" id="evolving-ui" aria-labelledby="evolving-ui-title">
+          <h2 id="evolving-ui-title"><span class="case-num">03</span> Evolving the UI: Audits, Design Systems &amp; Mobile-First Redesign</h2>
+          <p>To build the visual architecture for the new platform, I needed to establish a unified design language that solved the technical and aesthetic debt of our previous products. This required bridging the gap between our most recent platform, Boat-ed+, and the highly outdated legacy content of ilearntohunt.</p>
+
+          <h3>1. Platform Audits &amp; Establishing a Template Mindset</h3>
+          <p>I began by conducting a comprehensive audit of the existing boat-ed+ app. While it served as a strong baseline, I documented numerous opportunities to improve usability, interaction design, and visual hierarchy. Instead of treating these as one-off fixes, I used these insights to construct a foundational design system in Figma.</p>
+          <p>My goal was to design with a “template mindset”: to create a scalable library of reusable UI patterns that could dynamically adapt to different lesson types, rather than custom-designing individual screens. This approach ensured consistency and dramatically accelerated the development handoff.</p>
+
+          <h3>2. The Legacy Challenge: Rescuing ilearntohunt</h3>
+          <p>The biggest hurdle was auditing the legacy ilearntohunt platform and extracting its existing interactive lessons. The legacy interactives suffered from severe usability issues:</p>
+          <ul class="case-list">
+            <li><strong>Outdated Aesthetics:</strong> The visual design felt akin to early-1990s educational PC software, completely disconnected from modern UI expectations.</li>
+            <li><strong>Lack of Mobile Responsiveness:</strong> The interactives were originally built for desktop screens and fundamentally failed on mobile devices. They lacked basic, expected mobile gestures (such as pinch-to-zoom or swipe navigation) leaving mobile users frustrated by unreadable text and unreachable touch targets.</li>
+          </ul>
+
+          <figure class="case-figure">
+            <a class="case-zoom" href="images/hunter-ed/legacy-audit.webp" tabindex="-1">
+              <img src="images/hunter-ed/legacy-audit.webp" srcset="images/hunter-ed/legacy-audit-small.webp 1000w, images/hunter-ed/legacy-audit.webp 2400w" sizes="(min-width: 70em) 860px, 92vw" width="2400" height="464" loading="lazy"
+                alt="Audit board of the legacy ilearntohunt interactives: dozens of desktop-era lesson screens laid out lesson by lesson for review.">
+                </a>
+            <figcaption><span>Auditing the legacy ilearntohunt interactives.</span> <a class="case-full" href="images/hunter-ed/legacy-audit.webp">View full size<span class="sr-only">: Auditing the legacy ilearntohunt interactives</span></a></figcaption>
+          </figure>
+
+          <h3>3. The Mobile-First Redesign &amp; Component Library</h3>
+          <p>I systematically redesigned every single interactive from the ground up, translating the old desktop concepts into the newly established, template-driven design system.</p>
+          <p>To ensure the new interactives felt tactile and responsive on mobile devices, I focused on several key UI principles:</p>
+          <ul class="case-list">
+            <li><strong>Tactile Interactive States:</strong> I built out robust Figma component sets with clearly defined active, hover, and disabled states. For example, I utilized subtle inner shadows on checkboxes and selection inputs to create a recessed, grounded effect that visually confirms a user's tap.</li>
+            <li><strong>Clear Call-to-Action Hierarchy:</strong> I standardized all primary call-to-action buttons with high-contrast styling and generous hit areas to confidently guide users through complex learning simulations without second-guessing their next step.</li>
+            <li><strong>Modern, Legible Typography:</strong> I implemented Montserrat across the platform. Its geometric, sans-serif structure provided excellent legibility on small screens while maintaining a modern, clean aesthetic that elevated the product out of its "90s edutainment" legacy.</li>
+          </ul>
+
+          <!-- This was a screenshot of a table on the old page; it's real text here so it can be read, resized, and searched -->
+          <div class="case-table-wrap">
+            <table class="case-table">
+              <caption>Legacy ilearntohunt compared with the new hunter-ed+ system</caption>
+              <thead>
+                <tr><th scope="col">Feature / UX Element</th><th scope="col">Legacy ilearntohunt</th><th scope="col">New hunter-ed+ System</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Interaction Model</th><td data-label="Legacy ilearntohunt">Desktop-first (Click-based)</td><td data-label="New hunter-ed+ System">Mobile-first (Gestures, Pinch-to-zoom, Swipes)</td></tr>
+                <tr><th scope="row">Visual Aesthetic</th><td data-label="Legacy ilearntohunt">Outdated, 1990s educational software</td><td data-label="New hunter-ed+ System">Modern, clean UI with tactile component states</td></tr>
+                <tr><th scope="row">Component Architecture</th><td data-label="Legacy ilearntohunt">One-off, fragmented screens</td><td data-label="New hunter-ed+ System">Scalable, template-driven Figma design system</td></tr>
+                <tr><th scope="row">Typography &amp; Scale</th><td data-label="Legacy ilearntohunt">Illegible on mobile, rigid sizing</td><td data-label="New hunter-ed+ System">Dynamic scaling, Ensure high legibility for text</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="case-figure">
+            <a class="case-zoom" href="images/hunter-ed/grey-box-wireframes.webp" tabindex="-1">
+              <img src="images/hunter-ed/grey-box-wireframes.webp" srcset="images/hunter-ed/grey-box-wireframes-small.webp 1000w, images/hunter-ed/grey-box-wireframes.webp 2400w" sizes="(min-width: 70em) 860px, 92vw" width="2400" height="1019" loading="lazy"
+                alt="Grey-box wireframes for the new app: login and course selection, choosing an avatar and instructor, the title sequence and course start screens, lesson layouts with dialogue and choices, a Basecamp setup confirmation, and menus for achievements, ratings, the glossary and settings.">
+                </a>
+            <figcaption><span>Grey-box wireframes.</span> <a class="case-full" href="images/hunter-ed/grey-box-wireframes.webp">View full size<span class="sr-only">: Grey-box wireframes</span></a></figcaption>
+          </figure>
+        </section>
+
+        <!-- 04 -->
+        <section class="case-section" id="pivots" aria-labelledby="pivots-title">
+          <h2 id="pivots-title"><span class="case-num">04</span> Navigating Directional Pivots &amp; Scope Constraints</h2>
+          <p>Transitioning the platform into a Unity-based environment introduced significant directional pivots, driven by iterative script revisions from the Product Manager and leadership's push to heavily gamify the experience. Balancing these ambitious game mechanics against strict educational requirements and technical realities required flexible, responsive UX strategies throughout the project lifecycle.</p>
+
+          <h3>1. The “Hub and Spoke” Map Architecture</h3>
+          <p>The initial architectural vision for the course map centered on a "hub and spoke" navigation model to maximize the feeling of an open-world game. Basecamp served as the central hub, with different "trails" (representing individual course chapters) radiating outward like spokes. The intended user flow required learners to select a trail, navigate to its end, complete the chapter exam, and then physically return to the Basecamp hub to unlock and choose their next path. This conceptual framework aimed to give players a strong sense of agency and geographical grounding.</p>
+
+          <h3>2. Scope Adjustments &amp; Resourcing Realities</h3>
+          <p>As development progressed, the Product Manager initiated multiple rewrites of the course script, which severely impacted the project timeline. Ultimately, the PM made the decision to scrap the hub and spoke map design entirely, citing mounting schedule pressures and development resourcing limits. I had to rapidly pivot the UX strategy, adapting the interface to a more streamlined, linear navigation model that could still deliver a game-like feel without the complex branching logic and heavy development lift of the original hub design.</p>
+
+          <h3>3. Redesigning the Assessment Loop for Bloom’s Taxonomy</h3>
+          <p>Leadership's mandate to utilize Unity’s interactive capabilities meant replacing the legacy platform's standard multiple-choice and true/false quizzes with something significantly more engaging. Furthermore, we needed to ensure our assessments met the cognitive rigor required by Bloom’s Taxonomy.</p>
+          <p>We realized that by building multi-stage interactions that required users to reference earlier learning points, we could hit higher-level educational requirements while making the assessments feel like actual gameplay. I restructured the core quiz loop into a dynamic, scenario-based progression system:</p>
+          <ol class="case-steps case-steps-list" role="list">
+            <li>
+              <p class="case-step-label"><span class="step-number">1</span></p>
+              <h4>Scenario Presentation</h4>
+              <p>The user is placed in a practical field scenario rather than reading a static question.</p>
+            </li>
+            <li>
+              <p class="case-step-label"><span class="step-number">2</span></p>
+              <h4>Review &amp; Discovery</h4>
+              <p>Rather than forcing an immediate, penalized guess, the interface affords the user a chance to review contextual clues or navigate back to deduce the correct answer.</p>
+            </li>
+            <li>
+              <p class="case-step-label"><span class="step-number">3</span></p>
+              <h4>Multi-Part Application (Part B)</h4>
+              <p>The assessment expands into a follow-up question that builds directly on the initial scenario, testing applied knowledge rather than mere memorization.</p>
+            </li>
+            <li>
+              <p class="case-step-label"><span class="step-number">4</span></p>
+              <h4>Constructive Failure &amp; Hard-Gating</h4>
+              <p>If the user answers incorrectly, the Virtual Instructor steps in to explain exactly why the choice was unsafe or incorrect. The user is then given subsequent chances to solve the problem.</p>
+            </li>
+            <li>
+              <p class="case-step-label"><span class="step-number">5</span></p>
+              <h4>Mastery Requirement</h4>
+              <p>To ensure absolute comprehension of firearm safety and hunting regulations, progression is strictly hard-gated. The user cannot proceed to the next module until they successfully navigate the scenario and find the correct answer.</p>
+            </li>
+          </ol>
+        </section>
+
+        <!-- 05 -->
+        <section class="case-section" id="visual-evolution" aria-labelledby="visual-evolution-title">
+          <h2 id="visual-evolution-title"><span class="case-num">05</span> Visual Evolution &amp; Resource Management</h2>
+          <p>As the interactive mechanics of the course evolved, it became clear that inheriting the rigid boat-ed+ design system would not support the gamified, modern direction leadership wanted. I led a visual pivot toward a sleek, minimalist aesthetic characterized by refined typography, ample negative space, and tactile components.</p>
+
+          <h3>1. Pivoting the UI and Getting Scrappy with Art</h3>
+          <p>We initially planned to just inherit the boat-ed+ design system to save time. But as the course mechanics became more gamified, that rigid corporate look just wasn't cutting it. I pushed for a sleeker, modern interface using lots of negative space, clean typography, and tactile components.</p>
+          <p>The problem was that we only had one dedicated artist. There was simply no way they could crank out the massive amount of custom environmental and character art this new look demanded on our timeline. Instead of scaling back the design, we got scrappy. We pulled older legacy illustrations from ilearntohunt and housed them inside polished modern UI containers. By using consistent corner radii, deliberate cropping, and clean drop shadows, we framed the older art so it felt intentional and stylized rather than outdated. This let us bypass our biggest bottleneck without sacrificing the new aesthetic.</p>
+
+          <h3>2. Adapting the Story and Scrapping the Parallax</h3>
+          <p>Those same resourcing limits also forced a pretty big pivot in how we told the story. Originally, we wanted the user to feel like they were physically walking the trail alongside their instructor. We had planned out these awesome animated parallax backgrounds that would seamlessly transition through different biomes depending on the lesson.</p>
+          <p>When the parallax biomes proved to be too much of an asset lift for a single artist, we had to adapt the narrative delivery. We moved that immersive environmental storytelling into the linear map and contextual lesson modals. It still gave users that crucial sense of journey and progression but delivered it in a much leaner way.</p>
+
+          <!-- Short, silent prototype clips: they play on a loop while on screen (unless the visitor has asked for less motion), and can be paused -->
+          <figure class="case-figure">
+            <video class="case-video" src="videos/hunter-ed-parallax-lesson.mp4" poster="images/hunter-ed/poster-parallax-lesson.webp" width="1600" height="792" controls muted loop playsinline preload="metadata" data-autoplay></video>
+            <figcaption>An example of a prototype of what the parallax instructional lessons could look like.</figcaption>
+          </figure>
+          <figure class="case-figure">
+            <video class="case-video" src="videos/hunter-ed-parallax-map-drop-in.mp4" poster="images/hunter-ed/poster-parallax-map-drop-in.webp" width="1600" height="792" controls muted loop playsinline preload="metadata" data-autoplay></video>
+            <figcaption>An example of a prototype of what the parallax instructional lessons could look like, with the map drop in to show current location and upcoming obstacles.</figcaption>
+          </figure>
+
+          <h3>3. Slowing Down the Spam-Tappers</h3>
+          <p>Finally, because hunter-ed+ is an official safety certification, we couldn't just let users spam-tap their way through the virtual instructor dialogues to finish quickly. They actually needed to absorb the material. To enforce this, I added a two-second delay before you could advance to the next screen.</p>
+          <p>Waiting on a frozen screen is awful UX, though. To keep users from thinking the app was broken, I designed a continuous visual progress ring around the "Next" button. It starts as an inactive black arrow, and over those two seconds, a green stroke sweeps around the circular track. Once it hits 100%, the arrow snaps to green and becomes clickable. It was a simple micro-interaction, but it completely solved the pacing compliance issue without frustrating the user.</p>
+          <figure class="case-figure">
+            <video class="case-video" src="videos/hunter-ed-tap-delay.mp4" poster="images/hunter-ed/poster-tap-delay.webp" width="1600" height="782" controls muted loop playsinline preload="metadata" data-autoplay></video>
+            <figcaption>An example of a prototype of what the parallax instructional lessons could look like with the delayed tap to continue.</figcaption>
+          </figure>
+
+          <h3>4. Drawing Inspiration from Games</h3>
+          <p>Since we were pushing for a gamified feel, I spent a lot of time researching UI design across different games. I specifically looked at landscape mode, how casual and indie titles handled their narrative elements, dialogue systems, and choice buttons. I wanted to see how they balanced character portraits, text progression, and screen space without overwhelming the player. This research directly influenced how we structured our virtual instructor conversations. Instead of dumping heavy paragraphs of educational text on the screen, we broke the script down into digestible dialogue boxes that felt natural to tap through. It made the dense safety material feel much more like an interactive story.</p>
+          <figure class="case-figure">
+            <a class="case-zoom" href="images/hunter-ed/game-ui-research.webp" tabindex="-1">
+              <img src="images/hunter-ed/game-ui-research.webp" srcset="images/hunter-ed/game-ui-research-small.webp 1000w, images/hunter-ed/game-ui-research.webp 2400w" sizes="(min-width: 70em) 860px, 92vw" width="2400" height="963" loading="lazy"
+                alt="Game UI reference board titled “UI Styles – Dialogue (Examples)”, collecting screenshots from other games under four headings: FTUE (first-time user experience), Speech Dialogue, Choice Buttons, and Main Menu.">
+                </a>
+            <figcaption><span>Game UI research: onboarding, dialogue, choice buttons, and menus.</span> <a class="case-full" href="images/hunter-ed/game-ui-research.webp">View full size<span class="sr-only">: Game UI research: onboarding, dialogue, choice buttons, and menus</span></a></figcaption>
+          </figure>
+        </section>
+
+        <!-- 06 -->
+        <section class="case-section" id="field-day" aria-labelledby="field-day-title">
+          <h2 id="field-day-title"><span class="case-num">06</span> Designing the “Field Day” Practicals: An Experiential Approach</h2>
+          <p>To cap off each of the app’s five "Trails" (chapters), the team wanted to recreate the hands-on environment of a real-life hunter education "Field Day." Because we were building in Unity, we had a unique opportunity to push the boundaries of standard e-learning. Rather than building a traditional, high-stakes exam with rigid right-or-wrong interactions, the goal was to create a highly immersive, stress-free learning environment.</p>
+          <p>The team leaned on my background in narrative fiction mobile gaming and match-3 game design to conceptualize the flow. I knew that complex game mechanics could distract from the educational goals, so I focused on pacing, environmental storytelling, and character engagement.</p>
+
+          <h3>The Core Mechanic: First-Person Exploration</h3>
+          <p>Instead of dropping users into a punishing simulation, we positioned the player in a first-person POV. The user acts as a student attending a virtual field day, moving seamlessly from table to table to learn from instructors and interact with the environment. This "table-to-table" progression keeps the cognitive load low while maintaining a highly engaging, story-driven progression.</p>
+          <p>Here is how we translated the curriculum into five distinct, narrative-driven practicals:</p>
+          <ol class="case-cards case-trails" role="list">
+            <li>
+              <p class="case-card-kicker">Trail 1</p>
+              <h4 class="case-card-title">The Foundations of Safety</h4>
+              <p>Because the first chapter is entirely dedicated to safety, the practical introduces a core narrative element: peer dynamics. The user meets and befriends a fellow student who begins making questionable safety decisions. Rather than simply clicking the "correct" safety rule, the user is prompted to actively speak up to their new friend for safety and ethical reasons. This approach tests the user's knowledge through relatable social friction, turning a dry safety lesson into a memorable narrative beat.</p>
+            </li>
+            <li>
+              <p class="case-card-kicker">Trail 2</p>
+              <h4 class="case-card-title">Equipment and Maintenance</h4>
+              <p>This practical focuses on the tactile elements of the sport. As the user moves through the field day stations, the experience focuses on the step-by-step procedures of loading, unloading, transporting, storing, and safely cleaning firearms. The first-person perspective allows users to familiarize themselves with the spatial and sequential requirements of equipment handling without the pressure of complex interactive mini-games.</p>
+            </li>
+            <li>
+              <p class="case-card-kicker">Trail 3</p>
+              <h4 class="case-card-title">In the Field</h4>
+              <p>The third practical drops the user into applied, situational awareness. Moving through the virtual stations, the user covers a wide array of field scenarios: safe field handling and carries, establishing zones of fire, and safe shot selection. We also integrated environmental challenges like hunter positioning, crossing obstacles, tree stand safety, and the importance of hunter orange, rounding the experience out with vital survival and first-aid protocols.</p>
+            </li>
+            <li>
+              <p class="case-card-kicker">Trail 4</p>
+              <h4 class="case-card-title">Laws, Regulations, and Wildlife ID</h4>
+              <p>Designing an engaging experience around laws and regulations can be difficult, so we leaned heavily on visual and scenario-based learning. This practical station serves as a comprehensive overview of wildlife identification, general hunting regulations, and dynamically loaded, state-specific legal requirements, ensuring the user feels prepared for their local compliance.</p>
+            </li>
+            <li>
+              <p class="case-card-kicker">Trail 5</p>
+              <h4 class="case-card-title">Ethics and Responsibility</h4>
+              <p>The final capstone practical brings the experience full circle, moving beyond rules and mechanics to focus on the human element of hunting. It reinforces the weight of ethical decision-making, respect for wildlife, and the ongoing responsibility the user carries as they graduate from the virtual field day and step into the real world.</p>
+            </li>
+          </ol>
+
+          <!-- A 3½-minute walkthrough: only loads when the visitor presses play -->
+          <figure class="case-figure">
+            <video class="case-video" src="videos/hunter-ed-trail-1-practical.mp4" poster="images/hunter-ed/poster-trail-1-practical.webp" width="1600" height="782" controls playsinline preload="none"></video>
+            <figcaption>A video of the click through prototype I created for Trail 1’s Practical (3 minutes 27 seconds, no sound).</figcaption>
+          </figure>
+        </section>
+
+        <!-- 07 -->
+        <section class="case-section" id="system-architecture" aria-labelledby="system-architecture-title">
+          <h2 id="system-architecture-title"><span class="case-num">07</span> System Architecture: Entry, Navigation, and the “Basecamp” Hub</h2>
+          <p>Beyond the core educational practicals, the application required a robust structural framework to handle user onboarding, course navigation, and progress tracking. The goal was to create a comprehensive user interface that natively fit the hunting theme while delivering the intuitive navigation expected in a modern mobile experience.</p>
+
+          <h3>1. The “Basecamp” Menu System</h3>
+          <p>To keep the UI immersive, we themed the main navigational menu as "Basecamp." Accessible via a persistent toggle button, Basecamp serves as the user’s central toolkit throughout their learning journey. Opening the toggle reveals a beautifully structured menu containing six core features:</p>
+          <ul class="case-cards case-features" role="list">
+            <li>
+              <h4 class="case-card-title">The Map</h4>
+              <p>We designed a visual representation of the user’s course progress to ground them in their journey. Rather than a standard, clinical progress bar, the map allows the user to see exactly where they are across the five trails.</p>
+            </li>
+            <li>
+              <h4 class="case-card-title">The Glossary</h4>
+              <p>A dedicated reference guide housing essential hunting terminology. To encourage progression and prevent cognitive overload, the terms are initially hidden and progressively unlocked as the user advances through the course, creating a sense of discovery.</p>
+            </li>
+            <li>
+              <h4 class="case-card-title">The Journal</h4>
+              <p>This feature serves a vital dual purpose. For the user, it provides a helpful, written summary of everything they have learned so far. On the regulatory side, it cleverly satisfies the International Hunter Education Association (IHEA) requirement to have all official course writing fully documented and accessible within the app itself.</p>
+            </li>
+            <li>
+              <h4 class="case-card-title">The Profile</h4>
+              <p>The central hub for gamification. This screen houses all the different rewards, badges, and achievements the user has earned by completing lessons and practicals.</p>
+            </li>
+            <li>
+              <h4 class="case-card-title">Settings</h4>
+              <p>The control center for the app’s accessibility features, housing the language selection options, sound effect toggles, and voice narration controls.</p>
+            </li>
+            <li>
+              <h4 class="case-card-title">Exit Course</h4>
+              <p>A formal exit sequence that ensures user progress is safely saved before returning them to the company's Main Hub.</p>
+            </li>
+          </ul>
+          <figure class="case-figure">
+            <a class="case-zoom" href="images/hunter-ed/basecamp-menu.webp" tabindex="-1">
+              <img src="images/hunter-ed/basecamp-menu.webp" srcset="images/hunter-ed/basecamp-menu-small.webp 1000w, images/hunter-ed/basecamp-menu.webp 2400w" sizes="(min-width: 70em) 860px, 92vw" width="2400" height="437" loading="lazy"
+                alt="The Basecamp menu open over a lesson, with its panels: the map, the glossary, the journal, a list of trails, the profile with ratings and achievements, and settings for language, sound effects and voice narration.">
+                </a>
+            <figcaption><span>The Basecamp menu.</span> <a class="case-full" href="images/hunter-ed/basecamp-menu.webp">View full size<span class="sr-only">: The Basecamp menu</span></a></figcaption>
+          </figure>
+
+          <h3>2. The Trail Lifecycle: Starts, Practicals, and Exams</h3>
+          <p>Creating a predictable, engaging rhythm for the user was essential for pacing the educational content. We established a standardized lifecycle for how users interact with each chapter from start to finish:</p>
+          <ol class="case-steps" role="list">
+            <li>
+              <p class="case-step-label"><span class="step-number">1</span></p>
+              <h4>Starting a Trail</h4>
+              <p>Each trail begins with an onboarding sequence that outlines the learning objectives and sets the stage for the upcoming lessons, cleanly guiding the user into the educational content.</p>
+            </li>
+            <li>
+              <p class="case-step-label"><span class="step-number">2</span></p>
+              <h4>Reviewing Lessons</h4>
+              <p>Before transitioning from the learning modules into the testing phase, the system provides a structured introduction to the exams. Users are prompted with opportunities to review past lessons and consult their newly unlocked glossary terms, ensuring they feel confident and prepared.</p>
+            </li>
+            <li>
+              <p class="case-step-label"><span class="step-number">3</span></p>
+              <h4>The Practical Reward Screen</h4>
+              <p>Immediately following the immersive "Field Day" practical, the user lands on a comprehensive reward screen. Designed with clean interactive states, call-to-action buttons, and highly legible typography like Montserrat, this screen provides total transparency on their performance. It visually breaks down exactly how many questions and interactive elements they got right or wrong throughout the entire trail. This acts as both a gamified celebration of their progress and a targeted feedback loop before the final test.</p>
+            </li>
+            <li>
+              <p class="case-step-label"><span class="step-number">4</span></p>
+              <h4>Exams and Trail Ends</h4>
+              <p>Armed with feedback from the reward screen, the user is transitioned into the formal exam phase. Upon passing, the trail officially concludes. The system updates the user's Map, celebrates their milestone, and unlocks the next chapter, seamlessly starting the lifecycle over again.</p>
+            </li>
+          </ol>
+
+          <figure class="case-figure">
+            <a class="case-zoom" href="images/hunter-ed/trail-start-and-end.webp" tabindex="-1">
+              <img src="images/hunter-ed/trail-start-and-end.webp" srcset="images/hunter-ed/trail-start-and-end-small.webp 1000w, images/hunter-ed/trail-start-and-end.webp 2400w" sizes="(min-width: 70em) 860px, 92vw" width="2400" height="1289" loading="lazy"
+                alt="Trail start and end screens: a Trail 1 Practical briefing (it takes about 20 minutes, closing the app resets progress, and Basecamp is unavailable during the practical), a Trail 1 Completed screen with score, achievements and ranking, cards for choosing Spur Trail 1 or Trail 2, and the Practice Exam and Final Exam briefings.">
+                </a>
+            <figcaption><span>Starting and ending a trail.</span> <a class="case-full" href="images/hunter-ed/trail-start-and-end.webp">View full size<span class="sr-only">: Starting and ending a trail</span></a></figcaption>
+          </figure>
+          <figure class="case-figure">
+            <a class="case-zoom" href="images/hunter-ed/trail-transition.webp" tabindex="-1">
+              <img src="images/hunter-ed/trail-transition.webp" srcset="images/hunter-ed/trail-transition-small.webp 1000w, images/hunter-ed/trail-transition.webp 2400w" sizes="(min-width: 70em) 860px, 92vw" width="2400" height="849" loading="lazy"
+                alt="Moving to a new trail, in two versions: when more than one trail unlocks, and when only one does. The map animates the finished trail turning green and the new trails appearing, then slides right as choice buttons appear on the left, leading to the chosen trail's start card.">
+                </a>
+            <figcaption><span>The transition to a new trail.</span> <a class="case-full" href="images/hunter-ed/trail-transition.webp">View full size<span class="sr-only">: The transition to a new trail</span></a></figcaption>
+          </figure>
+          <figure class="case-figure">
+            <a class="case-zoom" href="images/hunter-ed/review-lessons.webp" tabindex="-1">
+              <img src="images/hunter-ed/review-lessons.webp" srcset="images/hunter-ed/review-lessons-small.webp 1000w, images/hunter-ed/review-lessons.webp 2400w" sizes="(min-width: 70em) 860px, 92vw" width="2400" height="365" loading="lazy"
+                alt="Reviewing lessons: the course start screen with Review and Continue buttons, a list of lessons to review, a prompt confirming whether to replay a lesson, and the next trail's card.">
+                </a>
+            <figcaption><span>Reviewing lessons.</span> <a class="case-full" href="images/hunter-ed/review-lessons.webp">View full size<span class="sr-only">: Reviewing lessons</span></a></figcaption>
+          </figure>
+        </section>
+
+        <!-- 08 -->
+        <section class="case-section" id="interactives" aria-labelledby="interactives-title">
+          <h2 id="interactives-title"><span class="case-num">08</span> Foundational Interactives: A Templatized Design System</h2>
+          <p>The final major component of the project was developing the foundational interactives—the core mini-games and engaging modules that users encounter repeatedly throughout the course. Instead of custom-building every single interaction from scratch, the objective was to create a scalable, unified system that could support diverse educational material.</p>
+          <p>To achieve this, I built a highly templatized design system utilizing a component-based architecture in Figma. By standardizing the visual language and interactive states, I created a versatile toolkit of UI assets. This included establishing clear hierarchies with Montserrat typography for high readability across devices, and designing consistent, tactile UI elements—such as call-to-action buttons and checkboxes utilizing inner shadows for a clear recessed effect during interactive states.</p>
+          <p>By designing these foundational interactives as flexible structural canvases, the workflow for the rest of the project was drastically simplified. The development and content teams could easily take these templates and plug in the specific curriculum content without needing bespoke design adjustments for every screen.</p>
+          <p>This modular pipeline efficiency extended far beyond just the mini-games. Because the system was so rigorously templatized, we were able to seamlessly populate the content for all lesson components across the entire app. The exact same foundational templates were adapted to house narrative dialogues, multiple-choice quizzes, lesson start and end screens, and the complex scenarios within the "Field Day" practicals. Ultimately, this templatized approach ensured a cohesive, intuitive user experience across all five trails while significantly accelerating our production timeline.</p>
+
+          <!-- Each interactive's name comes from its file name on the old page -->
+          <ul class="case-gallery" role="list">
+            <li>
+              <figure class="case-figure">
+                <figcaption><span>Scenario Questions with Image Choices</span> <a class="case-full" href="images/hunter-ed/scenario-image-choices.webp">View full size<span class="sr-only">: Scenario Questions with Image Choices</span></a></figcaption>
+                <a class="case-zoom" href="images/hunter-ed/scenario-image-choices.webp" tabindex="-1">
+                  <img src="images/hunter-ed/scenario-image-choices.webp" srcset="images/hunter-ed/scenario-image-choices-small.webp 1000w, images/hunter-ed/scenario-image-choices.webp 2400w" sizes="(min-width: 70em) 860px, 92vw" width="2400" height="1075" loading="lazy"
+                    alt="Twelve states of a scenario question with image choices: picking a card, submitting, the instructor explaining a wrong answer, the wrong card greyed out, then a follow-up question that builds on the first answer, ending with the instructor's feedback on a correct answer.">
+                </a>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <figcaption><span>Scenario Image Questions</span> <a class="case-full" href="images/hunter-ed/scenario-image-questions.webp">View full size<span class="sr-only">: Scenario Image Questions</span></a></figcaption>
+                <a class="case-zoom" href="images/hunter-ed/scenario-image-questions.webp" tabindex="-1">
+                  <img src="images/hunter-ed/scenario-image-questions.webp" srcset="images/hunter-ed/scenario-image-questions-small.webp 1000w, images/hunter-ed/scenario-image-questions.webp 2400w" sizes="(min-width: 70em) 860px, 92vw" width="2400" height="1221" loading="lazy"
+                    alt="Scenario questions built around an illustration of a hunter aiming a shotgun at birds over water. The image can open full screen. A first question asks which kind of action the firearm has (bolt, lever, pump or semi-automatic), followed by a follow-up question, each shown in selected, wrong, retry and correct states.">
+                </a>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <figcaption><span>Scenario Text Questions</span> <a class="case-full" href="images/hunter-ed/scenario-text-questions.webp">View full size<span class="sr-only">: Scenario Text Questions</span></a></figcaption>
+                <a class="case-zoom" href="images/hunter-ed/scenario-text-questions.webp" tabindex="-1">
+                  <img src="images/hunter-ed/scenario-text-questions.webp" srcset="images/hunter-ed/scenario-text-questions-small.webp 1000w, images/hunter-ed/scenario-text-questions.webp 2400w" sizes="(min-width: 70em) 860px, 92vw" width="2400" height="1161" loading="lazy"
+                    alt="Scenario questions with a written scenario about two hunters handing off a firearm, showing a first question and a follow-up question through selected, wrong, retry and correct states.">
+                </a>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <figcaption><span>Safe or Unsafe</span> <a class="case-full" href="images/hunter-ed/safe-or-unsafe.webp">View full size<span class="sr-only">: Safe or Unsafe</span></a></figcaption>
+                <a class="case-zoom" href="images/hunter-ed/safe-or-unsafe.webp" tabindex="-1">
+                  <img src="images/hunter-ed/safe-or-unsafe.webp" srcset="images/hunter-ed/safe-or-unsafe-small.webp 1000w, images/hunter-ed/safe-or-unsafe.webp 2400w" sizes="(min-width: 70em) 860px, 92vw" width="2400" height="1038" loading="lazy"
+                    alt="A safe-or-unsafe interactive: the scenario “Handing off a handgun” with Safe and Unsafe buttons, a wrong choice turning red, then a “Why?” follow-up question with retry and correct states, and the scenario image opened full screen.">
+                </a>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <figcaption><span>Tap to Reveal Information with Text</span> <a class="case-full" href="images/hunter-ed/tap-to-reveal-text.webp">View full size<span class="sr-only">: Tap to Reveal Information with Text</span></a></figcaption>
+                <a class="case-zoom" href="images/hunter-ed/tap-to-reveal-text.webp" tabindex="-1">
+                  <img src="images/hunter-ed/tap-to-reveal-text.webp" srcset="images/hunter-ed/tap-to-reveal-text-small.webp 1000w, images/hunter-ed/tap-to-reveal-text.webp 2400w" sizes="(min-width: 70em) 860px, 92vw" width="2400" height="294" loading="lazy"
+                    alt="Tap-to-reveal cards for the four rules of firearm safety. Each tap shows one rule, such as “Treat every firearm as if it is loaded.”">
+                </a>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <figcaption><span>Tap to Reveal Information with Images</span> <a class="case-full" href="images/hunter-ed/tap-to-reveal-images.webp">View full size<span class="sr-only">: Tap to Reveal Information with Images</span></a></figcaption>
+                <a class="case-zoom" href="images/hunter-ed/tap-to-reveal-images.webp" tabindex="-1">
+                  <img src="images/hunter-ed/tap-to-reveal-images.webp" srcset="images/hunter-ed/tap-to-reveal-images-small.webp 1000w, images/hunter-ed/tap-to-reveal-images.webp 2400w" sizes="(min-width: 70em) 860px, 92vw" width="2400" height="294" loading="lazy"
+                    alt="Tap-to-reveal cards for common incident types: safety rule violation, poor judgement, mechanical failure, and lack of control or patience, each with a space for an image.">
+                </a>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <figcaption><span>Instructor Dialogue</span> <a class="case-full" href="images/hunter-ed/instructor-dialogue.webp">View full size<span class="sr-only">: Instructor Dialogue</span></a></figcaption>
+                <a class="case-zoom" href="images/hunter-ed/instructor-dialogue.webp" tabindex="-1">
+                  <img src="images/hunter-ed/instructor-dialogue.webp" srcset="images/hunter-ed/instructor-dialogue-small.webp 1000w, images/hunter-ed/instructor-dialogue.webp 1998w" sizes="(min-width: 70em) 860px, 92vw" width="1998" height="590" loading="lazy"
+                    alt="Instructor dialogue over an illustrated meadow: the instructor's portrait and speech bubble asking what's actually in the chamber and what it will do, then the same scene with four answer choices beside it.">
+                </a>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <figcaption><span>Explore the Parts</span> <a class="case-full" href="images/hunter-ed/explore-the-parts.webp">View full size<span class="sr-only">: Explore the Parts</span></a></figcaption>
+                <a class="case-zoom" href="images/hunter-ed/explore-the-parts.webp" tabindex="-1">
+                  <img src="images/hunter-ed/explore-the-parts.webp" srcset="images/hunter-ed/explore-the-parts-small.webp 1000w, images/hunter-ed/explore-the-parts.webp 2400w" sizes="(min-width: 70em) 860px, 92vw" width="2400" height="488" loading="lazy"
+                    alt="Explore the parts: a handgun with tappable markers. Tapping one names the part and describes what it does, and markers turn green once explored.">
+                </a>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <figcaption><span>Matching Pairs</span> <a class="case-full" href="images/hunter-ed/matching-pairs.webp">View full size<span class="sr-only">: Matching Pairs</span></a></figcaption>
+                <a class="case-zoom" href="images/hunter-ed/matching-pairs.webp" tabindex="-1">
+                  <img src="images/hunter-ed/matching-pairs.webp" srcset="images/hunter-ed/matching-pairs-small.webp 1000w, images/hunter-ed/matching-pairs.webp 2400w" sizes="(min-width: 70em) 860px, 92vw" width="2400" height="402" loading="lazy"
+                    alt="Matching pairs: two columns of choices. Correct pairs turn green and are replaced with new ones; wrong pairs turn red and bounce back into the list.">
+                </a>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <figcaption><span>Scroll Through Cards to See an Image</span> <a class="case-full" href="images/hunter-ed/explore-components.webp">View full size<span class="sr-only">: Scroll Through Cards to See an Image</span></a></figcaption>
+                <a class="case-zoom" href="images/hunter-ed/explore-components.webp" tabindex="-1">
+                  <img src="images/hunter-ed/explore-components.webp" srcset="images/hunter-ed/explore-components-small.webp 1000w, images/hunter-ed/explore-components.webp 2400w" sizes="(min-width: 70em) 860px, 92vw" width="2400" height="370" loading="lazy"
+                    alt="Explore ammunition components: choosing primer, gunpowder, projectile or cartridge case shows an illustration of that part of a round and a short description of what it does.">
+                </a>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <figcaption><span>Sequencing</span> <a class="case-full" href="images/hunter-ed/sequencing.webp">View full size<span class="sr-only">: Sequencing</span></a></figcaption>
+                <a class="case-zoom" href="images/hunter-ed/sequencing.webp" tabindex="-1">
+                  <img src="images/hunter-ed/sequencing.webp" srcset="images/hunter-ed/sequencing-small.webp 1000w, images/hunter-ed/sequencing.webp 2400w" sizes="(min-width: 70em) 860px, 92vw" width="2400" height="286" loading="lazy"
+                    alt="Sequencing: putting five steps of the firing process in order, from the trigger being pulled to gas pushing the projectile forward, with checkmarks and crosses showing which steps are in the right place.">
+                </a>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <figcaption><span>Sorting</span> <a class="case-full" href="images/hunter-ed/sorting.webp">View full size<span class="sr-only">: Sorting</span></a></figcaption>
+                <a class="case-zoom" href="images/hunter-ed/sorting.webp" tabindex="-1">
+                  <img src="images/hunter-ed/sorting.webp" srcset="images/hunter-ed/sorting-small.webp 1000w, images/hunter-ed/sorting.webp 2400w" sizes="(min-width: 70em) 860px, 92vw" width="2400" height="456" loading="lazy"
+                    alt="Sorting: dragging hearing protection options, such as foam earplugs and electronic earmuffs, into Good Protection and Bad Protection buckets.">
+                </a>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <figcaption><span>Dragging a Chart</span> <a class="case-full" href="images/hunter-ed/slide-the-scale.webp">View full size<span class="sr-only">: Dragging a Chart</span></a></figcaption>
+                <a class="case-zoom" href="images/hunter-ed/slide-the-scale.webp" tabindex="-1">
+                  <img src="images/hunter-ed/slide-the-scale.webp" srcset="images/hunter-ed/slide-the-scale-small.webp 1000w, images/hunter-ed/slide-the-scale.webp 2400w" sizes="(min-width: 70em) 860px, 92vw" width="2400" height="402" loading="lazy"
+                    alt="“How loud is a gunshot?” As the slider moves along a decibel scale, sounds are revealed one by one, from normal conversation at 60 decibels to a handgun at 160.">
+                </a>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <figcaption><span>Shooting Interactive</span> <a class="case-full" href="images/hunter-ed/sighting-in.webp">View full size<span class="sr-only">: Shooting Interactive</span></a></figcaption>
+                <a class="case-zoom" href="images/hunter-ed/sighting-in.webp" tabindex="-1">
+                  <img src="images/hunter-ed/sighting-in.webp" srcset="images/hunter-ed/sighting-in-small.webp 1000w, images/hunter-ed/sighting-in.webp 2400w" sizes="(min-width: 70em) 860px, 92vw" width="2400" height="372" loading="lazy"
+                    alt="Sighting in: adjusting windage and elevation sliders to move the point of impact onto the bull's-eye, then taking the shot.">
+                </a>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <figcaption><span>Backstop Interactive</span> <a class="case-full" href="images/hunter-ed/backstop.webp">View full size<span class="sr-only">: Backstop Interactive</span></a></figcaption>
+                <a class="case-zoom" href="images/hunter-ed/backstop.webp" tabindex="-1">
+                  <img src="images/hunter-ed/backstop.webp" srcset="images/hunter-ed/backstop-small.webp 1000w, images/hunter-ed/backstop.webp 2400w" sizes="(min-width: 70em) 860px, 92vw" width="2400" height="1004" loading="lazy"
+                    alt="Backstop: choosing where to stand on a topographic map so a shot has a safe backstop, with positions such as a dirt embankment, an open pond and a rock ledge, followed by a “Why was it safe?” question.">
+                </a>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <figcaption><span>Sequence Error Identification</span> <a class="case-full" href="images/hunter-ed/find-the-error.webp">View full size<span class="sr-only">: Sequence Error Identification</span></a></figcaption>
+                <a class="case-zoom" href="images/hunter-ed/find-the-error.webp" tabindex="-1">
+                  <img src="images/hunter-ed/find-the-error.webp" srcset="images/hunter-ed/find-the-error-small.webp 1000w, images/hunter-ed/find-the-error.webp 2400w" sizes="(min-width: 70em) 860px, 92vw" width="2400" height="561" loading="lazy"
+                    alt="Finding the wrong step in the firing sequence, then answering “Why is this a problem?”, with the instructor's feedback.">
+                </a>
+              </figure>
+            </li>
+            <li>
+              <figure class="case-figure">
+                <figcaption><span>Image Card Information Reveal</span> <a class="case-full" href="images/hunter-ed/cleaning-sequence.webp">View full size<span class="sr-only">: Image Card Information Reveal</span></a></figcaption>
+                <a class="case-zoom" href="images/hunter-ed/cleaning-sequence.webp" tabindex="-1">
+                  <img src="images/hunter-ed/cleaning-sequence.webp" srcset="images/hunter-ed/cleaning-sequence-small.webp 1000w, images/hunter-ed/cleaning-sequence.webp 2400w" sizes="(min-width: 70em) 860px, 92vw" width="2400" height="221" loading="lazy"
+                    alt="Six cards for the cleaning sequence, revealed one at a time in order to show each step.">
+                </a>
+              </figure>
+            </li>
+          </ul>
+        </section>
+
+        <div class="case-end">
+          <a class="button" href="index.html#work">Back to All Projects</a>
+          <a class="button" href="index.html#contact">Get in Touch with Me</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- THEATER VIEW: tapping an image (or "View full size") opens it here, over a dark scrim. script.js fills in the image and caption. -->
+  <dialog class="theater" aria-label="Full-size image">
+    <button class="theater-close" type="button" aria-label="Close full-size image">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+    </button>
+    <div class="theater-stage">
+      <img class="theater-image" src="data:," alt="">
+    </div>
+    <p class="theater-caption"></p>
+  </dialog>
+
+  <footer class="site-footer"></footer>
+
+  <script src="script.js" defer></script>
+  <!-- Screen size menu: only appears when this file is opened from your computer -->
+  <script src="debug.js" defer></script>
+</body>
+</html>

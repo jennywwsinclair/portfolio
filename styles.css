@@ -1,0 +1,753 @@
+/* ---------- Fonts ---------- */
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("fonts/instrument-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+/* ---------- Shared colors, fonts, and spacing ---------- */
+:root {
+  /* Palette: charcoal #4a4a4a, light grey #cbcbcb, cream #ffffe3, slate blue #6d8196, accent orange #ff9000 */
+  --ink: #4a4a4a; /* body text and button text */
+  --paper: #ffffff; /* buttons and cards */
+  --canvas: #ffffe3; /* page background */
+  --selected: #eef1f5; /* the open project row: a pale slate */
+  --line: #cbcbcb; /* dividing lines and card outlines */
+  --stroke: #cbcbcb; /* button outlines: light grey */
+  --mist: #ececec;
+  --quiet: #666666; /* small grey text; the palette grey is too light to read */
+  /* Slate blue: the base color for headings */
+  --slate: #6d8196;
+  /* Deeper slate where small white text sits on it (navigation bar, step numbers), since #6d8196 is too light for that */
+  --slate-deep: #5c6f84;
+  --slate-soft: #dde3ea;
+  /* Orange accent: the navigation underline, the bar under headings, the open project's edge, Beyond the Screen icon tiles, highlighted words, and selected text */
+  --accent: #ff9000;
+  --accent-deep: #9e5700; /* for orange text and icons on white, where #ff9000 is too light to read */
+  --on-accent: #333333; /* text on orange: charcoal #4a4a4a is a little too light there */
+  /* Red, only for the hero artwork's slider */
+  --reveal-red: #ff3b30; /* the line, the handle's ring and its arrows (3.5:1 on white) */
+  --reveal-red-deep: #e02424; /* the Finished and Wireframe labels: white text on it is 4.7:1 */
+  /* Discipline colors: soft ones fill the labels and image placeholders */
+  --product: var(--slate-soft);
+  --liveops: #ffe2b8;
+  --visual: #e8dfd6;
+  /* Deeper versions for the filter buttons, where text has to be readable on white (and white on them) */
+  /* Three blues, dark enough to read on white and on their tag colors below */
+  --product-deep: #145566; /* deep aqua */
+  --liveops-deep: #214686; /* deep cornflower */
+  --visual-deep: #3d3990; /* deep periwinkle */
+  /* Work section tags: aqua, cornflower and periwinkle, with text in the matching filter color */
+  --product-tag: #8fd0e0;
+  --liveops-tag: #9dbcf0;
+  --visual-tag: #b4b6ee;
+  /* Soft yellow for the Contractor label in Experience */
+  --contract: #f6e3a1;
+  /* Soft orange for the Intern label in Experience */
+  --intern: #f8d2b0;
+  --display: "Bricolage Grotesque", system-ui, sans-serif; /* main headings */
+  --body: "Instrument Sans", system-ui, sans-serif; /* everything else, including subheaders, captions, and buttons */
+  --gutter: clamp(20px, 5vw, 64px);
+  --section-gap: clamp(48px, 6vw, 88px); /* space above and below every dividing line, so all sections are spaced evenly */
+  --page: 1156px;
+  --nav: 80px; /* how much of the screen the navigation bar covers while scrolling */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-slide: cubic-bezier(0.33, 1, 0.68, 1); /* a little gentler, for longer slides */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav) + var(--debug-bar, 0px)); } /* --debug-bar: the screen size menu, only when previewing on this computer */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+::selection { background: rgb(255 144 0 / 0.35); }
+body { margin: 0; background: var(--canvas); color: var(--ink); font: 400 1rem/1.55 var(--body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid var(--slate-deep); outline-offset: 4px; }
+
+.wrap { width: 100%; max-width: calc(var(--page) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* ---------- Buttons ---------- */
+/* Every button is a white rounded rectangle with a light grey outline and regular-weight 14px text. They are 200 x 45px, growing taller only if enlarged or long text needs it. Filters are 250px wide, and the small Filter button only fits its label. --tone is its text color, and the color it fills with on hover. */
+.button, .filter, .filter-toggle, .detail-view {
+  --tone: var(--ink);
+  width: 200px; max-width: 100%; min-height: 45px;
+  border: 1px solid var(--stroke); border-radius: 14px; background: var(--paper); color: var(--tone);
+  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: transform 180ms var(--ease-out), background-color 180ms ease-out, border-color 180ms ease-out, color 180ms ease-out;
+}
+.filter, .filter-toggle { --tone: var(--discipline-deep, var(--ink)); }
+/* Hover: outline gone, filled with the text color, white text. "All Work" stays this way while in use. */
+@media (hover: hover) {
+  :is(.button, .filter, .filter-toggle, .detail-view):hover { border-color: transparent; background: var(--tone); color: var(--paper); }
+}
+.filter[aria-pressed="true"], .filter-toggle:not([data-filter="all"]) { border-color: transparent; background: var(--tone); color: var(--paper); }
+/* Pressed: the hover look, 10% larger */
+:is(.button, .filter, .filter-toggle, .detail-view):active { z-index: 5; border-color: transparent; background: var(--tone); color: var(--paper); transform: scale(1.1); }
+/* Discipline filters are the exception: hovering, pressing, or using one fills it with its tag color and keeps the colored text, so they match the tags on the projects.
+   The one in use (and the Filter button while it's in use) also gets a 2px accent orange outline. Jenny's choice, knowing it's below WCAG's 3:1 for
+   showing what's selected (orange is 2.2:1 on the page; the tag colors 1.7-1.9:1). Adding a non-color cue, such as a checkmark, would make this pass. */
+@media (hover: hover) {
+  .filter:not([data-filter="all"]):hover { border-color: transparent; background: var(--discipline-tag); color: var(--tone); }
+}
+.filter:not([data-filter="all"]):active { border-color: transparent; background: var(--discipline-tag); color: var(--tone); }
+.filter:not([data-filter="all"])[aria-pressed="true"], .filter-toggle:not([data-filter="all"]) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--discipline-tag); color: var(--tone); }
+/* Inactive: add "disabled" to a <button>, or aria-disabled="true" to a link (and remove its href) */
+:is(.button, .filter, .filter-toggle, .detail-view):is(:disabled, [aria-disabled="true"]) { border-color: #e6e6e6; background: #f4f4f4; color: #a6a6a6; cursor: not-allowed; transform: none; }
+
+/* ---------- Navigation bar ---------- */
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--slate-deep); color: var(--paper); border-bottom: 1px solid var(--slate-deep); }
+.site-header :focus-visible { outline-color: var(--paper); }
+.nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding-block: 12px; }
+.brand { display: flex; align-items: center; gap: 14px; border-radius: 14px; }
+.logo { flex: none; width: 56px; height: 56px; border-radius: 14px; background: var(--paper); transition: transform 200ms var(--ease-out); }
+.brand-name { display: block; font: 700 1.125rem/1.2 var(--body); }
+.brand-role { display: block; margin-top: 2px; font-size: 0.8125rem; line-height: 1.3; }
+.nav-links { display: flex; gap: clamp(12px, 3vw, 40px); margin: 0 -12px 0 0; padding: 0; list-style: none; }
+.nav-links a { position: relative; display: flex; align-items: center; min-height: 44px; padding-inline: 12px; font: 600 1.125rem/1 var(--body); }
+.nav-links a::after { content: ""; position: absolute; inset: auto 12px 6px; height: 3px; border-radius: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 200ms var(--ease-out); }
+.nav-links a[aria-current]::after { transform: scaleX(1); }
+.menu-toggle { display: none; }
+
+/* ---------- Hero artwork ---------- */
+.hero { padding-block: clamp(20px, 3.5vw, 44px); }
+
+/* A wireframe that wipes into a finished game screen. --at is where the handle starts. */
+.reveal { --at: 68%; position: relative; overflow: hidden; border-radius: clamp(14px, 1.8vw, 22px); aspect-ratio: 1156 / 293; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.reveal::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--stroke); border-radius: inherit; pointer-events: none; }
+.reveal-layer { position: absolute; inset: 0; }
+.reveal-layer svg { display: none; width: 100%; height: 100%; font-family: var(--body); }
+.reveal-layer .scene-wide { display: block; }
+
+.reveal-finished { clip-path: inset(0 calc(100% - var(--at)) 0 0); transition: clip-path 350ms var(--ease-out); animation: reveal-wipe 500ms var(--ease-out) backwards; }
+/* The track is as wide as the artwork, so sliding it by a percentage lines up with the wipe */
+.reveal-track { position: absolute; inset: 0; pointer-events: none; transform: translateX(var(--at)); transition: transform 350ms var(--ease-out); animation: reveal-slide 500ms var(--ease-out) backwards; }
+.reveal-track::before { content: ""; position: absolute; inset: 0 auto 0 -2px; width: 4px; background: var(--reveal-red); transition: opacity 180ms ease-out; }
+.reveal.at-end .reveal-track::before { opacity: 0; }
+.reveal.touched :is(.reveal-finished, .reveal-track) { animation: none; }
+.reveal.dragging :is(.reveal-finished, .reveal-track) { transition: none; }
+@keyframes reveal-wipe { from { clip-path: inset(0 100% 0 0); } }
+@keyframes reveal-slide { from { transform: translateX(0); } }
+
+.reveal-handle { position: absolute; top: 50%; left: -26px; display: grid; place-items: center; width: 52px; height: 52px; margin-top: -26px; border: 4px solid var(--reveal-red); border-radius: 50%; background: var(--paper); color: var(--reveal-red); pointer-events: auto; }
+.reveal-handle svg { transition: transform 180ms var(--ease-out); }
+.reveal.dragging .reveal-handle svg { transform: scale(1.15); }
+.reveal-handle:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--paper); }
+
+.reveal-label { position: absolute; bottom: 10px; padding: 4px 12px; border-radius: 999px; background: var(--reveal-red-deep); color: var(--paper); font: 600 0.8125rem/1.4 var(--body); transition: opacity 180ms ease-out; }
+.reveal-label.is-finished { right: calc(100% + 14px); }
+.reveal-label.is-wireframe { left: 14px; }
+.reveal.hide-finished .is-finished, .reveal.hide-wireframe .is-wireframe { opacity: 0; }
+
+/* The character hops 3 times as the page opens (all done within 5 seconds), then once each time
+   the artwork is pointed at, tapped, or slid to fully finished. The hops are started in script.js. */
+.reveal-hero { transform-box: fill-box; transform-origin: 50% 100%; }
+.reveal.intro .reveal-hero { animation: reveal-hops 1.8s var(--ease-slide) 0.6s 3; }
+.reveal-hero.hop { animation: reveal-hop 450ms var(--ease-slide); }
+@keyframes reveal-hops { 0%, 25%, 100% { transform: none; } 4% { transform: scale(1.08, 0.9); } 12% { transform: translateY(-34px) scale(0.95, 1.06); } 20% { transform: translateY(0) scale(1.08, 0.92); } 24% { transform: none; } }
+@keyframes reveal-hop { 0%, 100% { transform: none; } 16% { transform: scale(1.08, 0.9); } 48% { transform: translateY(-34px) scale(0.95, 1.06); } 80% { transform: translateY(0) scale(1.08, 0.92); } }
+
+/* Taller artwork for tablets, square for phones */
+@media (max-width: 960px) {
+  .reveal { aspect-ratio: 692 / 270; }
+  .reveal-layer .scene-wide { display: none; }
+  .reveal-layer .scene-medium { display: block; }
+}
+@media (max-width: 680px) {
+  .reveal { --at: 58%; aspect-ratio: 1; }
+  .reveal-layer .scene-medium { display: none; }
+  .reveal-layer .scene-tall { display: block; }
+}
+
+/* ---------- Intro ---------- */
+.intro { position: relative; z-index: 1; padding-bottom: var(--section-gap); }
+h1, .section-title { max-width: 22em; color: var(--slate); margin: 0; font: 700 clamp(1.5rem, 1.2rem + 1.3vw, 2.25rem)/1.15 var(--display); letter-spacing: -0.015em; text-wrap: balance; }
+/* Orange accent: a short bar under every main heading */
+h1::after, .section-title::after { content: ""; display: block; width: 48px; height: 4px; margin-top: 14px; border-radius: 2px; background: var(--accent); }
+.intro-copy { max-width: 810px; margin: clamp(16px, 2vw, 24px) 0 0; font-size: clamp(1rem, 0.9rem + 0.25vw, 1.125rem); text-wrap: pretty; }
+.intro-copy span { display: block; }
+.intro .intro-copy + .intro-copy { margin-top: 1lh; } /* a blank line between the greeting and the description */
+.actions { display: flex; flex-wrap: wrap; gap: 12px clamp(12px, 2.8vw, 40px); margin-top: clamp(28px, 4vw, 48px); }
+.button { display: flex; align-items: center; justify-content: center; padding: 2px 4px; font: 400 0.875rem/1.2 var(--body); text-align: center; }
+
+/* ---------- Work section (on the home page) ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Dividing lines between sections are as wide as the content. Only the navigation bar's line spans the whole screen. */
+.section, .site-footer { position: relative; }
+.section::before, .site-footer::before { content: ""; position: absolute; top: 0; inset-inline: max(var(--gutter), (100% - var(--page)) / 2); border-top: 1px solid var(--line); }
+.section { padding-block: var(--section-gap); }
+.work .intro-copy, .contact .intro-copy { margin-top: 12px; color: var(--ink); }
+/* Small all-caps note between the filters and the project list; same type as the list's header row */
+.preview-hint { margin: 0 0 10px; color: var(--quiet); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+.work .hover-hint { display: none; }
+
+.filter-bar { position: relative; z-index: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 8px; margin-block: clamp(20px, 3vw, 32px) 16px; }
+/* The icon button shows and hides the filters. It takes on the color of the filter in use, so that's clear even when they're hidden. */
+.filter-toggle { position: relative; z-index: 1; display: flex; align-items: center; gap: 6px; width: auto; padding: 0 16px; }
+.filter-toggle svg { flex: none; }
+.filter-label { font: 400 0.875rem/1.2 var(--body); }
+/* Closed, each button sits behind the icon button; the clip hides whatever would stick out past it. script.js measures --x and --y. */
+/* Open, the buttons stretch to share the full width on one line, each never narrower than its label; they only wrap to a second line when the labels no longer fit side by side */
+.filters { position: relative; grid-column: 2; justify-self: stretch; display: flex; flex-wrap: wrap; gap: 8px; clip-path: inset(-14px -14px -14px -30px); transition: visibility 0s; }
+/* When they don't fit on one line, script.js adds .two-rows: two buttons per row, split after the second. (If even two labels won't fit side by side, it leaves them one per row.) */
+.filters.two-rows { row-gap: 0; }
+.filters.two-rows::after { content: ""; order: 1; flex-basis: 100%; }
+.filters.two-rows .filter:nth-child(n + 3) { order: 2; margin-top: 8px; }
+.filter-toggle[aria-expanded="false"] + .filters { position: absolute; top: 0; left: 0; right: 0; visibility: hidden; pointer-events: none; transition-delay: 380ms; }
+.filter-toggle[aria-expanded="false"] + .filters .filter { translate: calc(-100% - 24px - var(--x, 0px)) calc(-1 * var(--y, 0px)); }
+.filter:nth-child(1) { z-index: 4; }
+.filter:nth-child(2) { z-index: 3; }
+.filter:nth-child(3) { z-index: 2; }
+.filter:nth-child(4) { z-index: 1; }
+[data-filter="product"], [data-type="product"] { --discipline: var(--product); --discipline-deep: var(--product-deep); --discipline-tag: var(--product-tag); }
+[data-filter="liveops"], [data-type="liveops"] { --discipline: var(--liveops); --discipline-deep: var(--liveops-deep); --discipline-tag: var(--liveops-tag); }
+[data-filter="visual"], [data-type="visual"] { --discipline: var(--visual); --discipline-deep: var(--visual-deep); --discipline-tag: var(--visual-tag); }
+.project-tag[data-type] { background: var(--discipline-tag); color: var(--discipline-deep); }
+.filter { position: relative; flex: 1 1 0; width: auto; min-width: max-content; padding: 8px 18px; font: 400 0.875rem/1.2 var(--body); transition: translate 380ms var(--ease-slide), transform 180ms var(--ease-out), background-color 180ms ease-out, border-color 180ms ease-out, color 180ms ease-out; }
+
+/* Each project is a row that expands. Summary and detail trade places (or stack, on touch screens) by animating between 0 and full height. */
+/* Each project is its own card with a thin outline and a small gap between cards. The card is filled with its title image,
+   cropped to fit; opening the card shows more of it. Where text sits, a pale wash over the image keeps the text readable. */
+.projects { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.project { --wash: rgb(255 255 255 / 0.9); --wash-light: rgb(255 255 255 / 0.75); position: relative; overflow: clip; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; }
+.project.open { --wash: rgb(238 241 245 / 0.9); }
+/* Orange accent: a bar down the left edge of the open project */
+.project::before { content: ""; position: absolute; inset: 0 auto 0 0; z-index: 3; width: 4px; background: var(--accent); opacity: 0; transition: opacity 200ms var(--ease-out); pointer-events: none; }
+.project.open::before { opacity: 1; }
+.project[hidden] { display: none; }
+.projects.filtered .project { animation: appear 250ms var(--ease-out); }
+@keyframes appear { from { opacity: 0; transform: translateY(8px); } }
+/* The image: on tablets and computers it's pinned top-right and script.js sizes it to fill the open card; on phones it sits at the bottom. The card's rounded edges crop the rest. */
+.project-image { position: absolute; top: 0; left: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: left top; background: var(--mist); pointer-events: none; }
+/* Closed cards show the image in shades of slate blue: a slate layer recolors it while keeping its lights and darks. Opening a card fades the layer out, bringing the image into full color. */
+.project picture::after { content: ""; position: absolute; inset: 0; background: var(--slate); mix-blend-mode: color; pointer-events: none; transition: opacity 300ms var(--ease-out); }
+.project.open picture::after { opacity: 0; }
+/* Used by script.js while measuring a card's open size */
+.project.measuring, .project.measuring * { transition: none !important; }
+
+.project-summary, .project-detail { position: relative; display: grid; grid-template-rows: 1fr; transition: grid-template-rows 360ms var(--ease-slide), opacity 200ms ease-out, visibility 0s; }
+.project-detail { grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition-delay: 0s, 0s, 360ms; }
+.project.open .project-detail { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition-delay: 0s, 60ms, 0s; }
+.project-row, .detail-row { min-height: 0; overflow: hidden; overflow: clip; }
+
+/* Phones, tablets, and touch screens: tap a project to open it, tap again to close */
+.project-row { position: relative; display: grid; gap: 4px 12px; padding: 16px; grid-template: "tag mark" auto "studio mark" auto "title mark" auto / minmax(0, 1fr) 20px; border-radius: 15px 15px 0 0; background: linear-gradient(to right, var(--wash) 60%, var(--wash-light)); }
+.project:not(.open) .project-row { border-radius: 15px; }
+.project-row::after { content: ""; grid-area: mark; align-self: center; justify-self: center; width: 10px; height: 10px; margin-top: -5px; border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 250ms var(--ease-out); }
+.project.open .project-row::after { transform: translateY(5px) rotate(225deg); }
+.project-year { display: none; } /* not shown; only sets the order */
+.project-studio { grid-area: studio; color: var(--quiet); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; overflow-wrap: break-word; }
+.project-title { grid-area: title; margin: 0; font: 600 1.125rem/1.3 var(--body); overflow-wrap: break-word; }
+.project-title button { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+/* The title button stretches over the whole row, so anywhere in it can be clicked or tapped */
+.project-title button::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.project-title button:focus-visible { outline: none; }
+.project:has(.project-title button:focus-visible)::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: 15px; outline: 3px solid var(--slate-deep); outline-offset: -5px; pointer-events: none; }
+.project-tags { grid-area: tag; display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+.project-tag { justify-self: start; padding: 2px 7px; border-radius: 6px; background: var(--discipline); font-size: 0.75rem; font-weight: 500; line-height: 1.4; }
+.project-scope { display: none; } /* not shown on the page for now */
+
+/* Open on a phone: the image shows clearly in the space below the title; the text below it sits on the wash */
+.detail-row { display: grid; padding: 0 16px; }
+.detail-image { aspect-ratio: 16 / 9; }
+.detail-text, .detail-side { margin-inline: -16px; padding: 16px 16px 0; background: var(--wash); }
+.detail-side { padding-bottom: 20px; border-radius: 0 0 15px 15px; } /* inside the collapsing row, so padding here doesn't stop it closing fully */
+.detail-text p { margin: 0; line-height: 1.5; }
+/* On touch screens these stay visible in the row above, so they aren't repeated */
+.detail-image > *, .detail-title, .row-role { display: none; }
+.detail-info { display: contents; }
+.detail-side { display: grid; gap: 14px; }
+.detail-box { margin: 0; line-height: 1.5; }
+.detail-view { display: flex; align-items: center; justify-content: center; gap: 0.4em; padding: 2px 4px; font: 400 0.875rem/1.2 var(--body); }
+.detail-view:focus-visible { outline-offset: 2px; }
+.detail-view svg { flex: none; width: 1em; height: 1em; transition: transform 200ms var(--ease-out); }
+/* View Project fills with the accent orange on hover and when pressed, with darker charcoal text (white and #4a4a4a are too light on orange) */
+@media (hover: hover) {
+  .detail-view:not([aria-disabled="true"]):hover { border-color: transparent; background: var(--accent); color: var(--on-accent); }
+}
+.detail-view:not([aria-disabled="true"]):active { border-color: transparent; background: var(--accent); color: var(--on-accent); }
+
+/* Phones only: a closed card is plain white. Opening it shows the role and description straight under the title, still on white;
+   below them the white fades away gently, uncovering the image, with View Project sitting on the image at the bottom. */
+@media (max-width: 37.49em) {
+  .project-row, .project.open .project-row { background: var(--paper); }
+  .detail-row { grid-template: "text" auto "box" auto "image" auto / minmax(0, 1fr); }
+  .detail-side { display: contents; }
+  .detail-text, .detail-box { margin-inline: -16px; padding: 0 16px; background: var(--paper); border-radius: 0; }
+  .detail-text { grid-area: text; padding-bottom: 8px; }
+  .detail-box { grid-area: box; }
+  /* The image space: white at the top, fading out gently over its first half */
+  .detail-image { grid-area: image; margin-inline: -16px; background: linear-gradient(to bottom, var(--paper), rgb(255 255 255 / 0.55) 22%, rgb(255 255 255 / 0.2) 38%, transparent 50%); }
+  .detail-view { grid-area: image; align-self: end; margin-bottom: 16px; }
+  /* The phone image sits at the bottom of the card, full width, filling the space below the description */
+  .project-image { top: auto; bottom: 0; width: 100%; height: auto; }
+}
+
+/* Computers with a mouse: hovering a card opens it, so the hint says "hover" */
+@media (min-width: 60em) and (hover: hover) {
+  .work .hover-hint { display: block; }
+  .work .tap-hint { display: none; }
+}
+
+/* Tablets and computers share one card layout (tablets open a card with a tap instead of hovering) */
+@media (min-width: 37.5em) {
+  .projects { margin: 0; }
+  /* The image is pinned top-right: the key art lives on the right, and the white text side covers the left, so any cropping happens on the left */
+  .project-image { left: auto; right: 0; object-position: right top; }
+  /* The tags and the studio and title stay visible when the card opens: the tags stay pinned to the top left, and the studio and title
+     ride down with the bottom edge, so opening is one smooth movement that uncovers more of the image. The wash on the left keeps them readable. */
+  .project { display: grid; }
+  .project-summary, .project-detail { grid-area: 1 / 1; }
+  .project-row { grid-template: "tag" auto "." 1fr "studio" auto "title" auto / minmax(0, 1fr); padding: 0 24px; border-radius: 15px; background: linear-gradient(to right, #fff 40%, rgb(255 255 255 / 0.9) 47%, rgb(255 255 255 / 0.7) 54%, rgb(255 255 255 / 0.45) 61%, rgb(255 255 255 / 0.2) 68%, transparent 75%); }
+  .project:not(.open) .project-row { border-radius: 15px; }
+  .project-row { isolation: isolate; }
+  /* Closed and open cards share one white wash: 100% white to 40% of the card, then a soft fade that's gone by 75%.
+     Where the text ends (50%) it's still about 80% white, so text stays readable over any image.
+     No phone arrow on tablets or computers. */
+  .project-row::after { content: none; }
+  /* On tablets and computers the open card keeps the same white wash as a closed one (phones use plain white) */
+  .project.open { --wash: rgb(255 255 255 / 0.9); }
+  .project-tags { margin: 15px 0 6px; }
+  /* Tags, studio, and title stay in the left half, on the white, wrapping onto a second line if they need to (mostly on tablets) */
+  .project-tags, .project-studio, .project-title { max-width: 50%; }
+  .project-title { margin: 0 0 12px; font-size: 1.0625rem; }
+  /* Every closed row is as tall as the tallest one; script.js measures --row-height */
+  .project-row::before { content: ""; grid-area: 1 / 1 / -1 / 2; height: var(--row-height, 0); }
+
+  /* Open: the detail grows down from the top, revealing the description under the tags; View Project sits at the bottom right.
+     Clicks pass through its empty space to the row, except on the button. */
+  .project-detail { z-index: 2; pointer-events: none; }
+  .detail-view { pointer-events: auto; }
+  .detail-row { grid-template: auto / minmax(0, 389fr) minmax(240px, 274fr) minmax(0, 389fr); column-gap: 28px; align-items: stretch; padding: 0 24px; border-radius: 15px; background: none; }
+  .detail-row::after { content: none; }
+  /* An empty 16:9 space in the left third sets how tall the open card is (the same as before), unless the description needs more room */
+  .detail-image { grid-area: 1 / 1; place-self: stretch; margin-block: 14px; }
+  /* The description sits under the tags, half the card wide and at most 3 lines; its margins (--head and --foot, measured by script.js) leave room for the tags above and for the role, studio, and title */
+  .detail-info { grid-area: 1 / 1 / 2 / -1; display: grid; grid-template: auto / 50% minmax(0, 1fr); margin-block: 14px; }
+  .detail-text { display: none; }
+  .detail-side { display: contents; }
+  .detail-box { grid-area: 1 / 1; align-self: start; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; margin: calc(var(--head, 36px) - 2px) 0 calc(var(--foot, 87px) + 2px); }
+  .detail-view { grid-area: 1 / 2; place-self: end; margin-bottom: 1px; }
+  /* Closing: the description fades and lifts slightly away at once, and the card waits a beat (90ms) before shrinking,
+     so the text is gone before the role and project name slide up past it. Opening: it settles in just after the card starts growing. */
+  .project:not(.open) .project-detail { transition-delay: 90ms, 0s, 450ms; }
+  .detail-box { opacity: 0; transform: translateY(-6px); transition: opacity 100ms ease-out, transform 100ms ease-out; }
+  .project.open .detail-box { opacity: 1; transform: none; transition: opacity 250ms var(--ease-out) 80ms, transform 300ms var(--ease-out) 80ms; }
+  /* The role fades in just above the studio, without taking up space, so the studio and title don't move */
+  .project-studio { position: relative; }
+  .row-role { display: block; position: absolute; left: 0; bottom: 100%; width: max-content; max-width: 100%; margin: 0 0 8px; color: var(--ink); font-size: 0.9375rem; font-weight: 400; line-height: 1.45; letter-spacing: normal; text-transform: none; opacity: 0; visibility: hidden; transition: opacity 200ms ease-out, visibility 0s 200ms; }
+  .project.open .row-role { opacity: 1; visibility: visible; transition-delay: 60ms, 0s; }
+}
+
+/* ---------- About section ---------- */
+.about ul, .about ol { margin: 0; padding: 0; list-style: none; }
+.about h3, .about h4 { margin: 0; }
+.about-grid { display: grid; gap: clamp(32px, 4vw, 48px); }
+.approach .intro-copy { max-width: none; }
+/* Phones and tablets: the headline goes above the profile card, and its paragraphs stay below */
+@media (max-width: 69.99em) {
+  .approach { display: contents; }
+  .approach .section-title { order: -1; }
+  .about-grid { gap: 24px; }
+  .about-grid .capabilities { margin-top: 8px; }
+  .story .intro-copy:first-child { margin-top: 0; }
+}
+/* Orange accent: highlighted words in About's paragraphs get a highlighter stroke, in regular weight */
+.about .intro-copy strong { font-weight: inherit; background: linear-gradient(transparent 40%, rgb(255 144 0 / 0.28) 0 92%, transparent 0); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* Subheaders within About: small grey capitals, so they sit clearly below the slate section headline */
+.about-heading { color: var(--quiet); font: 600 1rem/1.3 var(--body); letter-spacing: 0.05em; text-transform: uppercase; }
+.tag { justify-self: start; width: fit-content; padding: 4px 10px; border-radius: 8px; background: var(--discipline, var(--mist)); font: 500 0.8125rem/1.4 var(--body); }
+
+.profile { display: grid; gap: 20px; padding: 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); }
+.profile-photo { position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 12px; background: var(--slate-soft); }
+/* When the photo area is wider than the photo, the crop sits a little above center, so heads keep their headroom and more comes off the bottom */
+.profile-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.monogram { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 22px; background: var(--slate-deep); color: var(--paper); font: 700 2.25rem/1 var(--display); }
+.profile-text p { margin: 0; }
+.profile-name { font: 700 1.5rem/1.2 var(--display); letter-spacing: -0.01em; }
+.profile .profile-role { margin-top: 4px; font-weight: 500; line-height: 1.4; }
+.profile-role span { display: inline-block; }
+.profile .profile-place { margin-top: 2px; color: var(--quiet); }
+.profile .profile-bio { margin-top: 12px; line-height: 1.5; }
+.profile-actions { display: grid; gap: 10px; align-content: start; }
+.profile-actions .button { gap: 0.5em; overflow-wrap: anywhere; }
+
+.capability-list { display: grid; gap: 12px; margin-top: 16px; }
+.capability { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+.capability ul { display: grid; gap: 8px; margin-top: 14px; }
+.capability ul { padding-left: 1.125em; list-style: disc; }
+.capability li { min-width: 0; overflow-wrap: anywhere; line-height: 1.4; }
+/* Bullets use the card's discipline color, matching its label */
+.capability li::marker { color: var(--discipline-deep); }
+.capability .tag { background: var(--discipline-tag); color: var(--discipline-deep); }
+
+/* White tiles. Each icon is white on an orange accent tile. Jenny chose this knowing it is below the 3:1 icon contrast rule (2.27:1). */
+.about .beyond { display: grid; grid-auto-rows: 1fr; gap: 12px; margin-top: 16px; }
+.beyond li { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); line-height: 1.5; text-wrap: balance; }
+.beyond svg { flex: none; width: 2.25rem; height: 2.25rem; padding: 0.4375rem; border-radius: 10px; background: var(--accent); fill: none; stroke: var(--paper); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.beyond li > span { flex: 1 1 8rem; min-width: 0; overflow-wrap: anywhere; }
+.beyond .together { display: inline-block; }
+
+/* Early Career: white cards, each with the company, role, and a project or short description in grey, in slightly smaller type than the timeline. One column beside the timeline on tablets, two across on computers. */
+.about .early { display: grid; gap: 12px; margin-top: 16px; padding: 0; list-style: none; }
+.early li { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); overflow-wrap: anywhere; }
+.early p, .early h4 { margin: 0; }
+.early-title { font: 600 1rem/1.4 var(--body); }
+.early .early-role { margin-top: 2px; font-size: 0.9375rem; line-height: 1.5; }
+.early .early-desc { margin-top: 8px; color: var(--quiet); font-size: 0.9375rem; line-height: 1.5; text-wrap: pretty; }
+
+.about .about-break, .about-col + .about-col { margin-top: clamp(36px, 4vw, 48px); }
+.about .workflow { display: grid; gap: 12px; margin-top: 16px; }
+.workflow li { min-width: 0; overflow-wrap: anywhere; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+.workflow p { margin: 0; }
+.step-label { display: flex; align-items: center; gap: 10px; color: var(--quiet); font-size: 0.875rem; font-weight: 600; line-height: 1.3; letter-spacing: 0.05em; text-transform: uppercase; }
+.step-number { display: grid; place-items: center; min-width: 2.25rem; height: 2.25rem; border-radius: 10px; background: var(--slate-deep); color: var(--paper); font: 700 1rem/1 var(--display); letter-spacing: 0; }
+.about .step-title { margin-top: 14px; font: 600 1.125rem/1.3 var(--body); }
+.workflow .step-text { margin-top: 6px; color: var(--quiet); line-height: 1.5; }
+
+/* Experience: a vertical timeline. A light grey line runs down the left, with a slate-ringed dot beside each job, and the job details sit straight on the page (no card).
+   Phones: the years sit above each job. Tablets and computers: the years sit to the left of the line. */
+.about .experience { --rail: 1.75rem; --dot-y: 0.8rem; margin-top: 16px; padding: 0; list-style: none; }
+.experience > li { position: relative; display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); grid-template-areas: ". years" ". card"; row-gap: 4px; padding-bottom: 28px; }
+.experience > li:last-child { padding-bottom: 0; }
+/* The line: each job draws its own piece, so it starts at the first dot and ends at the last */
+.experience > li::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--rail) / 2 - 1px); width: 2px; background: var(--line); }
+.experience > li:first-child::before { top: var(--dot-y); }
+.experience > li:last-child::before { bottom: auto; height: var(--dot-y); }
+.experience > li:only-child::before { content: none; }
+/* The dot */
+.experience > li::after { content: ""; position: absolute; top: calc(var(--dot-y) - 8px); left: calc(var(--rail) / 2 - 8px); width: 16px; height: 16px; border: 4px solid var(--slate); border-radius: 50%; background: var(--paper); }
+.experience p { margin: 0; }
+.job-years { grid-area: years; font-weight: 600; font-size: 0.9375rem; line-height: 1.6rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+/* Each job: the company, with the role below it in small grey capitals */
+.job-card { grid-area: card; display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.job-title { font: 600 1.125rem/1.4 var(--body); }
+.job-role { color: var(--quiet); font-size: 0.8125rem; font-weight: 600; line-height: 1.5; letter-spacing: 0.05em; text-transform: uppercase; }
+
+/* Tablets: the card lies on its side, and lists spread across the page */
+@media (min-width: 43em) {
+  .profile { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 28px; padding: 24px; }
+  .profile-photo { grid-row: span 2; aspect-ratio: auto; }
+  .capability-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); }
+  .beyond li { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; }
+  .beyond li > span { flex: none; max-width: 100%; }
+  .workflow, .beyond { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Experience and Early Career side by side: the timeline on the left (phone layout, years above each company, flush left),
+     and the four Early Career cards stacked on the right, lined up with the second workflow and Beyond the Screen cards */
+  .about-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; column-gap: 12px; }
+  .about-col + .about-col { margin-top: 0; }
+}
+
+/* Computers: card on the left, story on the right. The photo stretches so both sides end at the same height. */
+@media (min-width: 70em) {
+  .about-grid { grid-template: "profile approach" auto "profile capabilities" 1fr / 320px minmax(0, 1fr); gap: 40px 56px; }
+  .approach { grid-area: approach; }
+  .profile { grid-area: profile; grid-template: minmax(160px, 1fr) auto auto / minmax(0, 1fr); }
+  .profile-photo { grid-row: auto; }
+  .capabilities { grid-area: capabilities; }
+  .workflow, .beyond { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+  /* Experience and Early Career side by side: the Experience timeline on the left half, Early Career on the right. Beyond the Screen's cards then run in one row below. */
+  /* Four columns with the same 12px gaps as the card rows, so Early Career starts exactly where the third Beyond the Screen and workflow cards do */
+  .about-pair { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; column-gap: 12px; }
+  .experience-col { grid-column: 1 / 3; }
+  .early-col { grid-column: 3 / 5; }
+  .early { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Experience: years | line and dot | job. The dot and years line up with the company name. */
+  .about .experience { --rail: 3rem; --dot-y: 0.7875rem; margin-left: 24px; } /* nudged a little right of the heading */
+  .experience > li { grid-template-columns: minmax(0, 7.5rem) var(--rail) minmax(0, 1fr); grid-template-areas: "years . card"; padding-bottom: 28px; }
+  .experience > li::before { left: calc(min(7.5rem, 100%) + var(--rail) / 2 - 1px); }
+  .experience > li::after { left: calc(min(7.5rem, 100%) + var(--rail) / 2 - 8px); }
+  .job-years { align-self: start; margin-top: -0.0125rem; text-align: right; }
+  .capability li { font-size: 0.9375rem; }
+}
+
+/* ---------- Contact section ---------- */
+/* Same spacing as the intro's buttons */
+.contact-links { display: flex; flex-wrap: wrap; gap: 12px clamp(12px, 2.8vw, 40px); margin-top: clamp(20px, 3vw, 32px); }
+.contact-links .button { overflow-wrap: anywhere; }
+/* Pushed to the far right of the row; on phones it wraps onto its own line, still on the right */
+/* Unlike the other buttons: only as wide as its label, and filled black with white text. Hover swaps to white with black text; pressed stays black. */
+.back-to-top { gap: 0.4em; width: auto; margin-left: auto; padding-inline: 20px; border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.back-to-top:active { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.back-to-top svg { flex: none; width: 1em; height: 1em; transition: transform 200ms var(--ease-out); }
+
+.site-footer { min-height: 88px; }
+.site-footer:empty { display: none; } /* shows up, with its dividing line, once something is added to it */
+
+/* ---------- Project pages (hunter-ed.html, coldplay.html, book-of-life.html, genies-gems.html, ingress.html, squid-game.html) ---------- */
+/* Title area: back link, studio, title, one-line summary and key art, then a card of project facts */
+.case-intro { padding-block: clamp(12px, 2vw, 24px) var(--section-gap); }
+.case-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-left: -6px; padding-inline: 6px; border-radius: 10px; font-size: 0.9375rem; font-weight: 500; }
+.case-back svg { flex: none; width: 1.125em; height: 1.125em; transition: transform 200ms var(--ease-out); }
+.case-head { display: grid; gap: clamp(24px, 4vw, 48px); margin-top: clamp(12px, 2vw, 24px); }
+.case-eyebrow { margin: 0 0 12px; color: var(--accent-deep); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.case-lede { max-width: 40rem; margin: clamp(16px, 2vw, 24px) 0 0; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); line-height: 1.55; text-wrap: pretty; }
+.case-lede strong { font-weight: 600; }
+.case-keyart { margin: 0; }
+.case-keyart img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: clamp(14px, 1.8vw, 22px); background: var(--paper); }
+/* A video in place of key art (coldplay.html): always 16:9, with the same outline and corners */
+/* A video as key art (Wolf Games): rounded like the images, on black so its dark edges blend in */
+.case-keyart .case-video { border-radius: clamp(14px, 1.8vw, 22px); background: #000; }
+.case-keyart iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: clamp(14px, 1.8vw, 22px); background: var(--ink); }
+/* Computers: the title on the left, the key art on the right */
+@media (min-width: 60em) {
+  .case-head { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; }
+}
+
+.case-facts { display: grid; gap: 20px 28px; margin: clamp(28px, 4vw, 48px) 0 0; padding: clamp(20px, 2.5vw, 28px); border: 1px solid var(--line); border-radius: 20px; background: var(--paper); }
+.case-facts dt { color: var(--quiet); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+.case-facts dd { margin: 6px 0 0; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.case-facts dd span { display: block; margin-top: 4px; color: var(--quiet); font-size: 0.875rem; font-weight: 400; }
+@media (min-width: 30em) { .case-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 48em) { .case-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* "On this page": a card above the story on phones and tablets; on computers, a list that stays beside the story while scrolling */
+.case-body { padding-bottom: var(--section-gap); }
+.case-toc { margin-bottom: clamp(32px, 4vw, 48px); padding: 16px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+.case-toc-title { margin: 0 0 4px; color: var(--quiet); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+.case-toc ol { display: grid; margin: 0; padding: 0; list-style: none; }
+.case-toc a { position: relative; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 0 6px 14px; font-size: 0.9375rem; line-height: 1.3; }
+.case-toc a span { color: var(--accent-deep); font-weight: 600; font-variant-numeric: tabular-nums; }
+/* Orange accent: a bar beside the section being read */
+.case-toc a::before { content: ""; position: absolute; inset: 8px auto 8px 0; width: 3px; border-radius: 2px; background: var(--mist); transition: background-color 200ms ease-out; }
+.case-toc a[aria-current]::before { background: var(--accent); }
+.case-toc a[aria-current] { font-weight: 600; }
+/* Phones, tablets and small windows: the full list sits straight on the page, without the white box */
+@media (max-width: 69.99em) {
+  .case-toc { padding: 0; border: 0; border-radius: 0; background: none; }
+}
+@media (min-width: 43em) and (max-width: 69.99em) {
+  .case-toc ol { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+}
+/* Phones, tablets and small windows: the card above shows every section. Once it scrolls out of view, script.js slides a
+   slim bar (.case-toc-bar) down from under the navigation bar, like a second navigation bar: the sections in one row that
+   swipes sideways, with ‹ › buttons while more are off either side. It slides away again on scrolling back up to the card.
+   --toc-bar is its height, so a tapped section's heading isn't hidden under it. */
+.case-toc-bar { display: none; }
+@media (max-width: 69.99em) {
+  html:has(.case-toc-bar) { scroll-padding-top: calc(var(--nav) + var(--debug-bar, 0px) + var(--toc-bar, 3rem)); }
+  .case-toc-bar { position: fixed; top: calc(var(--nav) + var(--debug-bar, 0px)); left: 0; right: 0; z-index: 9; display: block; background: var(--paper); border-bottom: 1px solid var(--line);
+    transform: translateY(-100%); visibility: hidden; transition: transform 200ms ease-out, visibility 0s linear 200ms; }
+  .case-toc-bar.is-shown { transform: none; visibility: visible; transition: transform 250ms ease-out, visibility 0s; }
+  .case-toc-track { position: relative; }
+  .case-toc-bar ol { display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .case-toc-bar ol::-webkit-scrollbar { display: none; }
+  .case-toc-bar li { flex: none; }
+  .case-toc-bar a { position: relative; display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 8px; font-size: 0.9375rem; line-height: 1.3; white-space: nowrap; }
+  .case-toc-bar a span { color: var(--accent-deep); font-weight: 600; font-variant-numeric: tabular-nums; }
+  /* Orange accent: a line under the section being read (it's also in bold, so color isn't the only cue) */
+  .case-toc-bar a::before { content: ""; position: absolute; inset: auto 8px 0 8px; height: 3px; border-radius: 2px; background: transparent; transition: background-color 200ms ease-out; }
+  .case-toc-bar a[aria-current]::before { background: var(--accent); }
+  .case-toc-bar a[aria-current] { font-weight: 600; }
+  /* The bar trims anything outside it, so the keyboard focus outline is drawn just inside each link */
+  .case-toc-bar a:focus-visible { outline-offset: -3px; }
+  /* ‹ and ›: only while there are more sections off that side. The white fade lets the sections slide underneath. */
+  .case-toc-arrow { position: absolute; top: 0; bottom: 1px; z-index: 1; place-items: center; width: 44px; min-height: 44px; padding: 0; border: 0; color: var(--ink); cursor: pointer; transition: transform 150ms ease-out; }
+  .case-toc-arrow:not([hidden]) { display: grid; }
+  .case-toc-prev { left: 0; justify-content: start; background: linear-gradient(to right, var(--paper) 60%, rgb(255 255 255 / 0)); }
+  .case-toc-next { right: 0; justify-content: end; background: linear-gradient(to left, var(--paper) 60%, rgb(255 255 255 / 0)); }
+  .case-toc-arrow svg { width: 22px; height: 22px; }
+  .case-toc-arrow:active { transform: scale(0.9); }
+}
+@media (max-width: 69.99em) and (prefers-reduced-motion: reduce) { .case-toc-bar, .case-toc-bar.is-shown { transition: none; } }
+@media (min-width: 70em) {
+  .case-body { display: grid; grid-template-columns: 210px minmax(0, 1fr); column-gap: 56px; align-items: start; }
+  .case-toc { position: sticky; top: calc(var(--nav) + var(--debug-bar, 0px)); max-height: calc(100vh - var(--nav) - var(--debug-bar, 0px)); overflow-y: auto; margin: 0; padding: clamp(40px, 5vw, 64px) 0 16px; border: 0; border-radius: 0; background: none; }
+}
+
+/* The story: sections divided by light grey lines */
+.case-content { min-width: 0; font-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem); }
+.case-section { padding-block: clamp(40px, 5vw, 64px); border-top: 1px solid var(--line); }
+.case-section h2 { max-width: 30em; margin: 0 0 clamp(16px, 2vw, 24px); color: var(--slate); font: 700 clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem)/1.2 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
+.case-num { display: block; margin-bottom: 10px; color: var(--accent-deep); font: 600 0.8125rem/1 var(--body); letter-spacing: 0.08em; }
+.case-section h3 { margin: clamp(28px, 3.5vw, 40px) 0 10px; font: 600 1.1875rem/1.3 var(--body); }
+.case-section h4 { margin: 0; font: 600 1.0625rem/1.3 var(--body); }
+.case-section p { max-width: 68ch; margin: 14px 0 0; line-height: 1.65; text-wrap: pretty; }
+.case-section :is(h2, h3) + p { margin-top: 0; }
+.case-section strong { font-weight: 600; }
+.case-list { max-width: 68ch; margin: 14px 0 0; padding-left: 1.25em; line-height: 1.65; }
+.case-list li + li { margin-top: 10px; }
+.case-list li::marker { color: var(--accent-deep); }
+/* a longer list of short items: two columns from tablets up */
+@media (min-width: 43em) { .case-list-styles { max-width: none; columns: 2; column-gap: 40px; } .case-list-styles li { break-inside: avoid; } .case-list-styles li + li { margin-top: 0; } .case-list-styles li { padding-bottom: 10px; } }
+
+/* Cards: white with a thin light grey outline, like the About section's */
+.case-cards, .case-stats, .case-steps, .case-gallery { margin: 20px 0 0; padding: 0; list-style: none; }
+.case-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 12px; }
+.case-cards li, .case-stats li, .case-steps li { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); overflow-wrap: break-word; }
+.case-cards p { margin-top: 8px; line-height: 1.55; }
+/* a bulleted list inside a card: plain list items, not cards of their own */
+.case-cards .case-list { margin-top: 10px; list-style-type: disc; }
+.case-cards .case-list li { padding: 0; border: 0; border-radius: 0; background: none; }
+.case-cards .case-list li + li { margin-top: 6px; }
+/* Four cards: two across instead of three plus one left over */
+.case-cards-pairs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.case-section .case-card-title { margin: 0; font: 600 1.0625rem/1.3 var(--body); }
+.case-section .case-card-kicker { margin: 0 0 6px; color: var(--accent-deep); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+
+.case-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 12px; margin-top: 28px; }
+.case-stats li { line-height: 1.45; }
+.case-stats strong { display: block; margin-bottom: 6px; font: 700 clamp(1.75rem, 1.5rem + 1vw, 2.25rem)/1.1 var(--display); letter-spacing: -0.01em; }
+
+/* Numbered steps, using the About section's slate number tiles */
+.case-steps { display: grid; gap: 12px; }
+.case-section .case-step-label { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--quiet); font-size: 0.875rem; font-weight: 600; line-height: 1.3; letter-spacing: 0.05em; text-transform: uppercase; }
+.case-steps :is(h3, h4) { margin: 14px 0 0; font: 600 1.125rem/1.3 var(--body); }
+.case-section .case-steps li > p:not(.case-step-label) { margin-top: 6px; line-height: 1.55; }
+@media (min-width: 43em) {
+  .case-steps:not(.case-steps-list) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* A single column with the number beside each step */
+.case-steps-list li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; }
+.case-steps-list .case-step-label { grid-row: span 2; align-self: start; }
+.case-steps-list h4 { margin-top: 6px; }
+
+.case-callout { margin-top: 28px; padding: 20px 24px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 16px; background: var(--paper); }
+.case-section .case-callout h3 { margin: 0 0 8px; }
+
+/* Images and videos. Clicking an image opens it full size; "View full size" in the caption does the same for keyboards and screen readers. */
+.case-figure { margin: clamp(24px, 3vw, 36px) 0 0; }
+.case-zoom { display: block; border-radius: 12px; }
+.case-figure img, .case-video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.case-figure figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-top: 8px; color: var(--quiet); font-size: 0.9375rem; line-height: 1.45; }
+.case-figure figcaption > span { flex: 1 1 16rem; }
+/* IMAGE TO COME: a dashed box holding a spot for an image or video that hasn't been added yet. Replace each one with the real image.
+   It grows taller if its text needs more room, so nothing is cut off at large text sizes. */
+.case-placeholder { display: grid; place-items: center; aspect-ratio: 16 / 9; padding: 20px; border: 2px dashed var(--line); border-radius: 12px; background: var(--paper); color: var(--quiet); font-size: 0.9375rem; line-height: 1.45; text-align: center; text-wrap: balance; }
+.case-keyart .case-placeholder { aspect-ratio: 4 / 3; border-radius: clamp(14px, 1.8vw, 22px); }
+/* Links within a paragraph: underlined so they don't rely on color alone; overflow-wrap stops long addresses running off phones */
+.case-link { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.case-full { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+/* In the gallery each interactive's name sits above its image */
+.case-gallery { display: grid; gap: clamp(28px, 3.5vw, 40px); margin-top: 32px; }
+.case-gallery .case-figure { margin: 0; }
+.case-gallery figcaption { margin: 0 0 4px; color: var(--ink); font-size: 1rem; }
+.case-gallery figcaption > span { font-weight: 600; }
+
+/* Phone screens side by side (two across on phones, more on wider screens). They don't open full size, so extra-long
+   scrolling screens are shown whole. */
+.case-screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 24px 12px; margin: 24px 0 0; padding: 0; list-style: none; }
+@media (min-width: 36em) { .case-screens { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 28px 16px; } }
+/* Peacock tiles (Wolf Games): five across on tablets and computers. On phones, two across, or three for the 15 Law & Order
+   tiles, so every row is full. They don't open full size. The cream behind each image is where the cut-out object breaks out of the tile. */
+.case-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+.case-tiles-three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 36em) { .case-tiles, .case-tiles-three { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; } }
+.case-tiles img { display: block; width: 100%; height: auto; }
+/* Portrait phone gameplay clips (Wolf Games): three across on tablets and computers; one per row on phones,
+   kept to a phone-like width so a whole screen fits in view */
+.case-clips { display: grid; grid-template-columns: minmax(0, 18rem); justify-content: center; gap: 28px; margin: clamp(24px, 3vw, 36px) 0 0; padding: 0; list-style: none; }
+@media (min-width: 36em) { .case-clips { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+.case-clips .case-figure { margin: 0; }
+/* Every clip gets the same phone shape so captions line up; a slightly shorter recording is enlarged a hair (under 2%) to fill it */
+.case-clips .case-video { aspect-ratio: 600 / 1298; object-fit: cover; }
+/* Screen boards (Wolf Games): one per row on phones, three across from small tablets up. They open full size. */
+.case-boards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 16px; margin: 12px 0 0; padding: 0; list-style: none; }
+@media (min-width: 36em) { .case-boards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.case-boards .case-figure { margin: 0; }
+/* Style library strips (Wolf Games): one per row on phones, two across from small tablets up */
+.case-strips { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 16px; margin: 24px 0 0; padding: 0; list-style: none; }
+@media (min-width: 36em) { .case-strips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.case-strips .case-figure { margin: 0; }
+.case-screens .case-figure { margin: 0; }
+.case-section > h4 { margin-top: clamp(28px, 3.5vw, 36px); }
+
+/* Landscape game screens (squid-game.html): one per row on phones, two across on tablets and computers. Like Ingress's screens, they don't open full size. */
+.case-shots { display: grid; align-items: start; gap: 24px 16px; margin: 20px 0 0; padding: 0; list-style: none; }
+@media (min-width: 43em) { .case-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; } }
+.case-shots .case-figure { margin: 0; }
+
+/* More trailers (netflix-stories.html): one per row on phones and tablets, three across on computers, each with its story's name below */
+.case-trailers { display: grid; gap: 24px 16px; margin: 24px 0 0; padding: 0; list-style: none; }
+@media (min-width: 64em) { .case-trailers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.case-trailers iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 12px; background: var(--ink); }
+.case-section .case-trailers p { margin: 8px 0 0; color: var(--quiet); font-size: 0.9375rem; line-height: 1.45; }
+
+/* The comparison table. On phones, each row becomes a small card with its column names above each answer. */
+.case-table-wrap { margin-top: 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); overflow: hidden; }
+.case-table { width: 100%; border-collapse: collapse; line-height: 1.45; }
+.case-table caption { padding: 16px 20px 8px; color: var(--quiet); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-align: left; text-transform: uppercase; }
+.case-table :is(th, td) { padding: 12px 20px; border-top: 1px solid var(--mist); text-align: left; vertical-align: top; }
+.case-table th { font-weight: 600; }
+.case-table thead th { background: var(--selected); }
+@media (max-width: 37.49em) {
+  .case-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .case-table, .case-table caption, .case-table tbody, .case-table tr, .case-table :is(th, td) { display: block; }
+  .case-table tr { padding: 14px 20px; border-top: 1px solid var(--mist); }
+  .case-table :is(th, td) { padding: 0; border: 0; }
+  .case-table td { margin-top: 10px; }
+  .case-table td::before { content: attr(data-label); display: block; color: var(--quiet); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+}
+
+/* Theater view: the full-size image over a dark scrim, with a white X button top right and the caption below.
+   The image fits the screen; if it has more detail than fits, clicking or tapping it shows it at full size, and it can be scrolled around. */
+html:has(.theater[open]) { overflow: hidden; } /* the page behind doesn't scroll */
+.theater { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(17 17 17 / 0.92); color: var(--paper); overflow: hidden; }
+.theater::backdrop { background: transparent; }
+.theater[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; animation: theater-in 220ms var(--ease-out); }
+.theater.closing { animation: theater-out 160ms ease-out forwards; }
+.theater-stage { display: flex; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 72px clamp(12px, 4vw, 72px) 12px; }
+/* margin: auto centers the image, and still lets every edge be scrolled to when it's bigger than the screen */
+.theater-image { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; margin: auto; border-radius: 8px; background: var(--paper); }
+.theater[open] .theater-image { animation: theater-pop 300ms var(--ease-out); }
+.theater.can-zoom .theater-image { cursor: zoom-in; }
+.theater.zoomed .theater-image { max-width: none; max-height: none; cursor: zoom-out; }
+.theater-caption { margin: 0; padding: 4px clamp(16px, 4vw, 72px) 20px; color: rgb(255 255 255 / 0.9); font-size: 0.9375rem; line-height: 1.45; text-align: center; text-wrap: balance; }
+.theater-caption:empty { display: none; }
+.theater-close { position: absolute; top: 12px; right: 12px; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform 180ms var(--ease-out); }
+.theater-close svg { width: 22px; height: 22px; }
+.theater-close:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+.theater-close:active { transform: scale(1.1); }
+@keyframes theater-in { from { opacity: 0; } }
+@keyframes theater-out { to { opacity: 0; } }
+@keyframes theater-pop { from { opacity: 0; transform: scale(0.96); } }
+
+/* The end: two ways onward */
+.case-end { display: flex; flex-wrap: wrap; gap: 12px clamp(12px, 2.8vw, 40px); padding-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--line); }
+
+/* ---------- Hover effects (only on devices with a mouse) ---------- */
+@media (hover: hover) {
+  .brand:hover .logo { transform: rotate(-6deg) scale(1.04); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .detail-view:hover svg { transform: translateX(4px); }
+  .back-to-top:hover { border-color: var(--ink); background: var(--paper); color: var(--ink); }
+  .back-to-top:hover svg { transform: translateY(-4px); }
+  .case-back:hover svg { transform: translateX(-4px); }
+  .case-back:hover, .case-toc a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .case-full:hover, .case-link:hover { text-decoration-thickness: 2px; }
+}
+
+/* ---------- Phones and small tablets ---------- */
+@media (max-width: 680px) {
+  /* The logo, name, and a Menu button stay visible. The links drop down below the bar when Menu is tapped. */
+  :root { --nav: calc(20px + max(48px, 2.41rem + 2px)); }
+  .nav { flex-wrap: nowrap; gap: 12px; padding-block: 10px; }
+  .brand { flex: 0 1 auto; min-width: 0; }
+  .logo { width: 48px; height: 48px; border-radius: 12px; }
+  .menu-toggle { display: flex; flex: none; align-items: center; gap: 8px; min-width: 44px; min-height: 44px; margin-right: -10px; padding: 0 10px; border: 0; border-radius: 10px; background: none; color: inherit; font: 600 1.125rem/1 var(--body); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .menu-toggle svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .menu-toggle path { transform-origin: 12px 12px; transition: transform 200ms var(--ease-out), opacity 150ms var(--ease-out); }
+  .menu-toggle[aria-expanded="true"] .menu-line-top { transform: translateY(5px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] .menu-line-middle { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] .menu-line-bottom { transform: translateY(-5px) rotate(-45deg); }
+  .nav-links { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 0; margin: 0; padding: 4px calc(var(--gutter) - 12px) 14px; border-top: 1px solid rgb(255 255 255 / 0.3); background: var(--slate-deep); box-shadow: 0 12px 24px rgb(0 0 0 / 0.18); visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), visibility 0s 200ms; }
+  .nav-links.is-open { visibility: visible; opacity: 1; transform: none; transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); }
+  .nav-links a { min-height: 48px; }
+}
+
+/* ---------- Narrowest phones: the Menu button shows only its icon, so the name fits on one line ---------- */
+@media (max-width: 359px) {
+  .menu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* The filters open below the Filter button, where there's room for their full width */
+  .filter-bar { grid-template-columns: minmax(0, 1fr); }
+  .filter-toggle { justify-self: start; }
+  .filters { grid-column: 1; }
+  .filter-toggle[aria-expanded="false"] + .filters { top: calc(100% + 8px); }
+}
+
+/* ---------- Short screens, such as a phone held sideways: slimmer navigation bar ---------- */
+@media (min-width: 681px) and (max-height: 500px) {
+  :root { --nav: 52px; }
+  .nav { padding-block: 4px; }
+  .logo { width: 44px; height: 44px; border-radius: 12px; }
+}
+
+/* ---------- Visitors who ask for less motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
