@@ -212,7 +212,7 @@ h1::after, .section-title::after { content: ""; display: block; width: 48px; hei
 .project[hidden] { display: none; }
 .projects.filtered .project { animation: appear 250ms var(--ease-out); }
 @keyframes appear { from { opacity: 0; transform: translateY(8px); } }
-/* The image: on tablets and computers it's pinned top-right and script.js sizes it to fill the open card; on phones it sits at the bottom. The card's rounded edges crop the rest. */
+/* The image: on tablets and computers it's pinned top-right and script.js sizes it to fill the open card; phones don't show it. The card's rounded edges crop the rest. */
 .project-image { position: absolute; top: 0; left: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: left top; background: var(--mist); pointer-events: none; }
 /* Closed cards show the image in shades of slate blue: a slate layer recolors it while keeping its lights and darks. Opening a card fades the layer out, bringing the image into full color. */
 .project picture::after { content: ""; position: absolute; inset: 0; background: var(--slate); mix-blend-mode: color; pointer-events: none; transition: opacity 300ms var(--ease-out); }
@@ -226,8 +226,8 @@ h1::after, .section-title::after { content: ""; display: block; width: 48px; hei
 .project-row, .detail-row { min-height: 0; overflow: hidden; overflow: clip; }
 
 /* Phones, tablets, and touch screens: tap a project to open it, tap again to close */
-.project-row { position: relative; display: grid; gap: 4px 12px; padding: 16px; grid-template: "tag mark" auto "studio mark" auto "title mark" auto / minmax(0, 1fr) 20px; border-radius: 15px 15px 0 0; background: linear-gradient(to right, var(--wash) 60%, var(--wash-light)); }
-.project:not(.open) .project-row { border-radius: 15px; }
+/* No rounded corners here: the card itself rounds everything, and a second set lets the image show as a dark line at the corners */
+.project-row { position: relative; display: grid; gap: 4px 12px; padding: 16px; grid-template: "tag mark" auto "studio mark" auto "title mark" auto / minmax(0, 1fr) 20px; background: linear-gradient(to right, var(--wash) 60%, var(--wash-light)); }
 .project-row::after { content: ""; grid-area: mark; align-self: center; justify-self: center; width: 10px; height: 10px; margin-top: -5px; border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 250ms var(--ease-out); }
 .project.open .project-row::after { transform: translateY(5px) rotate(225deg); }
 .project-year { display: none; } /* not shown; only sets the order */
@@ -262,20 +262,14 @@ h1::after, .section-title::after { content: ""; display: block; width: 48px; hei
 }
 .detail-view:not([aria-disabled="true"]):active { border-color: transparent; background: var(--accent); color: var(--on-accent); }
 
-/* Phones only: a closed card is plain white. Opening it shows the role and description straight under the title, still on white;
-   below them the white fades away gently, uncovering the image, with View Project sitting on the image at the bottom. */
+/* Phones only: cards are plain white with no image. Opening one shows the role, description, and View Project straight under the title. */
 @media (max-width: 37.49em) {
+  .project picture, .detail-image { display: none; }
   .project-row, .project.open .project-row { background: var(--paper); }
-  .detail-row { grid-template: "text" auto "box" auto "image" auto / minmax(0, 1fr); }
-  .detail-side { display: contents; }
-  .detail-text, .detail-box { margin-inline: -16px; padding: 0 16px; background: var(--paper); border-radius: 0; }
-  .detail-text { grid-area: text; padding-bottom: 8px; }
-  .detail-box { grid-area: box; }
-  /* The image space: white at the top, fading out gently over its first half */
-  .detail-image { grid-area: image; margin-inline: -16px; background: linear-gradient(to bottom, var(--paper), rgb(255 255 255 / 0.55) 22%, rgb(255 255 255 / 0.2) 38%, transparent 50%); }
-  .detail-view { grid-area: image; align-self: end; margin-bottom: 16px; }
-  /* The phone image sits at the bottom of the card, full width, filling the space below the description */
-  .project-image { top: auto; bottom: 0; width: 100%; height: auto; }
+  .detail-row { grid-template: "text" auto "side" auto / minmax(0, 1fr); }
+  .detail-text, .detail-side { background: var(--paper); }
+  .detail-text { grid-area: text; padding: 0 16px 8px; }
+  .detail-side { grid-area: side; padding: 0 16px 16px; }
 }
 
 /* Computers with a mouse: hovering a card opens it, so the hint says "hover" */
@@ -289,12 +283,15 @@ h1::after, .section-title::after { content: ""; display: block; width: 48px; hei
   .projects { margin: 0; }
   /* The image is pinned top-right: the key art lives on the right, and the white text side covers the left, so any cropping happens on the left */
   .project-image { left: auto; right: 0; object-position: right top; }
+  /* Closed, every width frames the image as computers do. Narrow cards open taller, so there the image grows from its top-right corner to keep the card filled
+     (script.js sets --closed-scale; it's 1, no change, on computers). It keeps time with the card's own opening and closing. */
+  .project-image { transform: scale(var(--closed-scale, 1)); transform-origin: top right; transition: transform 360ms var(--ease-slide) 90ms; }
+  .project.open .project-image { transform: none; transition-delay: 0s; }
   /* The tags and the studio and title stay visible when the card opens: the tags stay pinned to the top left, and the studio and title
      ride down with the bottom edge, so opening is one smooth movement that uncovers more of the image. The wash on the left keeps them readable. */
   .project { display: grid; }
   .project-summary, .project-detail { grid-area: 1 / 1; }
-  .project-row { grid-template: "tag" auto "." 1fr "studio" auto "title" auto / minmax(0, 1fr); padding: 0 24px; border-radius: 15px; background: linear-gradient(to right, #fff 40%, rgb(255 255 255 / 0.9) 47%, rgb(255 255 255 / 0.7) 54%, rgb(255 255 255 / 0.45) 61%, rgb(255 255 255 / 0.2) 68%, transparent 75%); }
-  .project:not(.open) .project-row { border-radius: 15px; }
+  .project-row { grid-template: "tag" auto "." 1fr "studio" auto "title" auto / minmax(0, 1fr); padding: 0 24px; background: linear-gradient(to right, #fff 40%, rgb(255 255 255 / 0.9) 47%, rgb(255 255 255 / 0.7) 54%, rgb(255 255 255 / 0.45) 61%, rgb(255 255 255 / 0.2) 68%, transparent 75%); }
   .project-row { isolation: isolate; }
   /* Closed and open cards share one white wash: 100% white to 40% of the card, then a soft fade that's gone by 75%.
      Where the text ends (50%) it's still about 80% white, so text stays readable over any image.
@@ -303,8 +300,8 @@ h1::after, .section-title::after { content: ""; display: block; width: 48px; hei
   /* On tablets and computers the open card keeps the same white wash as a closed one (phones use plain white) */
   .project.open { --wash: rgb(255 255 255 / 0.9); }
   .project-tags { margin: 15px 0 6px; }
-  /* Tags, studio, and title stay in the left half, on the white, wrapping onto a second line if they need to (mostly on tablets) */
-  .project-tags, .project-studio, .project-title { max-width: 50%; }
+  /* The studio and title stay in the left half, on the white, wrapping if they need to. Tags have their own solid color, so they can run on over the image and stay on one line. */
+  .project-studio, .project-title { max-width: 52%; }
   .project-title { margin: 0 0 12px; font-size: 1.0625rem; }
   /* Every closed row is as tall as the tallest one; script.js measures --row-height */
   .project-row::before { content: ""; grid-area: 1 / 1 / -1 / 2; height: var(--row-height, 0); }
@@ -317,11 +314,11 @@ h1::after, .section-title::after { content: ""; display: block; width: 48px; hei
   .detail-row::after { content: none; }
   /* An empty 16:9 space in the left third sets how tall the open card is (the same as before), unless the description needs more room */
   .detail-image { grid-area: 1 / 1; place-self: stretch; margin-block: 14px; }
-  /* The description sits under the tags, half the card wide and at most 3 lines; its margins (--head and --foot, measured by script.js) leave room for the tags above and for the role, studio, and title */
+  /* The description sits under the tags, half the card wide; the card grows taller if the text needs it. Its margins (--head and --foot, measured by script.js) leave room for the tags above and for the role, studio, and title */
   .detail-info { grid-area: 1 / 1 / 2 / -1; display: grid; grid-template: auto / 50% minmax(0, 1fr); margin-block: 14px; }
   .detail-text { display: none; }
   .detail-side { display: contents; }
-  .detail-box { grid-area: 1 / 1; align-self: start; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; margin: calc(var(--head, 36px) - 2px) 0 calc(var(--foot, 87px) + 2px); }
+  .detail-box { grid-area: 1 / 1; align-self: start; margin: calc(var(--head, 36px) - 2px) 0 calc(var(--foot, 87px) + 2px); }
   .detail-view { grid-area: 1 / 2; place-self: end; margin-bottom: 1px; }
   /* Closing: the description fades and lifts slightly away at once, and the card waits a beat (90ms) before shrinking,
      so the text is gone before the role and project name slide up past it. Opening: it settles in just after the card starts growing. */

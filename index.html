@@ -100,19 +100,14 @@
             - project-year is not shown on the page; it only sets the order. It can be one year (2014) or a range (2015–2020); projects are sorted newest first, by the last year. Projects without a year yet go at the bottom.
             - [Studio] is a placeholder: replace it with the studio or client name.
             - project-row is the normal row. project-detail is what shows when it expands; its title, studio, and discipline are copied from the row (the year and scope aren't shown anywhere on the page for now).
-            - Title images: each project has three, inside <picture>. The browser loads only the one that fits the screen.
-                Phone (first <source>):  1200 x 675px, shown below the description.
-                Tablet (second <source>): 2000 x 800px.
-                Computer (the <img>):     2400 x 520px. Its alt text describes the image on every screen size.
-              Templates showing what stays visible are in "Mock Ups/Title image template - ...". Replace each title-placeholder-... file name with the project's image (saved in the images folder).
+            - Title images: each project has one, 2400 x 520px, shown on tablets and computers only (phone cards are plain white). Its alt text describes the image.
+              Templates showing what stays visible are in "Mock Ups/Title image template - ...".
             - href="#" is a placeholder: replace # with the project's page address.
           -->
           <ul class="projects" role="list">
             <li class="project" data-type="product">
               <picture>
-                <source media="(max-width: 37.49em)" srcset="images/title-placeholder-phone.svg">
-                <source media="(max-width: 59.99em)" srcset="images/title-placeholder-tablet.svg">
-                <img class="project-image" src="images/title-card-bg-images/title-card-bg-image-computer-wolfgames.jpg" alt="Wolf Games key art: glowing orange and white number tiles from a number-merging puzzle game, with the Wolf Games logo" loading="lazy">
+                <img class="project-image" src="images/title-card-bg-images/web/title-card-bg-image-computer-wolfgames.jpg" alt="Wolf Games key art: glowing orange and white number tiles from a number-merging puzzle game, with the Wolf Games logo" loading="lazy">
               </picture>
               <div class="project-summary">
                 <div class="project-row">
@@ -129,10 +124,10 @@
                   <div class="detail-info">
                     <div class="detail-text">
                       <p class="detail-title" aria-hidden="true"></p>
-                      <p class="detail-role"><strong>Role:</strong> [Your role]</p>
+                      <p class="detail-role"><strong>Role:</strong> UI/UX Designer</p>
                     </div>
                     <div class="detail-side">
-                      <p class="detail-box">[Placeholder] A more detailed description of the project: what it is, the challenge, what you designed, and how it turned out. Two or three sentences, up to about 45 words, fits well here.</p>
+                      <p class="detail-box">Wolf Games makes branded games for media partners, plus its own cinematic games. Using an AI-enhanced workflow, I lead the look of daily puzzles, reskin host-led games, and create a variety of marketing art.</p>
                       <a class="detail-view" href="wolf-games.html">View Project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                     </div>
                   </div>
@@ -141,9 +136,7 @@
             </li>
             <li class="project" data-type="product">
               <picture>
-                <source media="(max-width: 37.49em)" srcset="images/title-placeholder-phone.svg">
-                <source media="(max-width: 59.99em)" srcset="images/title-placeholder-tablet.svg">
-                <img class="project-image" src="images/title-card-bg-images/title-card-bg-image-computer-kalkomey.jpg" alt="Hunter Ed+ key art: four phone screens from the app, showing an illustrated countryside with deer, a lesson on how a primer works, an instructor's dialogue, and a rifle on a workbench, with the Kalkomey logo" loading="lazy">
+                <img class="project-image" src="images/title-card-bg-images/web/title-card-bg-image-computer-kalkomey.jpg" alt="Hunter Ed+ key art: four phone screens from the app, showing an illustrated countryside with deer, a lesson on how a primer works, an instructor's dialogue, and a rifle on a workbench, with the Kalkomey logo" loading="lazy">
               </picture>
               <div class="project-summary">
                 <div class="project-row">
@@ -160,10 +153,10 @@
                   <div class="detail-info">
                     <div class="detail-text">
                       <p class="detail-title" aria-hidden="true"></p>
-                      <p class="detail-role"><strong>Role:</strong> [Your role]</p>
+                      <p class="detail-role"><strong>Role:</strong> Product Designer</p>
                     </div>
                     <div class="detail-side">
-                      <p class="detail-box">[Placeholder] A more detailed description of the project: what it is, the challenge, what you designed, and how it turned out. Two or three sentences, up to about 45 words, fits well here.</p>
+                      <p class="detail-box">Kalkomey makes state-approved outdoor safety courses. I designed Hunter Ed+, turning required hunter education into a mobile-first, scenario-based game, from research and core loop to UI.</p>
                       <a class="detail-view" href="hunter-ed.html">View Project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                     </div>
                   </div>
@@ -172,9 +165,7 @@
             </li>
             <li class="project" data-type="product">
               <picture>
-                <source media="(max-width: 37.49em)" srcset="images/title-placeholder-phone.svg">
-                <source media="(max-width: 59.99em)" srcset="images/title-placeholder-tablet.svg">
-                <img class="project-image" src="images/title-card-bg-images/title-card-bg-image-computer-netflix-stories.jpg" alt="Netflix Stories key art: illustrated characters from its interactive stories, beside the Netflix Games logo" loading="lazy">
+                <img class="project-image" src="images/title-card-bg-images/web/title-card-bg-image-computer-netflix-stories.jpg" alt="Netflix Stories key art: illustrated characters from its interactive stories, beside the Netflix Games logo" loading="lazy">
               </picture>
               <div class="project-summary">
                 <div class="project-row">
@@ -191,10 +182,10 @@
                   <div class="detail-info">
                     <div class="detail-text">
                       <p class="detail-title" aria-hidden="true"></p>
-                      <p class="detail-role"><strong>Role:</strong> [Your role]</p>
+                      <p class="detail-role"><strong>Role:</strong> UI/UX Designer</p>
                     </div>
                     <div class="detail-side">
-                      <p class="detail-box">[Placeholder] A more detailed description of the project: what it is, the challenge, what you designed, and how it turned out. Two or three sentences, up to about 45 words, fits well here.</p>
+                      <p class="detail-box">Netflix’s games team turns its hit shows into mobile games. I helped take this interactive fiction hub from concept to launch, designing its character creator and dialogue UI.</p>
                       <a class="detail-view" href="netflix-stories.html">View Project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                     </div>
                   </div>
@@ -203,9 +194,7 @@
             </li>
             <li class="project" data-type="product">
               <picture>
-                <source media="(max-width: 37.49em)" srcset="images/title-placeholder-phone.svg">
-                <source media="(max-width: 59.99em)" srcset="images/title-placeholder-tablet.svg">
-                <img class="project-image" src="images/title-card-bg-images/title-card-bg-image-computer-squid-game.jpg" alt="Squid Game: Unleashed key art: illustrated players in green tracksuits running from pink-suited guards, with the logo &quot;Squid Game Unleashed, a Netflix game&quot; and the Netflix Games logo" loading="lazy">
+                <img class="project-image" src="images/title-card-bg-images/web/title-card-bg-image-computer-squid-game.jpg" alt="Squid Game: Unleashed key art: illustrated players in green tracksuits running from pink-suited guards, with the logo &quot;Squid Game Unleashed, a Netflix game&quot; and the Netflix Games logo" loading="lazy">
               </picture>
               <div class="project-summary">
                 <div class="project-row">
@@ -222,10 +211,10 @@
                   <div class="detail-info">
                     <div class="detail-text">
                       <p class="detail-title" aria-hidden="true"></p>
-                      <p class="detail-role"><strong>Role:</strong> [Your role]</p>
+                      <p class="detail-role"><strong>Role:</strong> UI/UX Designer</p>
                     </div>
                     <div class="detail-side">
-                      <p class="detail-box">[Placeholder] A more detailed description of the project: what it is, the challenge, what you designed, and how it turned out. Two or three sentences, up to about 45 words, fits well here.</p>
+                      <p class="detail-box">Netflix’s games team turns its hit shows into mobile games. For this multiplayer party royale, I helped design a new social system, including crews and finding other players.</p>
                       <a class="detail-view" href="squid-game.html">View Project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                     </div>
                   </div>
@@ -234,9 +223,7 @@
             </li>
             <li class="project" data-type="product">
               <picture>
-                <source media="(max-width: 37.49em)" srcset="images/title-placeholder-phone.svg">
-                <source media="(max-width: 59.99em)" srcset="images/title-placeholder-tablet.svg">
-                <img class="project-image" src="images/title-card-bg-images/title-card-bg-image-computer-ingress.jpg" alt="Ingress Prime key art: two agents walking out of glowing green and blue portals on a rainy city street, with the Niantic logo" loading="lazy">
+                <img class="project-image" src="images/title-card-bg-images/web/title-card-bg-image-computer-ingress.jpg" alt="Ingress Prime key art: two agents walking out of glowing green and blue portals on a rainy city street, with the Niantic logo" loading="lazy">
               </picture>
               <div class="project-summary">
                 <div class="project-row">
@@ -253,10 +240,10 @@
                   <div class="detail-info">
                     <div class="detail-text">
                       <p class="detail-title" aria-hidden="true"></p>
-                      <p class="detail-role"><strong>Role:</strong> [Your role]</p>
+                      <p class="detail-role"><strong>Role:</strong> UI/UX Designer</p>
                     </div>
                     <div class="detail-side">
-                      <p class="detail-box">[Placeholder] A more detailed description of the project: what it is, the challenge, what you designed, and how it turned out. Two or three sentences, up to about 45 words, fits well here.</p>
+                      <p class="detail-box">Niantic makes location-based AR games. As the only UI/UX designer on Ingress Prime, I redesigned the store and designed quests, scan uploads, and weekly progress reports.</p>
                       <a class="detail-view" href="ingress.html">View Project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                     </div>
                   </div>
@@ -265,9 +252,7 @@
             </li>
             <li class="project" data-type="liveops">
               <picture>
-                <source media="(max-width: 37.49em)" srcset="images/title-placeholder-phone.svg">
-                <source media="(max-width: 59.99em)" srcset="images/title-placeholder-tablet.svg">
-                <img class="project-image" src="images/title-card-bg-images/title-card-bg-image-computer-bol.jpg" alt="Sugar Smash: Book of Life key art: characters from The Book of Life standing together under falling confetti and candy, with the Jam City logo" loading="lazy">
+                <img class="project-image" src="images/title-card-bg-images/web/title-card-bg-image-computer-bol.jpg" alt="Sugar Smash: Book of Life key art: characters from The Book of Life standing together under falling confetti and candy, with the Jam City logo" loading="lazy">
               </picture>
               <div class="project-summary">
                 <div class="project-row">
@@ -284,10 +269,10 @@
                   <div class="detail-info">
                     <div class="detail-text">
                       <p class="detail-title" aria-hidden="true"></p>
-                      <p class="detail-role"><strong>Role:</strong> [Your role]</p>
+                      <p class="detail-role"><strong>Role:</strong> Game &amp; UI Artist</p>
                     </div>
                     <div class="detail-side">
-                      <p class="detail-box">[Placeholder] A more detailed description of the project: what it is, the challenge, what you designed, and how it turned out. Two or three sentences, up to about 45 words, fits well here.</p>
+                      <p class="detail-box">Jam City makes free-to-play mobile games. I was the sole artist for most of this match-3 game’s live-ops period, creating event UI, wireframes, and game art.</p>
                       <a class="detail-view" href="book-of-life.html">View Project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                     </div>
                   </div>
@@ -296,9 +281,7 @@
             </li>
             <li class="project" data-type="liveops">
               <picture>
-                <source media="(max-width: 37.49em)" srcset="images/title-placeholder-phone.svg">
-                <source media="(max-width: 59.99em)" srcset="images/title-placeholder-tablet.svg">
-                <img class="project-image" src="images/title-card-bg-images/title-card-bg-image-computer-gg.jpg" alt="Genies &amp; Gems key art: a genie holding glowing gems, with a fox on a pile of gold coins, under the game&#39;s logo and the Jam City logo" loading="lazy">
+                <img class="project-image" src="images/title-card-bg-images/web/title-card-bg-image-computer-gg.jpg" alt="Genies &amp; Gems key art: a genie holding glowing gems, with a fox on a pile of gold coins, under the game&#39;s logo and the Jam City logo" loading="lazy">
               </picture>
               <div class="project-summary">
                 <div class="project-row">
@@ -315,10 +298,10 @@
                   <div class="detail-info">
                     <div class="detail-text">
                       <p class="detail-title" aria-hidden="true"></p>
-                      <p class="detail-role"><strong>Role:</strong> [Your role]</p>
+                      <p class="detail-role"><strong>Role:</strong> Senior Game &amp; UI Artist</p>
                     </div>
                     <div class="detail-side">
-                      <p class="detail-box">[Placeholder] A more detailed description of the project: what it is, the challenge, what you designed, and how it turned out. Two or three sentences, up to about 45 words, fits well here.</p>
+                      <p class="detail-box">Jam City makes free-to-play mobile games. I created event UI, characters, maps, and app icons for this match-3 hit, as its sole artist for more than half my time there.</p>
                       <a class="detail-view" href="genies-gems.html">View Project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                     </div>
                   </div>
@@ -327,9 +310,7 @@
             </li>
             <li class="project" data-type="visual">
               <picture>
-                <source media="(max-width: 37.49em)" srcset="images/title-placeholder-phone.svg">
-                <source media="(max-width: 59.99em)" srcset="images/title-placeholder-tablet.svg">
-                <img class="project-image" src="images/title-card-bg-images/title-card-bg-image-computer-coldplay.jpg" alt="Coldplay &ldquo;Ink&rdquo; key art: the pale grey cover artwork reading &ldquo;Coldplay · Ink&rdquo;, with the Blind studio logo" loading="lazy">
+                <img class="project-image" src="images/title-card-bg-images/web/title-card-bg-image-computer-coldplay.jpg" alt="Coldplay &ldquo;Ink&rdquo; key art: the pale grey cover artwork reading &ldquo;Coldplay · Ink&rdquo;, with the Blind studio logo" loading="lazy">
               </picture>
               <div class="project-summary">
                 <div class="project-row">
@@ -346,10 +327,10 @@
                   <div class="detail-info">
                     <div class="detail-text">
                       <p class="detail-title" aria-hidden="true"></p>
-                      <p class="detail-role"><strong>Role:</strong> [Your role]</p>
+                      <p class="detail-role"><strong>Role:</strong> Illustrator</p>
                     </div>
                     <div class="detail-side">
-                      <p class="detail-box">[Placeholder] A more detailed description of the project: what it is, the challenge, what you designed, and how it turned out. Two or three sentences, up to about 45 words, fits well here.</p>
+                      <p class="detail-box">Blind is a design and motion studio. I illustrated assets for its animated, interactive “Ink” music video for Coldplay, winner of a 2015 Webby Award.</p>
                       <a class="detail-view" href="coldplay.html">View Project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                     </div>
                   </div>
@@ -358,9 +339,7 @@
             </li>
             <li class="project" data-type="visual">
               <picture>
-                <source media="(max-width: 37.49em)" srcset="images/title-placeholder-phone.svg">
-                <source media="(max-width: 59.99em)" srcset="images/title-placeholder-tablet.svg">
-                <img class="project-image" src="images/title-card-bg-images/title-card-bg-image-computer-riva.jpg" alt="Bollywood Parks Dubai: guests walking into the Lagaan &ldquo;Thrill of Victory&rdquo; attraction under blue lights and festival bunting, with the Riva Creative logo" loading="lazy">
+                <img class="project-image" src="images/title-card-bg-images/web/title-card-bg-image-computer-riva.jpg" alt="Bollywood Parks Dubai: guests walking into the Lagaan &ldquo;Thrill of Victory&rdquo; attraction under blue lights and festival bunting, with the Riva Creative logo" loading="lazy">
               </picture>
               <div class="project-summary">
                 <div class="project-row">
@@ -377,10 +356,10 @@
                   <div class="detail-info">
                     <div class="detail-text">
                       <p class="detail-title" aria-hidden="true"></p>
-                      <p class="detail-role"><strong>Role:</strong> [Your role]</p>
+                      <p class="detail-role"><strong>Role:</strong> Colorist</p>
                     </div>
                     <div class="detail-side">
-                      <p class="detail-box">[Placeholder] A more detailed description of the project: what it is, the challenge, what you designed, and how it turned out. Two or three sentences, up to about 45 words, fits well here.</p>
+                      <p class="detail-box">Riva Creative USA is a themed entertainment design studio. I designed the colors of buildings, show sets, and attraction vehicles for Bollywood Parks Dubai.</p>
                       <a class="detail-view" href="#">View Project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                     </div>
                   </div>

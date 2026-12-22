@@ -277,15 +277,17 @@ if (projectList) {
   };
 
   // On tablets and computers, each card's image is pinned to its top-right corner at one fixed size: big enough to fill the card when it's open.
-  // Closed, the card shows the top strip of it; opening the card uncovers more, downward, without the image resizing.
+  // Closed, the card shows the top strip of it; opening the card uncovers more, downward. On narrow cards, which open taller,
+  // the closed image is scaled down (--closed-scale) to the same framing as on computers, and grows as the card opens.
   const sizeImages = () => {
     for (const project of projects) {
       const image = project.querySelector(".project-image");
       if (!image) continue;
-      // Phones show their own image at full card width below the description, so it needs no measuring
+      // Phones don't show the image, so it needs no measuring
       if (!wideLayout.matches) {
         image.style.removeProperty("width");
         image.style.removeProperty("height");
+        image.style.removeProperty("--closed-scale");
         continue;
       }
       const wasHidden = project.hidden;
@@ -303,6 +305,8 @@ if (projectList) {
       const imageWidth = Math.max(width, height * ratio);
       image.style.width = `${Math.ceil(imageWidth)}px`;
       image.style.height = `${Math.ceil(imageWidth / ratio)}px`;
+      const closedHeight = parseFloat(projectList.style.getPropertyValue("--row-height")) || 0;
+      image.style.setProperty("--closed-scale", Math.min(1, Math.max(width, (closedHeight + 2) * ratio) / imageWidth));
     }
   };
   for (const image of projectList.querySelectorAll(".project-image")) image.addEventListener("load", sizeImages);
