@@ -1,2 +1,5 @@
 .DS_Store
 Mock Ups/
+# Full-size Riva originals stay on this computer; only images/riva/web/ is published
+images/riva/*
+!images/riva/web/

@@ -272,13 +272,13 @@ h1::after, .section-title::after { content: ""; display: block; width: 48px; hei
   .detail-side { grid-area: side; padding: 0 16px 16px; }
 }
 
-/* Computers with a mouse: hovering a card opens it, so the hint says "hover" */
-@media (min-width: 60em) and (hover: hover) {
+/* With a mouse, in any window wider than a phone: hovering a card opens it, so the hint says "hover" (matches canHover in script.js) */
+@media (min-width: 37.5em) and (hover: hover) {
   .work .hover-hint { display: block; }
   .work .tap-hint { display: none; }
 }
 
-/* Tablets and computers share one card layout (tablets open a card with a tap instead of hovering) */
+/* Tablets and computers share one card layout (touch screens open a card with a tap instead of hovering) */
 @media (min-width: 37.5em) {
   .projects { margin: 0; }
   /* The image is pinned top-right: the key art lives on the right, and the white text side covers the left, so any cropping happens on the left */

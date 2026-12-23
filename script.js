@@ -201,7 +201,7 @@ if (projectList) {
   };
 
   // With a mouse, rows open on hover. The tiny wait stops rows from opening as the mouse just passes over them.
-  const canHover = window.matchMedia("(min-width: 60em) and (hover: hover)");
+  const canHover = window.matchMedia("(min-width: 37.5em) and (hover: hover)");
   // Tablets and computers share the card layout where closed rows are all one height
   const wideLayout = window.matchMedia("(min-width: 37.5em)");
   let hoverTimer;
