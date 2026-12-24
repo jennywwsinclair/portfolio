@@ -415,6 +415,8 @@ h1::after, .section-title::after { content: ""; display: block; width: 48px; hei
 .job-card { grid-area: card; display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
 .job-title { font: 600 1.125rem/1.4 var(--body); }
 .job-role { color: var(--quiet); font-size: 0.8125rem; font-weight: 600; line-height: 1.5; letter-spacing: 0.05em; text-transform: uppercase; }
+/* An optional small tag under a job's role, such as "Part Time Contractor"; same shape as the tags on Work projects */
+.experience .job-tag { justify-self: start; margin-top: 4px; padding: 2px 7px; border-radius: 6px; background: var(--slate-soft); color: var(--ink); font-size: 0.75rem; font-weight: 500; line-height: 1.4; }
 
 /* Tablets: the card lies on its side, and lists spread across the page */
 @media (min-width: 43em) {
